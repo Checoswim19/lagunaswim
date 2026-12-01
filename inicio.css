@@ -242,3 +242,9 @@ a.ls-evento-nombre{text-decoration:underline;text-decoration-color:rgba(255,215,
 body.v7 .bnav-item{font-size:.6875rem!important;font-weight:700;opacity:.72}
 body.v7 .bnav-item.active{opacity:1;color:var(--gold,#ffd700);background:rgba(255,215,0,.14);box-shadow:none}
 .bnav-icon svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.ls-hero-der{display:inline-flex;align-items:center;gap:10px}
+.ls-lang{min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;font:inherit;font-size:.8125rem;font-weight:700;letter-spacing:.06em;color:inherit;cursor:pointer;
+  background:rgba(3,16,36,.45);border:1px solid var(--borde);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ls-lang:hover{border-color:rgba(255,255,255,.4)}
+.ls-lang:focus-visible{outline:2px solid #fff;outline-offset:2px}
