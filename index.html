@@ -3896,7 +3896,10 @@ body.blog-active #tab-timer { display: none !important; }
       <div class="ls-hero-in">
         <div class="ls-hero-top ls-in" style="--d:0">
           <span class="ls-pill"><i class="ls-punto" aria-hidden="true"></i>Escuela de natación · Torreón</span>
-          <span id="fb-status" class="hdr-status">...</span>
+          <span class="ls-hero-der">
+            <span id="fb-status" class="hdr-status">...</span>
+            <button type="button" id="lang-btn" class="ls-lang" onclick="toggleLang()" aria-label="Switch to English" title="English">EN</button>
+          </span>
         </div>
         <h1 id="ls-titulo" class="ls-display">
           <span class="ls-l1"><span class="ls-in" style="--d:1">Fuertes</span></span>
@@ -16557,6 +16560,7 @@ body.v7 .modal-box {
 </style>
 <link rel="stylesheet" href="inicio.css">
 <script src="inicio.js" defer></script>
+<script src="i18n.js" defer></script>
 <script src="tarjeta.js" defer></script>
 </body>
 </html>
