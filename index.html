@@ -14708,6 +14708,8 @@ async function enviarEntrenamientoPublico() {
   var successEl = document.getElementById('v4-success');
   errorEl.style.display = 'none';
   successEl.style.display = 'none';
+  var dipAntEl = document.getElementById('v4-diploma-ant');
+  if (dipAntEl) { dipAntEl.hidden = true; dipAntEl.textContent = ''; }
 
   // Validaciones
   if (!nombre || nombre.length < 5 || nombre.split(/\s+/).length < 2) {
@@ -14836,8 +14838,12 @@ async function enviarEntrenamientoPublico() {
     document.getElementById('v4-metros').value = '';
     v4PreviewMetros();
 
-    // Cerrar modal después de 2 segundos
-    setTimeout(function() {
+    // Desde la medianoche: aviso del mes anterior con su diploma (sin prisa, no se cierra solo)
+    var hayDiploma = false;
+    try { if (fecha.slice(0, 7) === hoyLocal.slice(0, 7)) hayDiploma = await mostrarDiplomaMesAnterior(nombre); } catch (eD) {}
+
+    // Cerrar modal después de unos segundos (si hay diploma, lo cierra la persona)
+    if (!hayDiploma) setTimeout(function() {
       cerrarModalEntrenamiento();
     }, 4200);
 
@@ -15261,6 +15267,47 @@ async function cierreLeerHistorial(ym) {
 function cierreFmtMetros(m) {
   return m >= 1000 ? (m / 1000).toLocaleString('es-MX', { maximumFractionDigits: 1 }) + ' km' : m.toLocaleString('es-MX') + ' m';
 }
+// Al subir metros del mes en curso, cuenta cuánto nadó la persona el mes pasado y le ofrece su diploma.
+// Solo cuando la ventana para capturar el mes anterior ya cerró (a partir de la medianoche).
+async function mostrarDiplomaMesAnterior(nombre) {
+  var box = document.getElementById('v4-diploma-ant');
+  if (!box || mesAnteriorAbierto()) return false;
+  var ym = ymAnterior(), key = normalizarNombre(nombre), metros = 0, sesiones = 0;
+  var snap = await db.ref('entrenamientos_publicos').once('value');
+  snap.forEach(function(ch) {
+    var v = ch.val() || {};
+    if (!v.fecha || String(v.fecha).slice(0, 7) !== ym || normalizarNombre(v.nombre || '') !== key) return;
+    metros += +v.metros || 0; sesiones++;
+  });
+  var hist = await cierreLeerHistorial(ym);
+  if (hist && hist.personas) Object.keys(hist.personas).forEach(function(k0) {
+    var hp = hist.personas[k0] || {};
+    if (normalizarNombre(String(hp.nombre || '')) === key) { metros += +hp.metros || 0; sesiones += +hp.sesiones || 0; }
+  });
+  if (!(metros > 0)) return false;
+  var km = Math.floor(metros / 100) / 10;
+  var nivel = km >= 50 ? 'Leyenda' : km >= 30 ? 'Oro' : km >= 20 ? 'Plata' : km >= 10 ? 'Bronce' : '';
+  var mesNombre = MESES_ES[parseInt(ym.slice(5), 10) - 1];
+  box.textContent = '';
+  var t = document.createElement('div');
+  t.textContent = '🏅 En ' + mesNombre + ' nadaste ' + cierreFmtMetros(metros) + ' en ' + sesiones + ' entrenamiento' + (sesiones === 1 ? '' : 's') + '.' +
+    (nivel ? ' ¡Lograste el nivel ' + nivel + '!' : ' ¡Gracias por cada brazada!');
+  box.appendChild(t);
+  if (nivel || sesiones >= 10) {
+    var a = document.createElement('a');
+    a.href = 'nazas.html?mes=' + encodeURIComponent(ym) + '&nombre=' + encodeURIComponent(nombre);
+    a.textContent = '🎓 Descargar mi diploma de ' + mesNombre;
+    a.className = 'btn btn-gold';
+    a.style.cssText = 'display:block;margin-top:10px;text-align:center;text-decoration:none';
+    box.appendChild(a);
+    var n = document.createElement('div');
+    n.style.cssText = 'margin-top:6px;font-size:.72rem;opacity:.75';
+    n.textContent = 'Sin prisa: tu diploma te espera en la Ruta del Nazas.';
+    box.appendChild(n);
+  }
+  box.hidden = false;
+  return true;
+}
 async function cargarCierreMesAnterior(snap) {
   var sec = document.getElementById('home-mes-anterior');
   if (!sec) return;
@@ -15379,8 +15426,8 @@ setTimeout(function() {
 }, 1500);
 
 // ===== RUTA DEL NAZAS: CERRAR MES (solo coach) =====
-// Guarda en nazas_historial el resumen de los meses ya terminados (solo quienes subieron
-// 10 o más entrenamientos, más el total del equipo para el mapa) y borra los entrenamientos
+// Guarda en nazas_historial el resumen de los meses ya terminados (quienes subieron
+// 10 o más entrenamientos o nadaron 10 km o más, para que puedan bajar su diploma cuando quieran, más el total del equipo para el mapa) y borra los entrenamientos
 // sueltos de esos meses. Todo va en una sola escritura: si algo falla, no se borra nada.
 async function cerrarMesNazas() {
   if (!(state && state.isCoach)) { alert('Solo el coach puede cerrar el mes.'); return; }
@@ -15411,7 +15458,7 @@ async function cerrarMesNazas() {
       var m = meses[ym], quedan = 0;
       Object.keys(m.personas).forEach(function(k) {
         var p = m.personas[k];
-        if (p.sesiones >= 10) {
+        if (p.sesiones >= 10 || p.metros >= 10000) {   // constancia (10 entrenamientos) o diploma por km (10 km)
           quedan++;
           updates['nazas_historial/' + ym + '/personas/' + k.replace(/[.#$\[\]\/]/g, '_')] = { nombre: p.nombre, metros: p.metros, sesiones: p.sesiones, nivel: nivel(p.metros) };
         }
@@ -15421,7 +15468,7 @@ async function cerrarMesNazas() {
       updates['nazas_historial/' + ym + '/equipo/sesiones'] = firebase.database.ServerValue.increment(m.sesiones);
       updates['nazas_historial/' + ym + '/equipo/cerradoEn'] = firebase.database.ServerValue.TIMESTAMP;
       m.keys.forEach(function(key) { updates['entrenamientos_publicos/' + key] = null; });
-      resumen.push('• ' + ym + ': se borran ' + m.keys.length + ' entrenamientos de ' + Object.keys(m.personas).length + ' personas; quedan en el resumen ' + quedan + ' (10 o más entrenamientos).');
+      resumen.push('• ' + ym + ': se borran ' + m.keys.length + ' entrenamientos de ' + Object.keys(m.personas).length + ' personas; quedan en el resumen ' + quedan + ' (con diploma: 10 km o 10 entrenamientos).');
     });
     if (!confirm('Cerrar mes de la Ruta del Nazas\n\n' + resumen.join('\n') + '\n\nEl total del equipo se guarda para el mapa. Esto no se puede deshacer. ¿Continuar?')) return;
     await db.ref().update(updates);
@@ -15515,6 +15562,7 @@ function escapeHtml(str) {
     <button class="v4-submit-btn" id="v4-submit" onclick="enviarEntrenamientoPublico()">Enviar mi entrenamiento</button>
 
     <div class="v4-success-msg" id="v4-success"></div>
+    <div id="v4-diploma-ant" hidden style="margin:10px 0;padding:12px 14px;border-radius:12px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.45);font-size:.85rem;line-height:1.45"></div>
     <div class="v4-error-msg" id="v4-error"></div>
   </div>
 </div>
