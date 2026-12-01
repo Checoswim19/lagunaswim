@@ -4073,11 +4073,11 @@ body.blog-active #tab-timer { display: none !important; }
       <p class="ls-texto">¿Viajamos a competencia? Busca tu vuelo desde Torreón o desde Monterrey: tú decides cuál sale mejor.</p>
       <div class="ls-sede">
         <h3>✈️ Desde Torreón (TRC)</h3>
-        <div id="vuelos-trc"><script async src="https://tpwdgt.com/content?currency=usd&trs=522266&shmarker=722173&locale=es&default_origin=TRC&stops=any&show_hotels=false&powered_by=true&border_radius=0&plain=true&color_button=%2300A991&color_button_text=%23ffffff&promo_id=3414&campaign_id=111" charset="utf-8"></script></div>
+        <div id="vuelos-trc" data-src="https://tpwdgt.com/content?currency=usd&amp;trs=522266&amp;shmarker=722173&amp;locale=es&amp;default_origin=TRC&amp;stops=any&amp;show_hotels=false&amp;powered_by=true&amp;border_radius=0&amp;plain=true&amp;color_button=%2300A991&amp;color_button_text=%23ffffff&amp;promo_id=3414&amp;campaign_id=111"><button type="button" class="ls-btn ls-btn-vidrio" onclick="cargarVuelos('vuelos-trc')">Buscar vuelos desde Torreón</button></div>
       </div>
       <div class="ls-sede">
         <h3>✈️ Desde Monterrey (MTY)</h3>
-        <div id="vuelos-mty"><script async src="https://tpwdgt.com/content?currency=usd&trs=522266&shmarker=722173&locale=es&default_origin=MTY&stops=any&show_hotels=false&powered_by=true&border_radius=0&plain=true&color_button=%2300A991&color_button_text=%23ffffff&promo_id=3414&campaign_id=111" charset="utf-8"></script></div>
+        <div id="vuelos-mty" data-src="https://tpwdgt.com/content?currency=usd&amp;trs=522266&amp;shmarker=722173&amp;locale=es&amp;default_origin=MTY&amp;stops=any&amp;show_hotels=false&amp;powered_by=true&amp;border_radius=0&amp;plain=true&amp;color_button=%2300A991&amp;color_button_text=%23ffffff&amp;promo_id=3414&amp;campaign_id=111"><button type="button" class="ls-btn ls-btn-vidrio" onclick="cargarVuelos('vuelos-mty')">Buscar vuelos desde Monterrey</button></div>
       </div>
       <p class="ls-nota">Buscador de vuelos verificado por Aviasales / Travelpayouts. Es un enlace de afiliado: si compras por aquí, Laguna Swim recibe una pequeña comisión, sin costo extra para ti.</p>
     </section>
@@ -15198,6 +15198,21 @@ function nombreMesActual() { return MESES_ES[new Date().getMonth()]; }
 // Ventana extra para subir los metros del mes anterior (una sola vez):
 // noviembre 2026 se puede capturar hasta la medianoche del 1 de diciembre (hora de Torreón/Monterrey, UTC-6).
 var CIERRE_MES_ANTERIOR = { ym: '2026-11', nombre: 'noviembre', hasta: new Date('2026-12-02T00:00:00-06:00').getTime() };
+// Buscador de vuelos (Travelpayouts): se carga solo al tocar el botón, para no hacer pesada la página
+// (en celulares con poca memoria, cargarlo siempre puede recargar la página al girar o abrir el teclado).
+function cargarVuelos(id) {
+  var box = document.getElementById(id);
+  if (!box) return;
+  var src = box.getAttribute('data-src') || '';
+  if (src.indexOf('https://tpwdgt.com/content?') !== 0) return;   // solo el dominio de Travelpayouts
+  box.textContent = 'Cargando buscador…';
+  var sc = document.createElement('script');
+  sc.async = true; sc.charset = 'utf-8'; sc.src = src;
+  sc.onload = function() { if (box.textContent === 'Cargando buscador…') box.textContent = ''; };
+  sc.onerror = function() { box.textContent = 'No se pudo cargar el buscador. Intenta de nuevo más tarde.'; };
+  box.appendChild(sc);
+}
+
 function mesAnteriorAbierto() { return Date.now() < CIERRE_MES_ANTERIOR.hasta; }
 
 // Distancia de edición (para detectar errores de dedo en el nombre)
