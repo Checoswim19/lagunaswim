@@ -3992,6 +3992,23 @@ body.blog-active #tab-timer { display: none !important; }
       <p class="ls-nota">Sin registro: solo tu nombre y tus metros. Constancia = días distintos que nadaste en el mes. Cada entrenamiento te hace avanzar en la Ruta del Nazas.</p>
     </section>
 
+    <!-- ===== Presumir el mes que cerró ===== -->
+    <section class="ls-c ls-cierre" id="home-mes-anterior" aria-labelledby="ls-t-cierre" hidden>
+      <h2 id="ls-t-cierre" class="ls-h2">Así cerramos <span class="ls-s" id="cierre-mes">el mes</span> 🎉</h2>
+      <p class="ls-texto">Esto lograron nuestros nadadores. ¡Gracias por cada brazada!</p>
+      <div class="ls-cifras" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div style="grid-column:1/-1"><span style="margin:0 0 8px;font-size:.95rem">Entre todos nadamos</span><b id="cierre-metros" style="font-size:clamp(2.6rem,13vw,4rem)">—</b></div>
+        <div><b id="cierre-sesiones">—</b><span>sesiones</span></div>
+        <div id="cierre-personas-box"><b id="cierre-personas">—</b><span>nadadores</span></div>
+      </div>
+      <h3 class="ls-h3">Podio de metros</h3>
+      <div id="cierre-podio" class="ls-top5"></div>
+      <div class="ls-acciones" id="cierre-aviso" style="display:none">
+        <button type="button" class="ls-btn ls-btn-oro" onclick="abrirModalEntrenamiento()">Subir mis metros de noviembre</button>
+      </div>
+      <p class="ls-nota" id="cierre-nota" style="display:none">Los números pueden cambiar: puedes subir tus metros de noviembre hasta hoy a las 12 de la noche.</p>
+    </section>
+
     <!-- ===== Tramo 5: simuladores ===== -->
     <section class="ls-c ls-sims" aria-labelledby="ls-t-sims">
       <h2 id="ls-t-sims" class="ls-h2">Juega <span class="ls-s">y compite</span></h2>
@@ -14664,8 +14681,10 @@ function abrirModalEntrenamiento() {
   var hoy = fechaLocalHoy();
   var inFecha = document.getElementById('v4-fecha');
   inFecha.value = hoy;
-  inFecha.min = hoy.slice(0, 8) + '01';
+  inFecha.min = mesAnteriorAbierto() ? CIERRE_MES_ANTERIOR.ym + '-01' : hoy.slice(0, 8) + '01';
   inFecha.max = hoy;
+  var hintMes = document.getElementById('v4-hint-mes-ant');
+  if (hintMes) hintMes.style.display = mesAnteriorAbierto() ? 'block' : 'none';
   // Ocultar mensajes previos
   document.getElementById('v4-success').style.display = 'none';
   document.getElementById('v4-error').style.display = 'none';
@@ -14704,8 +14723,11 @@ async function enviarEntrenamientoPublico() {
     errorEl.style.display = 'block';
     return;
   }
-  if (fecha.slice(0, 7) !== hoyLocal.slice(0, 7)) {
-    errorEl.textContent = 'Solo puedes subir entrenamientos de este mes (' + nombreMesActual() + ').';
+  var mesOk = fecha.slice(0, 7) === hoyLocal.slice(0, 7) || (mesAnteriorAbierto() && fecha.slice(0, 7) === CIERRE_MES_ANTERIOR.ym);
+  if (!mesOk) {
+    errorEl.textContent = mesAnteriorAbierto()
+      ? 'Solo puedes subir entrenamientos de este mes (' + nombreMesActual() + ') o de ' + CIERRE_MES_ANTERIOR.nombre + ' (hasta las 12 de la noche de hoy).'
+      : 'Solo puedes subir entrenamientos de este mes (' + nombreMesActual() + ').';
     errorEl.style.display = 'block';
     return;
   }
@@ -15164,6 +15186,11 @@ function mesActualYM() { return fechaLocalHoy().slice(0, 7); }
 var MESES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function nombreMesActual() { return MESES_ES[new Date().getMonth()]; }
 
+// Ventana extra para subir los metros del mes anterior (una sola vez):
+// noviembre 2026 se puede capturar hasta la medianoche del 1 de diciembre (hora de Torreón/Monterrey, UTC-6).
+var CIERRE_MES_ANTERIOR = { ym: '2026-11', nombre: 'noviembre', hasta: new Date('2026-12-02T00:00:00-06:00').getTime() };
+function mesAnteriorAbierto() { return Date.now() < CIERRE_MES_ANTERIOR.hasta; }
+
 // Distancia de edición (para detectar errores de dedo en el nombre)
 function distanciaNombres(a, b) {
   if (a === b) return 0;
@@ -15207,11 +15234,86 @@ async function cargarTotalesEntrenamientos() {
     if (elP) elP.textContent = retoState.personas.length;
     if (elM) elM.textContent = metros >= 1000 ? (metros / 1000).toLocaleString('es-MX', { maximumFractionDigits: 1 }) + ' km' : metros.toLocaleString('es-MX') + ' m';
     pintarRankingReto();
+    try { cargarCierreMesAnterior(snap); } catch (eC) {}
   } catch (e) {
     console.warn('No se pudieron cargar totales:', e);
     var top5El = document.getElementById('home-top5');
     if (top5El) top5El.innerHTML = '<div style="text-align:center;padding:0.8rem;color:#ff6b35;font-size:0.7rem">Error al cargar</div>';
   }
+}
+
+// ===== PRESUMIR EL MES QUE CERRÓ =====
+function ymAnterior() {
+  var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+}
+var cierreHistCache = { ym: '', t: 0, val: null };
+async function cierreLeerHistorial(ym) {
+  if (cierreHistCache.ym === ym && Date.now() - cierreHistCache.t < 60000) return cierreHistCache.val;
+  var val = null;
+  try { var s = await db.ref('nazas_historial/' + ym).once('value'); val = s.val() || null; } catch (e) { val = null; }
+  cierreHistCache = { ym: ym, t: Date.now(), val: val };
+  return val;
+}
+function cierreFmtMetros(m) {
+  return m >= 1000 ? (m / 1000).toLocaleString('es-MX', { maximumFractionDigits: 1 }) + ' km' : m.toLocaleString('es-MX') + ' m';
+}
+async function cargarCierreMesAnterior(snap) {
+  var sec = document.getElementById('home-mes-anterior');
+  if (!sec) return;
+  var ym = ymAnterior(), metros = 0, sesiones = 0, personas = {};
+  snap.forEach(function(child) {
+    var v = child.val() || {};
+    if (!v.fecha || String(v.fecha).slice(0, 7) !== ym) return;
+    var met = +v.metros || 0;
+    sesiones++; metros += met;
+    var nombre = String(v.nombre || '').trim(), key = normalizarNombre(nombre);
+    if (!key) return;
+    if (!personas[key]) personas[key] = { nombre: nombre, metros: 0 };
+    personas[key].metros += met;
+  });
+  var nPersonas = Object.keys(personas).length;
+  // Si el mes ya se cerró (Ruta del Nazas), sus totales viven en nazas_historial: se suman a lo que haya por subir tarde.
+  var hist = await cierreLeerHistorial(ym);
+  if (hist) {
+    var eq = hist.equipo || {};
+    metros += +eq.metros || 0; sesiones += +eq.sesiones || 0;
+    Object.keys(hist.personas || {}).forEach(function(k0) {
+      var hp = hist.personas[k0] || {}, key = normalizarNombre(String(hp.nombre || ''));
+      if (!key) return;
+      if (!personas[key]) personas[key] = { nombre: String(hp.nombre).trim(), metros: 0 };
+      personas[key].metros += +hp.metros || 0;
+    });
+    nPersonas = null;   // el historial solo guarda a quienes subieron 10 o más entrenamientos
+  }
+  if (!(metros > 0)) { sec.hidden = true; return; }
+  document.getElementById('cierre-mes').textContent = MESES_ES[parseInt(ym.slice(5), 10) - 1];
+  document.getElementById('cierre-metros').textContent = cierreFmtMetros(metros);
+  document.getElementById('cierre-sesiones').textContent = sesiones.toLocaleString('es-MX');
+  var boxP = document.getElementById('cierre-personas-box');
+  if (nPersonas === null) { boxP.style.display = 'none'; }
+  else { boxP.style.display = ''; document.getElementById('cierre-personas').textContent = nPersonas; }
+  var podio = document.getElementById('cierre-podio');
+  podio.textContent = '';
+  Object.values(personas).sort(function(a, b) { return b.metros - a.metros; }).slice(0, 3).forEach(function(p, idx) {
+    var fila = document.createElement('div');
+    fila.style.cssText = 'display:flex;align-items:center;gap:0.5rem;padding:0.45rem 0.6rem;margin-bottom:3px';
+    var med = document.createElement('div');
+    med.style.cssText = 'font-size:1.2rem;width:32px;text-align:center';
+    med.textContent = ['🥇', '🥈', '🥉'][idx];
+    var nom = document.createElement('div');
+    nom.style.cssText = 'flex:1;min-width:0;font-weight:700;color:#fff;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+    nom.textContent = p.nombre;
+    var met = document.createElement('div');
+    met.style.cssText = 'font-weight:900;color:var(--gold);white-space:nowrap';
+    met.textContent = cierreFmtMetros(p.metros);
+    fila.appendChild(med); fila.appendChild(nom); fila.appendChild(met);
+    podio.appendChild(fila);
+  });
+  var abierto = mesAnteriorAbierto() && ym === CIERRE_MES_ANTERIOR.ym;
+  document.getElementById('cierre-aviso').style.display = abierto ? '' : 'none';
+  document.getElementById('cierre-nota').style.display = abierto ? '' : 'none';
+  sec.hidden = false;
 }
 
 function retoVerRanking(vista) {
@@ -15391,6 +15493,7 @@ function escapeHtml(str) {
     <div class="v4-field">
       <label>Fecha <span class="req">*</span></label>
       <input type="date" id="v4-fecha">
+      <div class="v4-field-hint" id="v4-hint-mes-ant" style="display:none">&#128197; Todavía puedes subir tus metros de <b>noviembre</b> hasta hoy a las 12 de la noche.</div>
     </div>
 
     <div class="v4-field">
