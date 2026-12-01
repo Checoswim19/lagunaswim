@@ -4009,6 +4009,9 @@ body.blog-active #tab-timer { display: none !important; }
       <div class="ls-acciones" id="cierre-aviso" style="display:none">
         <button type="button" class="ls-btn ls-btn-oro" onclick="abrirModalEntrenamiento()">Subir mis metros de noviembre</button>
       </div>
+      <div class="ls-acciones" id="cierre-equipo" style="display:none">
+        <a class="ls-btn ls-btn-oro" href="nazas.html#equipo" style="text-decoration:none">🏆 Diploma del equipo para compartir</a>
+      </div>
       <p class="ls-nota" id="cierre-nota" style="display:none">Los números pueden cambiar: puedes subir tus metros de noviembre hasta hoy a las 12 de la noche.</p>
     </section>
 
@@ -15378,6 +15381,7 @@ async function cargarCierreMesAnterior(snap) {
   var abierto = mesAnteriorAbierto() && ym === CIERRE_MES_ANTERIOR.ym;
   document.getElementById('cierre-aviso').style.display = abierto ? '' : 'none';
   document.getElementById('cierre-nota').style.display = abierto ? '' : 'none';
+  document.getElementById('cierre-equipo').style.display = abierto ? 'none' : '';
   sec.hidden = false;
 }
 

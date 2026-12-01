@@ -203,6 +203,22 @@ footer { text-align: center; color: var(--suave); font-size: 13px; }
     <p class="nota-mapa">🗺️ El mapa no es exacto: es un modelo recreativo del río de La Laguna, de Laguna Swim. Las distancias y el trazo son solo para divertirnos.</p>
   </section>
 
+  <!-- ===== Diploma del equipo ===== -->
+  <section class="card" id="equipo" aria-labelledby="t-dipeq">
+    <h2 id="t-dipeq">Diploma del equipo</h2>
+    <p class="hint" id="dipeqTxt">Un diploma con los kilómetros que nadamos juntos y los nombres de todos, para compartir en redes.</p>
+    <div class="row">
+      <button class="btn btn-oro" id="btnDipEq" type="button" disabled>Ver diploma del equipo</button>
+    </div>
+    <div class="preview" id="previewEq">
+      <img id="dipEqImg" alt="Diploma del equipo Laguna Swim">
+      <div class="row">
+        <button class="btn btn-oro" id="btnEqGuardar" type="button">Guardar imagen</button>
+        <button class="btn btn-linea" id="btnEqCompartir" type="button" hidden>Compartir</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== Tabla del mes ===== -->
   <section class="card" aria-labelledby="t-tabla">
     <h2 id="t-tabla">Tabla del mes</h2>
@@ -535,6 +551,118 @@ footer { text-align: center; color: var(--suave); font-size: 13px; }
     $('preview').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  // ===== Diploma del equipo (para redes; se genera en el teléfono, no sube nada) =====
+  // Meses que tienen una ventana extra para subir metros: el diploma del equipo sale cuando termina.
+  var GRACIA_HASTA = { '2026-11': new Date('2026-12-02T00:00:00-06:00').getTime() };
+  function equipoDisponible(ym) { return ym < mesActual && Date.now() >= (GRACIA_HASTA[ym] || 0); }
+  function datosEquipo(ym) {
+    var p = personasDelMes(ym), lista = Object.keys(p).map(function (k) { return p[k]; }).filter(function (r) { return r.metros > 0; })
+      .sort(function (a, b) { return b.metros - a.metros || a.nombre.localeCompare(b.nombre, 'es'); });
+    var metros = 0, sesiones = 0;
+    ENTRADAS.forEach(function (e) { if (mesDe(e) === ym) { metros += +e.metros || 0; sesiones++; } });
+    var q = HIST[ym] && HIST[ym].equipo; if (q) { metros += +q.metros || 0; sesiones += +q.sesiones || 0; }
+    var suma = lista.reduce(function (a, r) { return a + r.metros; }, 0);
+    return { lista: lista, metros: Math.max(metros, suma), sesiones: Math.max(sesiones, lista.reduce(function (a, r) { return a + r.sesiones; }, 0)) };
+  }
+  function actualizarEquipo() {
+    var ym = $('mes').value, ok = equipoDisponible(ym), d = ok ? datosEquipo(ym) : null;
+    var mesTxt = nombreMes(ym).replace(/^./, function (c) { return c.toUpperCase(); });
+    $('previewEq').classList.remove('show');
+    $('btnDipEq').disabled = !(ok && d.lista.length);
+    $('btnDipEq').textContent = 'Ver diploma del equipo · ' + mesTxt;
+    $('dipeqTxt').textContent = ym >= mesActual ? 'El diploma del equipo de ' + mesTxt + ' sale cuando termina el mes.'
+      : !ok ? 'El diploma del equipo de ' + mesTxt + ' estará listo a las 12 de la noche de hoy, cuando se cierre la captura de metros.'
+      : !d.lista.length ? 'No hay metros registrados en ' + mesTxt + '.'
+      : 'Entre todos nadamos ' + fmtKm(d.metros) + ' km en ' + mesTxt + '. Genera el diploma y compártelo en tus redes.';
+  }
+  function recortar(x, txt, ancho) {
+    if (x.measureText(txt).width <= ancho) return txt;
+    while (txt.length > 1 && x.measureText(txt + '…').width > ancho) txt = txt.slice(0, -1);
+    return txt.trim() + '…';
+  }
+  async function hacerDiplomaEquipo() {
+    var ym = $('mes').value; if (!equipoDisponible(ym)) return;
+    var d = datosEquipo(ym); if (!d.lista.length) return;
+    var btn = $('btnDipEq'), txtBtn = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Preparando diploma…';
+    try { await Promise.all([document.fonts.load('700 60px Cinzel'), document.fonts.load('600 30px Barlow'), document.fonts.load('800 60px "Barlow Condensed"')]); } catch (e) {}
+    var logo = await cargarImg('logo-256.png');
+    var mesTxt = nombreMes(ym).replace(/^./, function (c) { return c.toUpperCase(); });
+    var W = 1080, cols = d.lista.length > 45 ? 4 : 3, margen = 80, gap = 20;
+    var colW = (W - margen * 2 - gap * (cols - 1)) / cols, rowH = cols === 3 ? 38 : 32, fz = cols === 3 ? 22 : 19;
+    var filas = Math.ceil(d.lista.length / cols), TOP = 820;
+    var H = Math.max(1350, TOP + filas * rowH + 190);
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    var fondo = x.createLinearGradient(0, 0, 0, H);
+    fondo.addColorStop(0, '#0d3a63'); fondo.addColorStop(0.45, '#071e38'); fondo.addColorStop(1, '#03101f');
+    x.fillStyle = fondo; x.fillRect(0, 0, W, H);
+    x.save(); x.globalAlpha = 0.06; x.strokeStyle = '#7cc8f2'; x.lineWidth = 3;
+    for (var yy = 200; yy < H - 120; yy += 52) { x.beginPath(); for (var xx = 40; xx <= W - 40; xx += 10) x.lineTo(xx, yy + Math.sin((xx + yy) / 70) * 9); x.stroke(); }
+    x.restore();
+    var oro = x.createLinearGradient(0, 0, W, H);
+    oro.addColorStop(0, '#fff3b0'); oro.addColorStop(0.35, '#c99400'); oro.addColorStop(0.65, '#ffe066'); oro.addColorStop(1, '#b8860b');
+    x.strokeStyle = oro; x.lineWidth = 14; x.strokeRect(30, 30, W - 60, H - 60);
+    x.lineWidth = 3; x.strokeRect(54, 54, W - 108, H - 108);
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    if (logo) { x.fillStyle = '#ffffff'; x.beginPath(); x.roundRect ? x.roundRect(W / 2 - 55, 92, 110, 110, 26) : x.rect(W / 2 - 55, 92, 110, 110); x.fill(); x.drawImage(logo, W / 2 - 50, 97, 100, 100); }
+    x.fillStyle = '#7cc8f2'; x.font = '700 28px "Barlow Condensed", sans-serif';
+    x.fillText('LAGUNA SWIM INTERNATIONAL  ·  RUTA DEL NAZAS', W / 2, 252);
+    x.fillStyle = '#ffd700'; x.font = '700 68px Cinzel, Georgia, serif';
+    x.fillText('DIPLOMA DEL EQUIPO', W / 2, 340);
+    x.fillStyle = '#eaf4fb'; x.font = '500 34px Barlow, sans-serif';
+    x.fillText('En ' + nombreMes(ym) + ' nadamos juntos', W / 2, 410);
+    var kmTxt = fmtKm(d.metros);
+    var tam = 220; x.font = '800 ' + tam + 'px "Barlow Condensed", sans-serif';
+    while (x.measureText(kmTxt + ' km').width > W - 200 && tam > 120) { tam -= 8; x.font = '800 ' + tam + 'px "Barlow Condensed", sans-serif'; }
+    var gr = x.createLinearGradient(0, 430, 0, 600); gr.addColorStop(0, '#fff3b0'); gr.addColorStop(1, '#f5b800');
+    x.fillStyle = gr; x.fillText(kmTxt + ' km', W / 2, 590);
+    x.fillStyle = '#eaf4fb'; x.font = '600 36px Barlow, sans-serif';
+    x.fillText(d.lista.length + ' nadadores  ·  ' + d.sesiones.toLocaleString('es-MX') + ' entrenamientos', W / 2, 650);
+    var pct = Math.floor(d.metros / 1000 / RIO_KM * 100);
+    var cnt = {}; d.lista.forEach(function (r) { var nv = nivelDe(km1(r.metros)); if (nv) cnt[nv.id] = (cnt[nv.id] || 0) + 1; });
+    var partes = NIVELES.slice().reverse().filter(function (nv) { return cnt[nv.id]; }).map(function (nv) { return cnt[nv.id] + ' ' + nv.nombre; });
+    x.fillStyle = 'rgba(234,244,251,.78)'; x.font = '500 28px Barlow, sans-serif';
+    var extra = []; if (pct >= 1) extra.push('Equivale al ' + pct + '% del Río Nazas'); if (partes.length) extra.push(partes.join(' · '));
+    extra.forEach(function (t, i) { x.fillText(t, W / 2, 704 + i * 38); });
+    x.strokeStyle = oro; x.lineWidth = 3; x.beginPath(); x.moveTo(margen, 770); x.lineTo(W - margen, 770); x.stroke();
+    x.fillStyle = '#ffd700'; x.font = '700 30px "Barlow Condensed", sans-serif';
+    x.fillText('GRACIAS A CADA UNO DE ESTOS NADADORES', W / 2, 806);
+    // Nombres en pequeño, de más a menos kilómetros (columna por columna, de arriba hacia abajo)
+    x.textBaseline = 'middle';
+    d.lista.forEach(function (r, i) {
+      var col = Math.floor(i / filas), fila = i % filas;
+      var x0 = margen + col * (colW + gap), y0 = TOP + fila * rowH + rowH / 2 + 6;
+      var nv = nivelDe(km1(r.metros));
+      x.beginPath(); x.arc(x0 + 6, y0, 5, 0, Math.PI * 2); x.fillStyle = nv ? nv.b : 'rgba(255,255,255,.3)'; x.fill();
+      var kmR = fmtKm(r.metros);
+      x.font = '700 ' + fz + 'px "Barlow Condensed", sans-serif'; x.textAlign = 'right'; x.fillStyle = '#ffd700';
+      x.fillText(kmR, x0 + colW, y0);
+      var wKm = x.measureText(kmR).width;
+      x.font = '500 ' + fz + 'px Barlow, sans-serif'; x.textAlign = 'left'; x.fillStyle = '#eaf4fb';
+      x.fillText(recortar(x, r.nombre, colW - 24 - wKm - 8), x0 + 20, y0);
+    });
+    x.textBaseline = 'alphabetic'; x.textAlign = 'center';
+    x.fillStyle = '#7cc8f2'; x.font = 'italic 600 28px Barlow, sans-serif';
+    x.fillText('Fuertes y Valientes · Josué 1:9', W / 2, H - 112);
+    x.fillStyle = 'rgba(234,244,251,.7)'; x.font = '500 24px Barlow, sans-serif';
+    x.fillText('lagunaswim.net', W / 2, H - 76);
+
+    var blob = await new Promise(function (r) { c.toBlob(r, 'image/png'); });
+    var url = URL.createObjectURL(blob);
+    $('dipEqImg').src = url; $('previewEq').classList.add('show');
+    var nombreArchivo = 'diploma-equipo-laguna-swim-' + ym + '.png';
+    $('btnEqGuardar').onclick = function () { var a = document.createElement('a'); a.href = url; a.download = nombreArchivo; document.body.appendChild(a); a.click(); a.remove(); };
+    var file = null; try { file = new File([blob], nombreArchivo, { type: 'image/png' }); } catch (e) {}
+    var puede = file && navigator.canShare && navigator.canShare({ files: [file] });
+    $('btnEqCompartir').hidden = !puede;
+    $('btnEqCompartir').onclick = function () {
+      navigator.share({ files: [file], title: 'Diploma del equipo Laguna Swim', text: '🏊 Entre todos nadamos ' + kmTxt + ' km en ' + nombreMes(ym) + ' con Laguna Swim. ¡Gracias, equipo! 💪 lagunaswim.net/nazas.html' }).catch(function () {});
+    };
+    btn.disabled = false; btn.textContent = txtBtn;
+    $('previewEq').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
   // ===== Arranque =====
   $('ver').addEventListener('click', verMiMes);
   // Tarjeta para redes (tarjeta.js): se genera en el teléfono, no sube nada a ningún servidor.
@@ -545,7 +673,8 @@ footer { text-align: center; color: var(--suave); font-size: 13px; }
     window.abrirTarjetaMetros();
   });
   $('nombre').addEventListener('keydown', function (e) { if (e.key === 'Enter') verMiMes(); });
-  $('mes').addEventListener('change', function () { llenarNombres(); if (actual) verMiMes(); else pintarTabla(); });
+  $('mes').addEventListener('change', function () { actualizarEquipo(); llenarNombres(); if (actual) verMiMes(); else pintarTabla(); });
+  $('btnDipEq').addEventListener('click', hacerDiplomaEquipo);
   $('btnDiploma').addEventListener('click', function () { hacerDiploma(false); });
   $('btnConstancia').addEventListener('click', function () { hacerDiploma(true); });
   try { var guardado = localStorage.getItem('laguna_nombre_entrenamiento'); if (guardado) $('nombre').value = guardado; } catch (e) {}
@@ -564,7 +693,7 @@ footer { text-align: center; color: var(--suave); font-size: 13px; }
     if (PEDIDO && $('mes').querySelector('option[value="' + PEDIDO.mes + '"]')) {
       $('mes').value = PEDIDO.mes; $('nombre').value = PEDIDO.nombre; PEDIDO = null;
     }
-    llenarNombres(); pintarEquipo(); pintarTabla();
+    llenarNombres(); pintarEquipo(); pintarTabla(); actualizarEquipo();
     if ($('nombre').value.trim().length >= 3) verMiMes();
     else { $('estado').textContent = 'Escribe tu nombre para ver tu avance.'; $('estado').className = 'msg'; }
   }
