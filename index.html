@@ -3885,7 +3885,6 @@ body.blog-active #tab-timer { display: none !important; }
   <!-- Home / inicio -->
   <div id="s-home" class="screen active">
   <div class="ls-inicio">
-
     <!-- ===== Portada ===== -->
     <section class="ls-hero" aria-labelledby="ls-titulo">
       <div class="ls-hero-media" aria-hidden="true">
@@ -3917,29 +3916,24 @@ body.blog-active #tab-timer { display: none !important; }
       </div>
     </section>
 
-    <!-- ===== Aniversario: cuenta regresiva al 1er año (14 dic 2026) ===== -->
-    <section class="ls-c ls-aniv" aria-labelledby="ls-t-aniv">
-      <h2 id="ls-t-aniv" class="ls-h2">Nuestro primer <span class="ls-s">aniversario</span></h2>
-      <p class="ls-texto">Laguna Swim International cumple <strong>1 año</strong> el 14 de diciembre. Gracias por ser parte del equipo. 🎉</p>
-      <div id="aniv-countdown" class="ls-cuenta" aria-label="Cuenta regresiva para el primer aniversario">
-        <div><b id="aniv-d">--</b><span>días</span></div>
-        <div><b id="aniv-h">--</b><span>horas</span></div>
-        <div><b id="aniv-m">--</b><span>min</span></div>
-        <div><b id="aniv-s">--</b><span>seg</span></div>
+    <!-- ===== Presumir el mes que cerró ===== -->
+    <section class="ls-c ls-cierre" id="home-mes-anterior" aria-labelledby="ls-t-cierre" hidden>
+      <h2 id="ls-t-cierre" class="ls-h2">Así cerramos <span class="ls-s" id="cierre-mes">el mes</span> 🎉</h2>
+      <p class="ls-texto">Esto lograron nuestros nadadores. ¡Gracias por cada brazada!</p>
+      <div class="ls-cifras" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div style="grid-column:1/-1"><span style="margin:0 0 8px;font-size:.95rem">Entre todos nadamos</span><b id="cierre-metros" style="font-size:clamp(2.6rem,13vw,4rem)">—</b></div>
+        <div><b id="cierre-sesiones">—</b><span>sesiones</span></div>
+        <div id="cierre-personas-box"><b id="cierre-personas">—</b><span>nadadores</span></div>
       </div>
-    </section>
-
-    <!-- ===== Tramo 2: frase de la semana ===== -->
-    <section class="ls-c ls-frase" aria-labelledby="ls-t-frase">
-      <h2 id="ls-t-frase" class="ls-h2">Frase <span class="ls-s">de la semana</span></h2>
-      <figure class="hero-frase" id="hero-frase">
-        <blockquote id="hero-frase-texto">&nbsp;</blockquote>
-        <figcaption id="hero-frase-autor"></figcaption>
-      </figure>
-      <div class="ls-frase-pie">
-        <span class="ls-dato" id="hero-frase-sem">Frase de la semana</span>
-        <button type="button" class="ls-btn ls-btn-oro" onclick="fraseHistoria()">Compartir en historia</button>
+      <h3 class="ls-h3">Podio de metros</h3>
+      <div id="cierre-podio" class="ls-top5"></div>
+      <div class="ls-acciones" id="cierre-aviso" style="display:none">
+        <button type="button" class="ls-btn ls-btn-oro" onclick="abrirModalEntrenamiento()">Subir mis metros de noviembre</button>
       </div>
+      <div class="ls-acciones" id="cierre-equipo" style="display:none">
+        <a class="ls-btn ls-btn-oro" href="nazas.html#equipo" style="text-decoration:none">🏆 Diploma del equipo para compartir</a>
+      </div>
+      <p class="ls-nota" id="cierre-nota" style="display:none">Los números pueden cambiar: puedes subir tus metros de noviembre hasta hoy a las 12 de la noche.</p>
     </section>
 
     <!-- ===== Tramo 3: horarios y sedes ===== -->
@@ -3970,6 +3964,87 @@ body.blog-active #tab-timer { display: none !important; }
       </div>
     </section>
 
+    <!-- ===== Tramo 8: el coach ===== -->
+    <section class="ls-c ls-coach" aria-labelledby="ls-t-coach">
+      <h2 id="ls-t-coach" class="ls-h2">Tu <span class="ls-s">coach</span></h2>
+      <p class="ls-coach-nombre">Sergio "Checo" Villarreal</p>
+      <p class="ls-texto">ASCA Level 4 Certified · Lic. en Acondicionamiento Físico · 30 años entrenando en La Laguna.</p>
+      <div class="ls-cifras ls-cifras-claro">
+        <div><b data-cuenta="30" data-suf="+">30+</b><span>años de experiencia</span></div>
+        <div><b data-cuenta="60" data-suf="+">60+</b><span>medallas panamericanas</span></div>
+        <div><b data-cuenta="4">4</b><span>mundiales</span></div>
+      </div>
+      <button type="button" class="ls-btn ls-btn-azul" onclick="showTab('profile')">Conoce al coach</button>
+    </section>
+
+    <!-- ===== Tramo 6b: Resultados de competencias ===== -->
+    <section class="ls-c" id="sec-resultados-comp" aria-labelledby="ls-t-resultados-comp">
+      <h2 id="ls-t-resultados-comp" class="ls-h2">Resultados <span class="ls-s">recientes</span></h2>
+
+      <!-- === Serial Escuelas Etapa 10 === -->
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:0.9rem;margin-bottom:1rem">
+        <div style="font-size:0.65rem;font-weight:800;color:var(--accent-soft);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.3rem">Serial de Escuelas de Natación de La Laguna 2026</div>
+        <div style="font-size:0.88rem;font-weight:900;color:#fff;margin-bottom:0.1rem">Etapa 10 — La Jabonera · 7 de noviembre 2026</div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.75);margin-bottom:0.5rem">Laguna Swim: <strong style="color:var(--accent)">6° lugar general</strong> · 542 puntos en la etapa</div>
+        <div style="font-size:0.72rem;color:rgba(255,255,255,0.55)">Acumulado temporada: <strong style="color:var(--accent-soft)">5° general · 7,831 puntos</strong></div>
+        <div style="margin-top:0.65rem">
+          <div style="font-size:0.65rem;font-weight:700;color:rgba(255,255,255,0.4);margin-bottom:0.3rem;text-transform:uppercase">📸 Fotos de la etapa</div>
+          <div id="foto-grid-serial-etapa10" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:8px;overflow:hidden;min-height:48px">
+            <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);text-align:center;padding:0.5rem;grid-column:1/-1">Las fotos aparecerán aquí</div>
+          </div>
+          <button id="btn-subir-serial10" onclick="abrirSubirFotoResultado('serial-etapa10')" style="display:none;margin-top:0.4rem;font-size:0.68rem;background:rgba(56,189,248,0.15);border:1px solid var(--accent);color:var(--accent);border-radius:7px;padding:4px 12px;cursor:pointer;font-weight:700">+ Subir fotos</button>
+        </div>
+        <div style="margin-top:0.5rem;font-size:0.65rem;color:rgba(255,255,255,0.3)">Siguiente etapa: Etapa 11 · 28 de noviembre 2026</div>
+      </div>
+
+      <!-- === Serial Municipal Masters Final === -->
+      <div style="background:linear-gradient(135deg,rgba(255,215,0,0.07),rgba(0,0,0,0.3));border:1px solid rgba(255,215,0,0.3);border-radius:14px;padding:0.9rem;margin-bottom:1rem">
+        <div style="font-size:0.65rem;font-weight:800;color:#FFD700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.3rem">🏆 Serial Municipal de Masters de Natación 2026 — Final</div>
+        <div style="font-size:0.88rem;font-weight:900;color:#FFD700;margin-bottom:0.5rem">¡Tres campeones de Laguna Swim!</div>
+        <div style="display:flex;flex-direction:column;gap:0.35rem">
+          <div style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.08);border-radius:9px;padding:0.45rem 0.6rem">
+            <span style="font-size:1.2rem">🥇</span>
+            <div>
+              <div style="font-size:0.8rem;font-weight:900;color:#FFD700">Sergio "Checo" Villarreal</div>
+              <div style="font-size:0.68rem;color:rgba(255,255,255,0.75)">CAMPEÓN varonil 40–44 · 229 puntos</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.08);border-radius:9px;padding:0.45rem 0.6rem">
+            <span style="font-size:1.2rem">🥇</span>
+            <div>
+              <div style="font-size:0.8rem;font-weight:900;color:#FFD700">Leticia Samaniego</div>
+              <div style="font-size:0.68rem;color:rgba(255,255,255,0.75)">CAMPEONA femenil 55–59 · 212 puntos</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.08);border-radius:9px;padding:0.45rem 0.6rem">
+            <span style="font-size:1.2rem">🥇</span>
+            <div>
+              <div style="font-size:0.8rem;font-weight:900;color:#FFD700">Jesús Mendoza</div>
+              <div style="font-size:0.68rem;color:rgba(255,255,255,0.75)">CAMPEÓN varonil 45–49 · 201 puntos</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:0.7rem">
+          <div style="font-size:0.65rem;font-weight:700;color:rgba(255,215,0,0.4);margin-bottom:0.3rem;text-transform:uppercase">📸 Fotos de la premiación</div>
+          <div id="foto-grid-masters-final" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:8px;overflow:hidden;min-height:48px">
+            <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);text-align:center;padding:0.5rem;grid-column:1/-1">Las fotos aparecerán aquí</div>
+          </div>
+          <button id="btn-subir-masters-final" onclick="abrirSubirFotoResultado('masters-final')" style="display:none;margin-top:0.4rem;font-size:0.68rem;background:rgba(255,215,0,0.15);border:1px solid #FFD700;color:#FFD700;border-radius:7px;padding:4px 12px;cursor:pointer;font-weight:700">+ Subir fotos</button>
+        </div>
+      </div>
+
+      <!-- Próximos resultados: estructura lista -->
+      <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);text-align:center;margin-top:0.3rem">
+        Los resultados de cada etapa se irán publicando aquí conforme avance la temporada.
+      </div>
+    </section>
+
+    <!-- ===== Vive el equipo: comunidad, retos y eventos (después de lo que decide un padre) ===== -->
+    <div class="ls-c ls-grupo">
+      <h2 class="ls-h2">Vive <span class="ls-s">el equipo</span></h2>
+      <p class="ls-texto">Retos, eventos y comunidad Laguna Swim.</p>
+    </div>
+
     <!-- ===== Tramo 4: entrenamientos de la semana ===== -->
     <section class="ls-c ls-semana" aria-labelledby="ls-t-semana">
       <h2 id="ls-t-semana" class="ls-h2">Reto de <span class="ls-s" id="home-reto-mes">este mes</span></h2>
@@ -3995,24 +4070,16 @@ body.blog-active #tab-timer { display: none !important; }
       <p class="ls-nota">Sin registro: solo tu nombre y tus metros. Constancia = días distintos que nadaste en el mes. Cada entrenamiento te hace avanzar en la Ruta del Nazas.</p>
     </section>
 
-    <!-- ===== Presumir el mes que cerró ===== -->
-    <section class="ls-c ls-cierre" id="home-mes-anterior" aria-labelledby="ls-t-cierre" hidden>
-      <h2 id="ls-t-cierre" class="ls-h2">Así cerramos <span class="ls-s" id="cierre-mes">el mes</span> 🎉</h2>
-      <p class="ls-texto">Esto lograron nuestros nadadores. ¡Gracias por cada brazada!</p>
-      <div class="ls-cifras" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div style="grid-column:1/-1"><span style="margin:0 0 8px;font-size:.95rem">Entre todos nadamos</span><b id="cierre-metros" style="font-size:clamp(2.6rem,13vw,4rem)">—</b></div>
-        <div><b id="cierre-sesiones">—</b><span>sesiones</span></div>
-        <div id="cierre-personas-box"><b id="cierre-personas">—</b><span>nadadores</span></div>
+    <!-- ===== Aniversario: cuenta regresiva al 1er año (14 dic 2026) ===== -->
+    <section class="ls-c ls-aniv" aria-labelledby="ls-t-aniv">
+      <h2 id="ls-t-aniv" class="ls-h2">Nuestro primer <span class="ls-s">aniversario</span></h2>
+      <p class="ls-texto">Laguna Swim International cumple <strong>1 año</strong> el 14 de diciembre. Gracias por ser parte del equipo. 🎉</p>
+      <div id="aniv-countdown" class="ls-cuenta" aria-label="Cuenta regresiva para el primer aniversario">
+        <div><b id="aniv-d">--</b><span>días</span></div>
+        <div><b id="aniv-h">--</b><span>horas</span></div>
+        <div><b id="aniv-m">--</b><span>min</span></div>
+        <div><b id="aniv-s">--</b><span>seg</span></div>
       </div>
-      <h3 class="ls-h3">Podio de metros</h3>
-      <div id="cierre-podio" class="ls-top5"></div>
-      <div class="ls-acciones" id="cierre-aviso" style="display:none">
-        <button type="button" class="ls-btn ls-btn-oro" onclick="abrirModalEntrenamiento()">Subir mis metros de noviembre</button>
-      </div>
-      <div class="ls-acciones" id="cierre-equipo" style="display:none">
-        <a class="ls-btn ls-btn-oro" href="nazas.html#equipo" style="text-decoration:none">🏆 Diploma del equipo para compartir</a>
-      </div>
-      <p class="ls-nota" id="cierre-nota" style="display:none">Los números pueden cambiar: puedes subir tus metros de noviembre hasta hoy a las 12 de la noche.</p>
     </section>
 
     <!-- ===== Tramo 5: simuladores ===== -->
@@ -4085,65 +4152,16 @@ body.blog-active #tab-timer { display: none !important; }
       <p class="ls-nota">Buscador de vuelos verificado por Aviasales / Travelpayouts. Es un enlace de afiliado: si compras por aquí, Laguna Swim recibe una pequeña comisión, sin costo extra para ti.</p>
     </section>
 
-    <!-- ===== Tramo 6b: Resultados de competencias ===== -->
-    <section class="ls-c" id="sec-resultados-comp" aria-labelledby="ls-t-resultados-comp">
-      <h2 id="ls-t-resultados-comp" class="ls-h2">Resultados <span class="ls-s">recientes</span></h2>
-
-      <!-- === Serial Escuelas Etapa 10 === -->
-      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:0.9rem;margin-bottom:1rem">
-        <div style="font-size:0.65rem;font-weight:800;color:var(--accent-soft);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.3rem">Serial de Escuelas de Natación de La Laguna 2026</div>
-        <div style="font-size:0.88rem;font-weight:900;color:#fff;margin-bottom:0.1rem">Etapa 10 — La Jabonera · 7 de noviembre 2026</div>
-        <div style="font-size:0.78rem;color:rgba(255,255,255,0.75);margin-bottom:0.5rem">Laguna Swim: <strong style="color:var(--accent)">6° lugar general</strong> · 542 puntos en la etapa</div>
-        <div style="font-size:0.72rem;color:rgba(255,255,255,0.55)">Acumulado temporada: <strong style="color:var(--accent-soft)">5° general · 7,831 puntos</strong></div>
-        <div style="margin-top:0.65rem">
-          <div style="font-size:0.65rem;font-weight:700;color:rgba(255,255,255,0.4);margin-bottom:0.3rem;text-transform:uppercase">📸 Fotos de la etapa</div>
-          <div id="foto-grid-serial-etapa10" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:8px;overflow:hidden;min-height:48px">
-            <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);text-align:center;padding:0.5rem;grid-column:1/-1">Las fotos aparecerán aquí</div>
-          </div>
-          <button id="btn-subir-serial10" onclick="abrirSubirFotoResultado('serial-etapa10')" style="display:none;margin-top:0.4rem;font-size:0.68rem;background:rgba(56,189,248,0.15);border:1px solid var(--accent);color:var(--accent);border-radius:7px;padding:4px 12px;cursor:pointer;font-weight:700">+ Subir fotos</button>
-        </div>
-        <div style="margin-top:0.5rem;font-size:0.65rem;color:rgba(255,255,255,0.3)">Siguiente etapa: Etapa 11 · 28 de noviembre 2026</div>
-      </div>
-
-      <!-- === Serial Municipal Masters Final === -->
-      <div style="background:linear-gradient(135deg,rgba(255,215,0,0.07),rgba(0,0,0,0.3));border:1px solid rgba(255,215,0,0.3);border-radius:14px;padding:0.9rem;margin-bottom:1rem">
-        <div style="font-size:0.65rem;font-weight:800;color:#FFD700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.3rem">🏆 Serial Municipal de Masters de Natación 2026 — Final</div>
-        <div style="font-size:0.88rem;font-weight:900;color:#FFD700;margin-bottom:0.5rem">¡Tres campeones de Laguna Swim!</div>
-        <div style="display:flex;flex-direction:column;gap:0.35rem">
-          <div style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.08);border-radius:9px;padding:0.45rem 0.6rem">
-            <span style="font-size:1.2rem">🥇</span>
-            <div>
-              <div style="font-size:0.8rem;font-weight:900;color:#FFD700">Sergio "Checo" Villarreal</div>
-              <div style="font-size:0.68rem;color:rgba(255,255,255,0.75)">CAMPEÓN varonil 40–44 · 229 puntos</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.08);border-radius:9px;padding:0.45rem 0.6rem">
-            <span style="font-size:1.2rem">🥇</span>
-            <div>
-              <div style="font-size:0.8rem;font-weight:900;color:#FFD700">Leticia Samaniego</div>
-              <div style="font-size:0.68rem;color:rgba(255,255,255,0.75)">CAMPEONA femenil 55–59 · 212 puntos</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.08);border-radius:9px;padding:0.45rem 0.6rem">
-            <span style="font-size:1.2rem">🥇</span>
-            <div>
-              <div style="font-size:0.8rem;font-weight:900;color:#FFD700">Jesús Mendoza</div>
-              <div style="font-size:0.68rem;color:rgba(255,255,255,0.75)">CAMPEÓN varonil 45–49 · 201 puntos</div>
-            </div>
-          </div>
-        </div>
-        <div style="margin-top:0.7rem">
-          <div style="font-size:0.65rem;font-weight:700;color:rgba(255,215,0,0.4);margin-bottom:0.3rem;text-transform:uppercase">📸 Fotos de la premiación</div>
-          <div id="foto-grid-masters-final" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:8px;overflow:hidden;min-height:48px">
-            <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);text-align:center;padding:0.5rem;grid-column:1/-1">Las fotos aparecerán aquí</div>
-          </div>
-          <button id="btn-subir-masters-final" onclick="abrirSubirFotoResultado('masters-final')" style="display:none;margin-top:0.4rem;font-size:0.68rem;background:rgba(255,215,0,0.15);border:1px solid #FFD700;color:#FFD700;border-radius:7px;padding:4px 12px;cursor:pointer;font-weight:700">+ Subir fotos</button>
-        </div>
-      </div>
-
-      <!-- Próximos resultados: estructura lista -->
-      <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);text-align:center;margin-top:0.3rem">
-        Los resultados de cada etapa se irán publicando aquí conforme avance la temporada.
+    <!-- ===== Tramo 2: frase de la semana ===== -->
+    <section class="ls-c ls-frase" aria-labelledby="ls-t-frase">
+      <h2 id="ls-t-frase" class="ls-h2">Frase <span class="ls-s">de la semana</span></h2>
+      <figure class="hero-frase" id="hero-frase">
+        <blockquote id="hero-frase-texto">&nbsp;</blockquote>
+        <figcaption id="hero-frase-autor"></figcaption>
+      </figure>
+      <div class="ls-frase-pie">
+        <span class="ls-dato" id="hero-frase-sem">Frase de la semana</span>
+        <button type="button" class="ls-btn ls-btn-oro" onclick="fraseHistoria()">Compartir en historia</button>
       </div>
     </section>
 
@@ -4152,19 +4170,6 @@ body.blog-active #tab-timer { display: none !important; }
       <h2 id="ls-t-muro" class="ls-h2">Lo último <span class="ls-s">del muro</span></h2>
       <div class="home-muro" id="home-muro"></div>
       <button type="button" class="ls-btn ls-btn-linea" onclick="openBlog()">Ver todo el muro</button>
-    </section>
-
-    <!-- ===== Tramo 8: el coach ===== -->
-    <section class="ls-c ls-coach" aria-labelledby="ls-t-coach">
-      <h2 id="ls-t-coach" class="ls-h2">Tu <span class="ls-s">coach</span></h2>
-      <p class="ls-coach-nombre">Sergio "Checo" Villarreal</p>
-      <p class="ls-texto">ASCA Level 4 Certified · Lic. en Acondicionamiento Físico · 30 años entrenando en La Laguna.</p>
-      <div class="ls-cifras ls-cifras-claro">
-        <div><b data-cuenta="30" data-suf="+">30+</b><span>años de experiencia</span></div>
-        <div><b data-cuenta="60" data-suf="+">60+</b><span>medallas panamericanas</span></div>
-        <div><b data-cuenta="4">4</b><span>mundiales</span></div>
-      </div>
-      <button type="button" class="ls-btn ls-btn-azul" onclick="showTab('profile')">Conoce al coach</button>
     </section>
 
     <!-- ===== Patrocinadores ===== -->
@@ -4190,6 +4195,8 @@ body.blog-active #tab-timer { display: none !important; }
       </ul>
       <p class="ls-firma">Fuertes y Valientes — Josué 1:9</p>
     </section>
+
+    <a id="ls-flota" class="ls-flota" href="https://wa.me/528713164850?text=Hola%20Coach%20Sergio,%20quiero%20agendar%20una%20clase%20muestra%20en%20Laguna%20Swim" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Agenda tu clase muestra</a>
 
   </div>
   </div>

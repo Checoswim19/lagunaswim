@@ -125,6 +125,7 @@
     'Equipo · Libros · Viajes Oceanman': 'Gear · Books · Oceanman Trips',
     'Muro': 'Wall', 'Noticias, tips y reseñas': 'News, tips and reviews',
     'Contacto': 'Contact', 'Inscríbete por WhatsApp · 871 316 4850': 'Sign up via WhatsApp · 871 316 4850',
+    'Vive': 'Live', 'el equipo': 'the team', 'Retos, eventos y comunidad Laguna Swim.': 'Challenges, events and the Laguna Swim community.',
     'Fuertes y Valientes — Josué 1:9': 'Strong and Courageous — Joshua 1:9',
 
     // ---- Tienda: equipo recomendado ----

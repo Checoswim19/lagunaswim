@@ -56,6 +56,17 @@
     });
   }
 
+  // Boton fijo "Agenda tu clase muestra": aparece al salir de la portada
+  var flota = document.getElementById('ls-flota'), hero = raiz.querySelector('.ls-hero');
+  if(flota && hero && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      var visible = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+      flota.classList.toggle('on', visible);
+      flota.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      flota.tabIndex = visible ? 0 : -1;
+    }, {threshold:0}).observe(hero);
+  }
+
   // La foto de portada se desplaza mas lento que la pagina
   var media = raiz.querySelector('.ls-hero-media');
   if(media && !quieto){
