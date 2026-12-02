@@ -125,6 +125,7 @@
     'Equipo · Libros · Viajes Oceanman': 'Gear · Books · Oceanman Trips',
     'Muro': 'Wall', 'Noticias, tips y reseñas': 'News, tips and reviews',
     'Contacto': 'Contact', 'Inscríbete por WhatsApp · 871 316 4850': 'Sign up via WhatsApp · 871 316 4850',
+    'Nuestro': 'Our', 'Un año de alberca, mar y medallas. Fuertes y Valientes.': 'A year of pool, sea and medals. Strong and Courageous.', 'Con la bandera en alto': 'Flag held high', 'A la salida': 'At the start', 'Entrenando al sol': 'Training in the sun', 'Todo el equipo': 'The whole team', 'Campeones': 'Champions', 'Infantil': 'Kids',
     'Vive': 'Live', 'el equipo': 'the team', 'Retos, eventos y comunidad Laguna Swim.': 'Challenges, events and the Laguna Swim community.',
     'Fuertes y Valientes — Josué 1:9': 'Strong and Courageous — Joshua 1:9',
 
