@@ -4143,11 +4143,15 @@ body.blog-active #tab-timer { display: none !important; }
       <p class="ls-texto">¿Viajamos a competencia? Busca tu vuelo desde Torreón o desde Monterrey: tú decides cuál sale mejor.</p>
       <div class="ls-sede">
         <h3>✈️ Desde Torreón (TRC)</h3>
-        <div id="vuelos-trc" data-src="https://tpwdgt.com/content?currency=usd&amp;trs=522266&amp;shmarker=722173&amp;locale=es&amp;default_origin=TRC&amp;stops=any&amp;show_hotels=false&amp;powered_by=true&amp;border_radius=0&amp;plain=true&amp;color_button=%2300A991&amp;color_button_text=%23ffffff&amp;promo_id=3414&amp;campaign_id=111"><button type="button" class="ls-btn ls-btn-vidrio" onclick="cargarVuelos('vuelos-trc')">Buscar vuelos desde Torreón</button></div>
+        <button type="button" class="ls-btn ls-btn-vidrio" id="vuelos-trc-btn" onclick="cargarVuelos('trc')">Buscar vuelos desde Torreón</button>
+        <p class="ls-nota" id="vuelos-trc-msg" role="status" aria-live="polite"></p>
+        <div id="vuelos-trc" class="ls-vuelos-caja"></div>
       </div>
       <div class="ls-sede">
         <h3>✈️ Desde Monterrey (MTY)</h3>
-        <div id="vuelos-mty" data-src="https://tpwdgt.com/content?currency=usd&amp;trs=522266&amp;shmarker=722173&amp;locale=es&amp;default_origin=MTY&amp;stops=any&amp;show_hotels=false&amp;powered_by=true&amp;border_radius=0&amp;plain=true&amp;color_button=%2300A991&amp;color_button_text=%23ffffff&amp;promo_id=3414&amp;campaign_id=111"><button type="button" class="ls-btn ls-btn-vidrio" onclick="cargarVuelos('vuelos-mty')">Buscar vuelos desde Monterrey</button></div>
+        <button type="button" class="ls-btn ls-btn-vidrio" id="vuelos-mty-btn" onclick="cargarVuelos('mty')">Buscar vuelos desde Monterrey</button>
+        <p class="ls-nota" id="vuelos-mty-msg" role="status" aria-live="polite"></p>
+        <div id="vuelos-mty" class="ls-vuelos-caja"></div>
       </div>
       <p class="ls-nota">Buscador de vuelos verificado por Aviasales / Travelpayouts. Es un enlace de afiliado: si compras por aquí, Laguna Swim recibe una pequeña comisión, sin costo extra para ti.</p>
     </section>
@@ -15210,17 +15214,44 @@ function nombreMesActual() { return MESES_ES[new Date().getMonth()]; }
 var CIERRE_MES_ANTERIOR = { ym: '2026-11', nombre: 'noviembre', hasta: new Date('2026-12-02T00:00:00-06:00').getTime() };
 // Buscador de vuelos (Travelpayouts): se carga solo al tocar el botón, para no hacer pesada la página
 // (en celulares con poca memoria, cargarlo siempre puede recargar la página al girar o abrir el teclado).
-function cargarVuelos(id) {
-  var box = document.getElementById(id);
-  if (!box) return;
-  var src = box.getAttribute('data-src') || '';
-  if (src.indexOf('https://tpwdgt.com/content?') !== 0) return;   // solo el dominio de Travelpayouts
-  box.textContent = 'Cargando buscador…';
+// Las ligas viven aquí (no en atributos data-src) porque el script de afiliado de Travelpayouts trata
+// cualquier [data-src] como imagen y vaciaba las cajas junto con sus botones.
+var VUELOS_TP = 'https://tpwdgt.com/content?currency=usd&trs=522266&shmarker=722173&locale=es&stops=any&show_hotels=false&powered_by=true&border_radius=0&plain=true&color_button=%2300A991&color_button_text=%23ffffff&promo_id=3414&campaign_id=111&default_origin=';
+var VUELOS_ORIGEN = { trc: 'TRC', mty: 'MTY' };
+function cargarVuelos(clave) {
+  var origen = VUELOS_ORIGEN[clave];
+  var box = document.getElementById('vuelos-' + clave);
+  var btn = document.getElementById('vuelos-' + clave + '-btn');
+  var msg = document.getElementById('vuelos-' + clave + '-msg');
+  if (!origen || !box || box.querySelector('tp-cascoon')) return;
+  box.innerHTML = '';
+  if (btn) btn.disabled = true;
+  if (msg) msg.textContent = 'Cargando buscador…';
+  var listo = false;
+  function fallo() {
+    if (listo) return; listo = true;
+    box.innerHTML = '';
+    if (btn) { btn.disabled = false; btn.textContent = 'Intentar de nuevo'; btn.style.display = ''; }
+    if (msg) msg.textContent = 'No se pudo cargar el buscador. Revisa tu internet e intenta de nuevo.';
+  }
   var sc = document.createElement('script');
-  sc.async = true; sc.charset = 'utf-8'; sc.src = src;
-  sc.onload = function() { if (box.textContent === 'Cargando buscador…') box.textContent = ''; };
-  sc.onerror = function() { box.textContent = 'No se pudo cargar el buscador. Intenta de nuevo más tarde.'; };
+  sc.async = true; sc.charset = 'utf-8'; sc.src = VUELOS_TP + origen;
+  sc.onerror = fallo;
   box.appendChild(sc);
+  // El widget se dibuja dentro de <tp-cascoon>; esperamos a que tenga altura (nunca vaciamos la caja si ya está)
+  var t0 = Date.now();
+  (function revisar() {
+    if (listo) return;
+    var w = box.querySelector('tp-cascoon');
+    if (w && w.offsetHeight > 40) {
+      listo = true;
+      if (msg) msg.textContent = '';
+      if (btn) btn.style.display = 'none';
+      return;
+    }
+    if (Date.now() - t0 > 15000) return fallo();
+    setTimeout(revisar, 300);
+  })();
 }
 
 function mesAnteriorAbierto() { return Date.now() < CIERRE_MES_ANTERIOR.hasta; }

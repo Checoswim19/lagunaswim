@@ -263,3 +263,5 @@ body.v7 .bnav-item.active{opacity:1;color:var(--gold,#ffd700);background:rgba(25
 .ls-flota.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .ls-flota:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.ls-flota{transition:none}}
+.ls-vuelos .ls-nota:empty{display:none}
+.ls-vuelos .ls-btn[disabled]{opacity:.6}
