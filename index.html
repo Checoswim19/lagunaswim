@@ -15212,15 +15212,39 @@ var CIERRE_MES_ANTERIOR = { ym: '2026-11', nombre: 'noviembre', hasta: new Date(
 // (en celulares con poca memoria, cargarlo siempre puede recargar la página al girar o abrir el teclado).
 function cargarVuelos(id) {
   var box = document.getElementById(id);
-  if (!box) return;
+  if (!box || box.getAttribute('data-cargando')) return;
   var src = box.getAttribute('data-src') || '';
   if (src.indexOf('https://tpwdgt.com/content?') !== 0) return;   // solo el dominio de Travelpayouts
-  box.textContent = 'Cargando buscador…';
+  box.setAttribute('data-cargando', '1');
+  var aviso = document.createElement('p');
+  aviso.className = 'ls-nota'; aviso.textContent = 'Cargando buscador…';
+  box.textContent = ''; box.appendChild(aviso);
+  var listo = false;
+  function respaldo() {
+    if (listo) return;
+    listo = true; box.removeAttribute('data-cargando');
+    box.textContent = '';
+    var p = document.createElement('p'); p.className = 'ls-nota';
+    p.textContent = 'El buscador no abrió (a veces lo bloquea el navegador o un bloqueador de anuncios). ';
+    var a = document.createElement('a');
+    a.href = 'https://www.aviasales.com/?marker=722173'; a.target = '_blank'; a.rel = 'noopener sponsored';
+    a.className = 'ls-btn ls-btn-vidrio'; a.textContent = 'Abrir Aviasales';
+    var r = document.createElement('button');
+    r.type = 'button'; r.className = 'ls-btn ls-btn-vidrio'; r.textContent = 'Reintentar';
+    r.onclick = function() { box.setAttribute('data-cargando', ''); box.removeAttribute('data-cargando'); cargarVuelos(id); };
+    box.appendChild(p); box.appendChild(a); box.appendChild(r);
+  }
   var sc = document.createElement('script');
   sc.async = true; sc.charset = 'utf-8'; sc.src = src;
-  sc.onload = function() { if (box.textContent === 'Cargando buscador…') box.textContent = ''; };
-  sc.onerror = function() { box.textContent = 'No se pudo cargar el buscador. Intenta de nuevo más tarde.'; };
+  sc.onerror = respaldo;
   box.appendChild(sc);
+  // Si en 8 s el widget no puso nada junto al script, se ofrece el respaldo.
+  setTimeout(function() {
+    if (listo) return;
+    var hijos = box.children.length;                       // aviso + script (+ lo que agregue el widget)
+    if (hijos <= 2 && !box.querySelector('iframe')) respaldo();
+    else { listo = true; if (aviso.parentNode) aviso.parentNode.removeChild(aviso); }
+  }, 8000);
 }
 
 function mesAnteriorAbierto() { return Date.now() < CIERRE_MES_ANTERIOR.hasta; }
