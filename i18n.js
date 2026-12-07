@@ -19,10 +19,10 @@
     'años': 'years', 'Nivel 4': 'Level 4', 'sedes': 'venues', 'medallas Panam': 'Pan Am medals',
 
     // ---- Aniversario ----
-    'Nuestro primer': 'Our first', 'aniversario': 'anniversary',
-    'Laguna Swim International cumple': 'Laguna Swim International turns',
-    '1 año': '1 year old',
-    'el 14 de diciembre. Gracias por ser parte del equipo. 🎉': 'on December 14. Thank you for being part of the team. 🎉',
+    '30 años de historia ·': '30 years of history ·', '1 año de nueva identidad': '1 year of a new identity',
+    'El equipo Laguna Swim tiene una historia de aproximadamente 30 años formando nadadores en La Laguna. El 14 de diciembre de 2025 comenzó una nueva etapa bajo el nombre y la identidad de Laguna Swim International. Gracias por ser parte de este nuevo capítulo.':
+      'The Laguna Swim team has a history of about 30 years developing swimmers in La Laguna. On December 14, 2025 a new chapter began under the name and identity of Laguna Swim International. Thank you for being part of this new chapter.',
+    '30 años formando nadadores. 1 año como Laguna Swim International.': '30 years developing swimmers. 1 year as Laguna Swim International.',
     'días': 'days', 'horas': 'hours', 'seg': 'sec',
 
     // ---- Frase ----
@@ -60,8 +60,10 @@
 
     // ---- Juegos ----
     'Juega': 'Play', 'y compite': '& compete',
-    'Reto 50 m · 4 estilos': '50 m Challenge · 4 strokes',
-    'Reto de 4 estilos en alberca. Demuestra tu velocidad y rompe tu récord.': '4-stroke challenge in the pool. Show your speed and break your record.',
+    'Novedad del equipo': 'Team news', 'Reto 50 m libre': '50 m Freestyle Challenge',
+    'Compite contra tres rivales virtuales en una alberca olímpica. La cámara detecta tus brazadas reales.':
+      'Race three virtual rivals in an Olympic pool. The camera detects your real strokes.',
+    'Jugar ahora': 'Play now', 'Ver ranking': 'See ranking',
     'Aguas abiertas': 'Open water', 'Nuevo': 'New',
     '5 niveles desde entrenamiento hasta la Gran Travesía 10K con Coach Checo.': '5 levels from training to the 10K Great Crossing with Coach Checo.',
     'Partido internacional con salida oficial, tomas de tiro en primera persona y duelo 1v1 en línea.':
@@ -114,6 +116,7 @@
     'Tu': 'Your',
     'ASCA Level 4 Certified · Lic. en Acondicionamiento Físico · 30 años entrenando en La Laguna.':
       'ASCA Level 4 Certified · B.Sc. in Physical Conditioning · 30 years coaching in La Laguna.',
+    '30 años formando nadadores en La Laguna': '30 years developing swimmers in La Laguna',
     'años de experiencia': 'years of experience', 'medallas panamericanas': 'Pan American medals', 'mundiales': 'world championships',
     'Conoce al coach': 'Meet the coach',
     'Nuestros': 'Our', 'patrocinadores': 'sponsors',
@@ -204,7 +207,7 @@
 
   // Atributos con texto visible o leído por lectores de pantalla
   var ATTR_EN = {
-    'Cuenta regresiva para el primer aniversario': 'Countdown to our first anniversary',
+    'Cuenta regresiva al primer aniversario de la identidad Laguna Swim International': 'Countdown to the first anniversary of the Laguna Swim International identity',
     'Cuenta regresiva Gijón': 'Gijón countdown',
     'Datos del equipo': 'Team facts'
   };

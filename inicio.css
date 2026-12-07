@@ -154,6 +154,12 @@ body.v3-fluid .ls-inicio *{transition:none}
 .ls-cargando{text-align:center;padding:14px;color:var(--suave)}
 .ls-semana .ls-acciones .ls-btn-linea{border:1px solid rgba(255,255,255,.25)}
 
+/* ---------- tarjeta Reto 50 m (Juega y compite; el juego solo abre con "Jugar ahora") ---------- */
+.ls-reto50{margin:16px 0 0;padding:20px 18px;border-radius:var(--r-sm);background:rgba(3,16,36,.42);border:1px solid rgba(255,215,0,.35)}
+.ls-reto50-tag{margin-left:0}
+.ls-reto50-titulo{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:12px 0 6px!important}
+.ls-reto50 .ls-acciones{margin-top:16px}
+
 /* ---------- filas (simuladores, unete) ---------- */
 .ls-lista{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .ls-fila{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:14px;min-height:70px;padding:16px 16px 16px 18px;border-radius:var(--r-sm);
