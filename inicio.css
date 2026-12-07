@@ -306,3 +306,23 @@ body.ls-barras-ocultas .ls-flota.on{opacity:0;transform:translate(-50%,16px);poi
 .ls-vuelos .ls-nota:empty{display:none}
 .ls-vuelos .ls-btn[disabled]{opacity:.6}
 .ls-vuelos .ls-sede .ls-btn{width:100%}
+
+/* ===== Ranking: mejores tiempos por año ===== */
+.rank-anios-box{margin:1.6rem 0 1rem}
+.rank-anios-tit{font-size:.95rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.rank-anios{display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.rank-anios::-webkit-scrollbar{display:none}
+.rank-anio{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.rank-anio.on{background:#ffd700;border-color:#ffd700;color:#0a1628}
+.rank-anio:focus-visible{outline:3px solid #ffd700;outline-offset:2px}
+.rank-mejores-head{margin:.2rem 0 .8rem}
+.rank-mejores-tit{font-size:1.25rem;font-weight:800;color:#fff}
+.rank-mejores-tit span{color:#ffd700}
+.rank-mejores-sub{font-size:.8rem;color:rgba(255,255,255,.65);margin-top:.2rem}
+.rank-mejor{display:grid;grid-template-columns:1fr auto;grid-template-areas:"prueba tiempo" "nombre tiempo";gap:2px 10px;width:100%;text-align:left;padding:.75rem .9rem;margin-bottom:.5rem;border-radius:14px;border:0;background:rgba(255,255,255,.06);color:#fff;font:inherit;cursor:pointer}
+.rank-mejor:focus-visible{outline:3px solid #ffd700;outline-offset:2px}
+.rank-mejor-prueba{grid-area:prueba;font-size:.78rem;font-weight:700;color:#7dd3fc}
+.rank-mejor-prueba small{color:rgba(255,255,255,.55);font-weight:600;margin-left:4px}
+.rank-mejor-nombre{grid-area:nombre;font-size:.95rem;font-weight:700;min-width:0}
+.rank-mejor-nombre small{display:block;font-size:.72rem;font-weight:500;color:rgba(255,255,255,.55);margin-top:1px}
+.rank-mejor-tiempo{grid-area:tiempo;align-self:center;font-size:1.15rem;font-weight:800;color:#ffd700;font-variant-numeric:tabular-nums}
