@@ -70,7 +70,7 @@ body.v3-fluid .ls-inicio *{transition:none}
 }
 
 /* ================= ACCESOS RÁPIDOS ================= */
-.ls-accesos{margin-top:28px}
+.ls-accesos{margin-top:22px}
 .ls-accesos ul{list-style:none;margin:0;padding:4px var(--m) 8px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--m);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .ls-accesos ul::-webkit-scrollbar{display:none}
 .ls-accesos li{flex:none;scroll-snap-align:start}
@@ -264,6 +264,17 @@ body.v7 .bnav-item.active{opacity:1;color:var(--gold,#ffd700);background:rgba(25
   background:rgba(3,16,36,.72);border:0}
 .ls-lang:hover{background:rgba(3,16,36,.9)}
 .ls-lang:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ---------- Sin pestañas abajo: todo se abre desde los íconos de Inicio ---------- */
+.bnav{display:none!important}
+body,body.v7{--bnav-h:0px}
+body.v7 .spons-bar,.spons-bar{bottom:calc(10px + env(safe-area-inset-bottom))}
+.ls-acciones-arriba{margin:0 0 18px}
+/* Botón para regresar, fijo arriba en cada pantalla */
+.ls-volver{position:sticky;top:66px;z-index:80;align-self:flex-start;display:inline-flex;align-items:center;gap:.4em;min-height:44px;margin:10px 0 4px;padding:0 18px;border:0;border-radius:999px;
+  background:rgba(3,16,36,.85);color:#fff;font:700 .9375rem/1 -apple-system,'Inter',system-ui,sans-serif;cursor:pointer}
+.ls-volver span{color:#ffd700;font-size:1.1em}
+.ls-volver:focus-visible{outline:3px solid #ffd700;outline-offset:2px}
 
 /* En Inicio, la barra de patrocinadores se esconde al bajar y vuelve al subir (más espacio en el celular) */
 .spons-bar{transition:transform .3s var(--glide,ease),opacity .25s ease}

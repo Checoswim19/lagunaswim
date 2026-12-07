@@ -3694,7 +3694,7 @@ body.blog-active #tab-timer { display: none !important; }
   <span class="oc-b" style="left:84.3%;width:8.5px;height:8.5px;animation-duration:16.6s;animation-delay:-9.5s;"></span>
 </div>
 <!-- ============ NUEVO V2: HEADER REDISEÑADO ============ -->
-<div class="v2-app-header">
+<div class="v2-app-header" role="button" tabindex="0" aria-label="Ir a Inicio" onclick="showTab('timer')" onkeydown="if(event.key==='Enter')showTab('timer')" style="cursor:pointer">
   <div class="v2-app-header-logo">
     <img src="https://res.cloudinary.com/dg84htrzg/image/upload/f_auto,q_auto,w_256/v1778390443/ChatGPT_Image_9_may_2026_11_17_28_p.m._geedfw.png" alt="Laguna Swim International">
   </div>
@@ -3789,9 +3789,6 @@ body.blog-active #tab-timer { display: none !important; }
           <a class="ls-btn ls-btn-linea" href="#horarios">Horarios y precios</a>
         </div>
         <p class="ls-verso ls-in" style="--d:3">Fuertes y Valientes · Josué 1:9</p>
-        <ul class="ls-sellos ls-in" style="--d:4" aria-label="Datos del equipo">
-          <li><b>30+</b> años</li><li><b>ASCA</b> Nivel 4</li><li><b>2</b> sedes</li><li><b>60+</b> medallas Panam</li>
-        </ul>
       </div>
     </section>
 
@@ -3800,13 +3797,11 @@ body.blog-active #tab-timer { display: none !important; }
       <ul>
         <li><a class="ls-acceso" href="#horarios"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Horarios y precios</span></a></li>
         <li><a class="ls-acceso" href="https://wa.me/528713164850?text=Hola%20Coach%20Sergio,%20quiero%20inscribirme%20en%20Laguna%20Swim" target="_blank" rel="noopener"><span class="ls-acceso-ico ls-acceso-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M9 11h6M9 14h4"/></svg></span><span>Inscríbete</span></a></li>
-        <li><a class="ls-acceso" href="#coach"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Tu coach</span></a></li>
-        <li><a class="ls-acceso" href="#resultados"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8"/></svg></span><span>Resultados</span></a></li>
+        <li><a class="ls-acceso" href="#resultados"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></span><span>Resultados y rankings</span></a></li>
         <li><a class="ls-acceso" href="#eventos"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><span>Eventos</span></a></li>
-        <li><a class="ls-acceso" href="#reto-mes"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9c2 0 2-1.5 4.5-1.5S10 9 12 9s2-1.5 4.5-1.5S19 9 21 9M3 15c2 0 2-1.5 4.5-1.5S10 15 12 15s2-1.5 4.5-1.5S19 15 21 15"/></svg></span><span>Reto del mes</span></a></li>
-        <li><a class="ls-acceso" href="#juegos"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L14 15h-4l-.7.6A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4Z"/><path d="M8 10.5v3M6.5 12h3"/></svg></span><span>Juegos</span></a></li>
+        <li><a class="ls-acceso" href="#reto-mes"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L14 15h-4l-.7.6A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4Z"/><path d="M8 10.5v3M6.5 12h3"/></svg></span><span>Retos y juegos</span></a></li>
         <li><button type="button" class="ls-acceso" onclick="showTab('store')"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>Tienda</span></button></li>
-        <li><button type="button" class="ls-acceso" onclick="openBlog()"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h11v14H6a1 1 0 0 1-1-1Z"/><path d="M16 9h3v9a1 1 0 0 1-2 0V9M8 9h5M8 12h5M8 15h3"/></svg></span><span>Muro</span></button></li>
+        <li><button type="button" class="ls-acceso" onclick="showTab('profile')"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Coach</span></button></li>
       </ul>
     </nav>
 
@@ -3881,7 +3876,10 @@ body.blog-active #tab-timer { display: none !important; }
     <!-- ===== Resultados de competencias ===== -->
     <section class="ls-c ls-resultados" id="sec-resultados-comp" aria-labelledby="ls-t-resultados-comp">
       <span id="resultados" class="ls-ancla" aria-hidden="true"></span>
-      <h2 id="ls-t-resultados-comp" class="ls-h2">Resultados. <span class="ls-gris">Lo que logra el equipo.</span></h2>
+      <h2 id="ls-t-resultados-comp" class="ls-h2">Resultados y rankings. <span class="ls-gris">Lo que logra el equipo.</span></h2>
+      <div class="ls-acciones ls-acciones-arriba">
+        <button type="button" class="ls-btn ls-btn-oro" onclick="showTab('ranking')">Ver rankings y diplomas</button>
+      </div>
       <div class="ls-res-grid">
         <!-- === Serial Municipal Masters Final === -->
         <article class="ls-res ls-res-oro">
@@ -4555,6 +4553,7 @@ body.blog-active #tab-timer { display: none !important; }
 <!-- <<< BLOG SCREENS <<< -->
 
 <div id="tab-store" class="tab">
+  <button type="button" class="ls-volver" onclick="showTab('timer')"><span aria-hidden="true">←</span> Inicio</button>
   <div class="hdr">
     <img src="https://res.cloudinary.com/dg84htrzg/image/upload/f_auto,q_auto,w_256/v1778390443/ChatGPT_Image_9_may_2026_11_17_28_p.m._geedfw.png" class="logo-img" alt="">
     <div>
@@ -4850,6 +4849,7 @@ body.blog-active #tab-timer { display: none !important; }
 
 <!-- ============ RANKING TAB ============ -->
 <div id="tab-ranking" class="tab">
+  <button type="button" class="ls-volver" onclick="showTab('timer')"><span aria-hidden="true">←</span> Inicio</button>
   <div class="hdr">
     <img src="https://res.cloudinary.com/dg84htrzg/image/upload/f_auto,q_auto,w_256/v1778390443/ChatGPT_Image_9_may_2026_11_17_28_p.m._geedfw.png" class="logo-img" alt="">
     <div>
@@ -5282,6 +5282,7 @@ Pedro Lopez, M, M40-44, 50, Pecho, 0:34.50, Master Nacional, 2024"></textarea>
 
 <!-- ============ WORKOUT TAB ============ -->
 <div id="tab-workout" class="tab">
+  <button type="button" class="ls-volver" onclick="showTab('profile')"><span aria-hidden="true">←</span> Coach</button>
   <div class="hdr">
     <img src="https://res.cloudinary.com/dg84htrzg/image/upload/f_auto,q_auto,w_256/v1778390443/ChatGPT_Image_9_may_2026_11_17_28_p.m._geedfw.png" class="logo-img" alt="">
     <div>
@@ -6084,6 +6085,7 @@ Pedro Lopez, M, M40-44, 50, Pecho, 0:34.50, Master Nacional, 2024"></textarea>
 
 <!-- ============ PROFILE TAB ============ -->
 <div id="tab-profile" class="tab">
+  <button type="button" class="ls-volver" onclick="showTab('timer')"><span aria-hidden="true">←</span> Inicio</button>
   <div class="hdr">
     <img src="https://res.cloudinary.com/dg84htrzg/image/upload/f_auto,q_auto,w_256/v1778390443/ChatGPT_Image_9_may_2026_11_17_28_p.m._geedfw.png" class="logo-img" alt="">
     <div>
@@ -6106,6 +6108,16 @@ Pedro Lopez, M, M40-44, 50, Pecho, 0:34.50, Master Nacional, 2024"></textarea>
     <div class="stat-box"><div class="stat-num">60+</div><div class="stat-lbl">Medallas Panam</div></div>
     <div class="stat-box"><div class="stat-num">80+</div><div class="stat-lbl">Nadadores/evento</div></div>
   </div>
+  <!-- ===== HERRAMIENTAS (antes pestaña "Tools"; ahora vive dentro de Coach) ===== -->
+  <div onclick="showTab('workout')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')showTab('workout')" style="display:flex;align-items:center;gap:0.8rem;background:rgba(255,215,0,0.12);border-radius:14px;padding:0.9rem 1rem;margin:0.4rem 0 0.9rem;cursor:pointer">
+    <div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.12);display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffd700" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M10 3h4M12 3v3"/></svg></div>
+    <div style="flex:1">
+      <div style="font-weight:900;font-size:1rem">Herramientas de entrenamiento</div>
+      <div style="font-size:0.8125rem;color:var(--accent-soft);margin-top:1px">Entreno del día, plan semanal, drills y nadadores</div>
+    </div>
+    <div style="color:var(--gold);font-size:1.3rem">&#8250;</div>
+  </div>
+
   <!-- ===== ACCESO BLOG / MURO INFORMATIVO ===== -->
   <div onclick="openBlog()" style="display:flex;align-items:center;gap:0.8rem;background:linear-gradient(135deg,rgba(56,189,248,0.16),rgba(255,215,0,0.10));border:1px solid rgba(56,189,248,0.35);border-radius:14px;padding:0.9rem 1rem;margin:0.4rem 0 0.9rem;cursor:pointer">
     <div style="font-size:1.8rem">&#128240;</div>
