@@ -265,6 +265,16 @@ body.v7 .bnav-item.active{opacity:1;color:var(--gold,#ffd700);background:rgba(25
 .ls-lang:hover{background:rgba(3,16,36,.9)}
 .ls-lang:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
+/* ---------- Pantallas dentro de Inicio: cada ícono abre la suya ---------- */
+.ls-inicio:not([data-vista-activa="inicio"]) [data-home],
+.ls-inicio:not([data-vista-activa="resultados"]) [data-vista="resultados"],
+.ls-inicio:not([data-vista-activa="eventos"]) [data-vista="eventos"],
+.ls-inicio:not([data-vista-activa="retos"]) [data-vista="retos"]{display:none!important}
+.ls-inicio .ls-vista-volver{display:none;margin-left:var(--m)}
+.ls-inicio:not([data-vista-activa="inicio"]) .ls-vista-volver{display:inline-flex}
+.ls-inicio:not([data-vista-activa="inicio"]) .ls-vista-volver + * ,
+.ls-inicio:not([data-vista-activa="inicio"]) [data-vista]{margin-top:24px}
+
 /* ---------- Sin pestañas abajo: todo se abre desde los íconos de Inicio ---------- */
 .bnav{display:none!important}
 body,body.v7{--bnav-h:0px}

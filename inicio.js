@@ -45,14 +45,48 @@
     piezas.forEach(function(el){ el.classList.add('ls-ya'); });
   }
 
-  // Accesos y enlaces internos (#horarios, #coach...): desplazamiento suave sin cambiar la dirección
+  // Pantallas dentro de Inicio (Resultados, Eventos, Retos): cada ícono abre la suya.
+  // La dirección cambia a #resultados, #eventos o #retos para que el botón "atrás" del celular regrese.
+  var VISTAS = ['inicio','resultados','eventos','retos'];
+  window.lsVista = function(nombre, sinHistorial){
+    if(VISTAS.indexOf(nombre) < 0) nombre = 'inicio';
+    if(raiz.getAttribute('data-vista-activa') !== nombre){
+      raiz.setAttribute('data-vista-activa', nombre);
+      if(!sinHistorial){
+        try { history.pushState({lsVista:nombre}, '', nombre === 'inicio' ? location.pathname + location.search : '#' + nombre); } catch(e){}
+      }
+    }
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener('popstate', function(){
+    var h = (location.hash || '').slice(1);
+    lsVista(VISTAS.indexOf(h) > 0 ? h : 'inicio', true);
+  });
+  (function(){ var h = (location.hash || '').slice(1); if(VISTAS.indexOf(h) > 0) lsVista(h, true); })();
+  // Al volver a la pestaña de Inicio (logo, "← Inicio" de otras pantallas) se muestra la portada
+  if(typeof window.showTab === 'function'){
+    var showTabOriginal = window.showTab;
+    window.showTab = function(t){
+      if((t || '').replace(/^tab-/, '') === 'timer') lsVista('inicio', raiz.getAttribute('data-vista-activa') === 'inicio');
+      return showTabOriginal.apply(this, arguments);
+    };
+  }
+
+  // Enlaces internos (#horarios, #eventos, #aniversario...): abren la pantalla que los contiene y bajan hasta ahí
   raiz.addEventListener('click', function(ev){
     var a = ev.target.closest && ev.target.closest('a[href^="#"]');
     if(!a) return;
     var destino = document.getElementById(a.getAttribute('href').slice(1));
     if(!destino) return;
     ev.preventDefault();
-    destino.scrollIntoView({behavior: quieto ? 'auto' : 'smooth', block:'start'});
+    var grupo = destino.closest('[data-vista]');
+    var vista = grupo ? grupo.getAttribute('data-vista') : 'inicio';
+    var cambia = raiz.getAttribute('data-vista-activa') !== vista;
+    if(cambia) lsVista(vista);
+    var primero = grupo ? raiz.querySelector('[data-vista="' + vista + '"]') : null;
+    if(!cambia || !grupo || grupo !== primero){
+      destino.scrollIntoView({behavior: (quieto || cambia) ? 'auto' : 'smooth', block:'start'});
+    }
   });
 
   // Las cifras de la semana laten cuando llegan datos nuevos de Firebase

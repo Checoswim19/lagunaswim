@@ -3771,9 +3771,10 @@ body.blog-active #tab-timer { display: none !important; }
 
   <!-- Home / inicio -->
   <div id="s-home" class="screen active">
-  <div class="ls-inicio">
+  <div class="ls-inicio" data-vista-activa="inicio">
+    <button type="button" class="ls-volver ls-vista-volver" onclick="lsVista('inicio')"><span aria-hidden="true">←</span> Inicio</button>
     <!-- ===== Portada: qué es, para quién y qué hacer (estructura tipo tienda: título + accesos + novedades) ===== -->
-    <section class="ls-hero" aria-labelledby="ls-titulo">
+    <section class="ls-hero" data-home aria-labelledby="ls-titulo">
       <div class="ls-hero-media">
         <img src="img/equipo-bandera.webp" srcset="img/equipo-bandera-800.webp 800w, img/equipo-bandera.webp 1600w" sizes="(min-width:900px) 55vw, 100vw" width="1600" height="1200" alt="El equipo Laguna Swim con la bandera de México en la alberca" fetchpriority="high" decoding="async">
         <span class="ls-hero-der">
@@ -3793,7 +3794,7 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== Accesos rápidos (fila de íconos que se desliza) ===== -->
-    <nav class="ls-accesos" aria-label="Accesos rápidos">
+    <nav class="ls-accesos" data-home aria-label="Accesos rápidos">
       <ul>
         <li><a class="ls-acceso" href="#horarios"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Horarios y precios</span></a></li>
         <li><a class="ls-acceso" href="https://wa.me/528713164850?text=Hola%20Coach%20Sergio,%20quiero%20inscribirme%20en%20Laguna%20Swim" target="_blank" rel="noopener"><span class="ls-acceso-ico ls-acceso-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M9 11h6M9 14h4"/></svg></span><span>Inscríbete</span></a></li>
@@ -3806,7 +3807,7 @@ body.blog-active #tab-timer { display: none !important; }
     </nav>
 
     <!-- ===== Lo más nuevo (tarjetas que se deslizan de lado) ===== -->
-    <section class="ls-c ls-nuevos" aria-labelledby="ls-t-nuevos">
+    <section class="ls-c ls-nuevos" data-home aria-labelledby="ls-t-nuevos">
       <h2 id="ls-t-nuevos" class="ls-h2">Lo más nuevo. <span class="ls-gris">Lo que pasa en el equipo.</span></h2>
       <ul class="ls-carril">
         <li><a class="ls-tarjeta" href="#aniversario">
@@ -3833,7 +3834,7 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== Horarios y precios ===== -->
-    <section class="ls-c ls-horarios" id="horarios" aria-labelledby="ls-t-horarios">
+    <section class="ls-c ls-horarios" data-home id="horarios" aria-labelledby="ls-t-horarios">
       <h2 id="ls-t-horarios" class="ls-h2">Horarios y precios. <span class="ls-gris">Elige tu sede.</span></h2>
       <p class="ls-texto">Principiantes: <strong>3 veces por semana</strong>. Mensualidad según la sede.</p>
       <div class="ls-sedes">
@@ -3861,7 +3862,7 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== El coach ===== -->
-    <section class="ls-c ls-coach" id="coach" aria-labelledby="ls-t-coach">
+    <section class="ls-c ls-coach" data-home id="coach" aria-labelledby="ls-t-coach">
       <h2 id="ls-t-coach" class="ls-h2">Tu coach. <span class="ls-gris">Sergio "Checo" Villarreal.</span></h2>
       <p class="ls-lead">30 años formando nadadores en La Laguna</p>
       <p class="ls-texto">ASCA Level 4 Certified · Lic. en Acondicionamiento Físico · 30 años entrenando en La Laguna.</p>
@@ -3874,7 +3875,7 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== Resultados de competencias ===== -->
-    <section class="ls-c ls-resultados" id="sec-resultados-comp" aria-labelledby="ls-t-resultados-comp">
+    <section class="ls-c ls-resultados" data-vista="resultados" id="sec-resultados-comp" aria-labelledby="ls-t-resultados-comp">
       <span id="resultados" class="ls-ancla" aria-hidden="true"></span>
       <h2 id="ls-t-resultados-comp" class="ls-h2">Resultados y rankings. <span class="ls-gris">Lo que logra el equipo.</span></h2>
       <div class="ls-acciones ls-acciones-arriba">
@@ -3915,7 +3916,7 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== Presumir el mes que cerró (solo se muestra al inicio de mes) ===== -->
-    <section class="ls-c ls-cierre" id="home-mes-anterior" aria-labelledby="ls-t-cierre" hidden>
+    <section class="ls-c ls-cierre" data-vista="resultados" id="home-mes-anterior" aria-labelledby="ls-t-cierre" hidden>
       <h2 id="ls-t-cierre" class="ls-h2">Así cerramos <span class="ls-s" id="cierre-mes">el mes</span>.</h2>
       <p class="ls-texto">Esto lograron nuestros nadadores. ¡Gracias por cada brazada!</p>
       <div class="ls-cifras" style="grid-template-columns:repeat(2,minmax(0,1fr))">
@@ -3935,7 +3936,7 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== Próximos eventos ===== -->
-    <section class="ls-c ls-eventos" id="eventos" aria-labelledby="ls-t-eventos">
+    <section class="ls-c ls-eventos" data-vista="eventos" id="eventos" aria-labelledby="ls-t-eventos">
       <h2 id="ls-t-eventos" class="ls-h2">Próximos eventos. <span class="ls-gris">Compite con el equipo.</span></h2>
       <div class="ls-eventos-grid">
         <figure class="ls-foto-marco">
@@ -3968,7 +3969,7 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== Vuelos para competencias (Travelpayouts / Aviasales) ===== -->
-    <section class="ls-c ls-vuelos" id="vuelos" aria-labelledby="ls-t-vuelos">
+    <section class="ls-c ls-vuelos" data-vista="eventos" id="vuelos" aria-labelledby="ls-t-vuelos">
       <h2 id="ls-t-vuelos" class="ls-h2">Viaja con el equipo. <span class="ls-gris">Busca tu vuelo a la competencia.</span></h2>
       <p class="ls-texto">Busca tu vuelo desde Torreón o desde Monterrey: tú decides cuál sale mejor.</p>
       <div class="ls-sedes">
@@ -3989,7 +3990,7 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== Reto de metros del mes ===== -->
-    <section class="ls-c ls-semana" id="reto-mes" aria-labelledby="ls-t-semana">
+    <section class="ls-c ls-semana" data-vista="retos" id="reto-mes" aria-labelledby="ls-t-semana">
       <h2 id="ls-t-semana" class="ls-h2">Reto de <span class="ls-s" id="home-reto-mes">este mes</span>. <span class="ls-gris">Sube tus metros cada vez que nades.</span></h2>
       <p class="ls-texto">Premio a los más constantes y a los que más metros naden en el mes.</p>
       <div class="ls-cifras" style="grid-template-columns:repeat(2,minmax(0,1fr))">
@@ -4014,7 +4015,7 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== Juega y compite ===== -->
-    <section class="ls-c ls-sims" id="juegos" aria-labelledby="ls-t-sims">
+    <section class="ls-c ls-sims" data-vista="retos" id="juegos" aria-labelledby="ls-t-sims">
       <h2 id="ls-t-sims" class="ls-h2">Juega y compite. <span class="ls-gris">Desde tu celular.</span></h2>
       <article class="ls-reto50" aria-labelledby="ls-t-reto50">
         <em class="ls-nuevo ls-reto50-tag">Novedad del equipo</em>
@@ -4043,7 +4044,7 @@ body.blog-active #tab-timer { display: none !important; }
 
     <!-- ===== Aniversario: ~30 años de historia del equipo; cuenta regresiva al 1er año de la
          identidad Laguna Swim International (nueva etapa iniciada el 14 dic 2025) ===== -->
-    <section class="ls-c ls-aniv" id="aniversario" aria-labelledby="ls-t-aniv">
+    <section class="ls-c ls-aniv" data-vista="eventos" id="aniversario" aria-labelledby="ls-t-aniv">
       <h2 id="ls-t-aniv" class="ls-h2">30 años de historia · <span class="ls-s">1 año de nueva identidad</span></h2>
       <p class="ls-texto">El equipo Laguna Swim tiene una historia de aproximadamente 30 años formando nadadores en La Laguna. El 14 de diciembre de 2025 comenzó una nueva etapa bajo el nombre y la identidad de Laguna Swim International. Gracias por ser parte de este nuevo capítulo.</p>
       <p class="ls-nota">30 años formando nadadores. 1 año como Laguna Swim International.</p>
@@ -4056,7 +4057,7 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== Frase de la semana ===== -->
-    <section class="ls-c ls-frase" aria-labelledby="ls-t-frase">
+    <section class="ls-c ls-frase" data-vista="retos" aria-labelledby="ls-t-frase">
       <h2 id="ls-t-frase" class="ls-h2">Frase <span class="ls-s">de la semana</span></h2>
       <figure class="hero-frase" id="hero-frase">
         <blockquote id="hero-frase-texto">&nbsp;</blockquote>
@@ -4069,35 +4070,20 @@ body.blog-active #tab-timer { display: none !important; }
     </section>
 
     <!-- ===== Lo último del muro (solo si hay publicaciones) ===== -->
-    <section class="ls-c ls-muro" id="home-muro-sec" style="display:none" aria-labelledby="ls-t-muro">
+    <section class="ls-c ls-muro" data-vista="retos" id="home-muro-sec" style="display:none" aria-labelledby="ls-t-muro">
       <h2 id="ls-t-muro" class="ls-h2">Lo último <span class="ls-s">del muro</span></h2>
       <div class="home-muro" id="home-muro"></div>
       <button type="button" class="ls-btn ls-btn-linea" onclick="openBlog()">Ver todo el muro</button>
     </section>
 
     <!-- ===== Patrocinadores ===== -->
-    <section class="ls-c ls-patro" id="home-spons-section" aria-labelledby="ls-t-patro">
+    <section class="ls-c ls-patro" data-home id="home-spons-section" aria-labelledby="ls-t-patro">
       <h2 id="ls-t-patro" class="ls-h2">Patrocinadores. <span class="ls-gris">Gracias por su apoyo.</span></h2>
       <p class="ls-texto">Gracias a ellos hacemos crecer la natación en La Laguna. Tócalos para conocerlos.</p>
       <div class="spons-home-grid" id="home-spons-grid"></div>
-    </section>
-
-    <!-- ===== Únete al equipo (cierre) ===== -->
-    <section class="ls-c ls-mas" aria-labelledby="ls-t-mas">
-      <h2 id="ls-t-mas" class="ls-h2">Únete al equipo. <span class="ls-gris">Entrena, compite y viaja.</span></h2>
-      <div class="ls-par">
-        <figure><img src="img/equipo-alberca.webp" srcset="img/equipo-alberca-800.webp 800w, img/equipo-alberca.webp 1200w" sizes="(max-width:900px) 50vw, 580px" width="1200" height="1600" alt="Cuatro nadadoras del equipo sonríen dentro de la alberca después de entrenar" loading="lazy" decoding="async"><figcaption>Después del entrenamiento.</figcaption></figure>
-        <figure><img src="img/cozumel-playa.webp" srcset="img/cozumel-playa-800.webp 800w, img/cozumel-playa.webp 1200w" sizes="(max-width:900px) 50vw, 580px" width="1200" height="1600" alt="Un nadador del equipo con la playera de Laguna Swim en la playa de Cozumel" loading="lazy" decoding="async"><figcaption>En Cozumel, con la playera del equipo.</figcaption></figure>
-      </div>
-      <ul class="ls-lista">
-        <li><button type="button" class="ls-fila" onclick="showTab('profile')"><span class="ls-fila-txt"><b>Entrena</b><span>Masters · Juvenil · Infantil</span></span><span class="ls-flecha" aria-hidden="true"></span></button></li>
-        <li><button type="button" class="ls-fila" onclick="showTab('ranking')"><span class="ls-fila-txt"><b>Compite</b><span>Rankings y eventos internacionales</span></span><span class="ls-flecha" aria-hidden="true"></span></button></li>
-        <li><button type="button" class="ls-fila" onclick="showTab('store')"><span class="ls-fila-txt"><b>Tienda</b><span>Equipo · Libros · Viajes Oceanman</span></span><span class="ls-flecha" aria-hidden="true"></span></button></li>
-        <li><button type="button" class="ls-fila" onclick="openBlog()"><span class="ls-fila-txt"><b>Muro</b><span>Noticias, tips y reseñas</span></span><span class="ls-flecha" aria-hidden="true"></span></button></li>
-        <li><a class="ls-fila" href="https://wa.me/528713164850?text=Hola%20Coach%20Sergio,%20quiero%20inscribirme%20a%20Laguna%20Swim.%20%C2%BFMe%20das%20informaci%C3%B3n%20de%20d%C3%ADas%20y%20precios%3F" target="_blank" rel="noopener"><span class="ls-fila-txt"><b>Contacto</b><span>Inscríbete por WhatsApp · 871 316 4850</span></span><span class="ls-flecha" aria-hidden="true"></span></a></li>
-      </ul>
       <p class="ls-firma">Fuertes y Valientes — Josué 1:9</p>
     </section>
+
 
     <a id="ls-flota" class="ls-flota" href="https://wa.me/528713164850?text=Hola%20Coach%20Sergio,%20quiero%20inscribirme%20en%20Laguna%20Swim" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Inscríbete ahora</a>
 
