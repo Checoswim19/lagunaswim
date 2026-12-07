@@ -14,7 +14,7 @@
     'Fuertes': 'Strong', 'y Valientes': 'and Courageous', 'Josué 1:9': 'Joshua 1:9',
     'Clases de natación en Torreón para niños, jóvenes y Masters, con el coach Checo Villarreal.':
       'Swimming lessons in Torreón for kids, teens and Masters, with Coach Checo Villarreal.',
-    'Agenda tu clase muestra': 'Book your trial class',
+    'Inscríbete ahora': 'Sign up now',
     'Horarios y precios': 'Schedules & prices',
     'años': 'years', 'Nivel 4': 'Level 4', 'sedes': 'venues', 'medallas Panam': 'Pan Am medals',
 

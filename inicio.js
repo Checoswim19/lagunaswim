@@ -56,7 +56,7 @@
     });
   }
 
-  // Boton fijo "Agenda tu clase muestra": aparece al salir de la portada
+  // Boton fijo "Inscríbete ahora": aparece al salir de la portada
   var flota = document.getElementById('ls-flota'), hero = raiz.querySelector('.ls-hero');
   if(flota && hero && 'IntersectionObserver' in window){
     new IntersectionObserver(function(es){
