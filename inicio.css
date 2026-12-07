@@ -326,3 +326,20 @@ body.ls-barras-ocultas .ls-flota.on{opacity:0;transform:translate(-50%,16px);poi
 .rank-mejor-nombre{grid-area:nombre;font-size:.95rem;font-weight:700;min-width:0}
 .rank-mejor-nombre small{display:block;font-size:.72rem;font-weight:500;color:rgba(255,255,255,.55);margin-top:1px}
 .rank-mejor-tiempo{grid-area:tiempo;align-self:center;font-size:1.15rem;font-weight:800;color:#ffd700;font-variant-numeric:tabular-nums}
+
+/* ===== Resultados: nuestro primer año ===== */
+.ls-anio{margin:18px 0 18px;padding:24px 20px;border-radius:var(--r);background:rgba(255,215,0,.09)}
+.ls-anio-tit{font-size:var(--t-h3);font-weight:800;line-height:1.25;letter-spacing:-.01em;margin:6px 0 10px!important;color:#fff}
+.ls-anio-tit span{display:block;color:var(--oro)}
+.ls-anio-cifras{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ls-anio-cifras li{display:flex;flex-direction:column;padding:12px 14px;border-radius:14px;background:var(--sup-hondo)}
+.ls-anio-cifras b{font-size:1.9rem;font-weight:800;line-height:1.1;color:var(--oro);font-variant-numeric:tabular-nums}
+.ls-anio-cifras span{font-size:var(--t-nota);color:var(--gris)}
+@media (min-width:900px){.ls-anio-cifras{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ls-res-lista{list-style:none;margin:10px 0 0;padding:0}
+.ls-res-lista li{display:flex;flex-direction:column;padding:9px 2px;border-top:1px solid rgba(255,255,255,.08)}
+.ls-res-lista b{font-weight:700}
+.ls-res-lista span{font-size:var(--t-nota);color:var(--gris)}
+.ls-res .ls-campeones + .ls-res-dato{margin-top:12px!important}
+.ls-res-coach{margin-top:12px!important;padding:10px 14px;border-radius:14px;background:var(--sup-hondo);font-size:var(--t-nota)}
+.ls-res-coach span{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:#0369a1;color:#fff;font-weight:700;font-size:.75rem}
