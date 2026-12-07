@@ -24,7 +24,7 @@
   var piezas = [];
   [].forEach.call(raiz.querySelectorAll('.ls-c'), function(sec){
     sec.classList.add('ls-rev'); piezas.push(sec);
-    [].forEach.call(sec.querySelectorAll('.ls-sede, .ls-cifras > div, .ls-lista > li, .ls-evento, .ls-foto-marco, .ls-par figure'), function(el, i){
+    [].forEach.call(sec.querySelectorAll('.ls-sede, .ls-cifras > div, .ls-lista > li, .ls-evento, .ls-foto-marco, .ls-par figure, .ls-res'), function(el, i){
       el.classList.add('ls-rev'); el.style.setProperty('--i', (i % 6) + 1); piezas.push(el);
     });
   });
@@ -44,6 +44,16 @@
   } else {
     piezas.forEach(function(el){ el.classList.add('ls-ya'); });
   }
+
+  // Accesos y enlaces internos (#horarios, #coach...): desplazamiento suave sin cambiar la dirección
+  raiz.addEventListener('click', function(ev){
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if(!a) return;
+    var destino = document.getElementById(a.getAttribute('href').slice(1));
+    if(!destino) return;
+    ev.preventDefault();
+    destino.scrollIntoView({behavior: quieto ? 'auto' : 'smooth', block:'start'});
+  });
 
   // Las cifras de la semana laten cuando llegan datos nuevos de Firebase
   if('MutationObserver' in window){
@@ -67,17 +77,19 @@
     }, {threshold:0}).observe(hero);
   }
 
-  // La foto de portada se desplaza mas lento que la pagina
-  var media = raiz.querySelector('.ls-hero-media');
-  if(media && !quieto){
-    var pendiente = false;
-    window.addEventListener('scroll', function(){
-      if(pendiente) return; pendiente = true;
-      requestAnimationFrame(function(){
-        pendiente = false;
-        var y = Math.min(window.scrollY || 0, 900);
-        media.style.transform = 'translate3d(0,' + (y * 0.35) + 'px,0)';
-      });
-    }, {passive:true});
-  }
+  // Barra de patrocinadores: se esconde al bajar por Inicio y vuelve al subir o al llegar arriba/abajo
+  var ultimoY = window.scrollY || 0, tabInicio = document.getElementById('tab-timer'), pendBarra = false;
+  window.addEventListener('scroll', function(){
+    if(pendBarra) return; pendBarra = true;
+    requestAnimationFrame(function(){
+      pendBarra = false;
+      var y = window.scrollY || 0, enInicio = tabInicio && tabInicio.classList.contains('active');
+      var alFinal = y + window.innerHeight >= document.documentElement.scrollHeight - 40;
+      var ocultar = enInicio && y > 160 && y > ultimoY + 4 && !alFinal;
+      if(ocultar) document.body.classList.add('ls-barras-ocultas');
+      else if(!enInicio || y < ultimoY - 4 || y <= 160 || alFinal) document.body.classList.remove('ls-barras-ocultas');
+      ultimoY = y;
+    });
+  }, {passive:true});
+
 })();

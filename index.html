@@ -3772,60 +3772,74 @@ body.blog-active #tab-timer { display: none !important; }
   <!-- Home / inicio -->
   <div id="s-home" class="screen active">
   <div class="ls-inicio">
-    <!-- ===== Portada ===== -->
+    <!-- ===== Portada: qué es, para quién y qué hacer (estructura tipo tienda: título + accesos + novedades) ===== -->
     <section class="ls-hero" aria-labelledby="ls-titulo">
-      <div class="ls-hero-media" aria-hidden="true">
-        <img src="img/equipo-bandera.webp" srcset="img/equipo-bandera-800.webp 800w, img/equipo-bandera.webp 1600w" sizes="100vw" width="1600" height="1200" alt="" fetchpriority="high" decoding="async">
+      <div class="ls-hero-media">
+        <img src="img/equipo-bandera.webp" srcset="img/equipo-bandera-800.webp 800w, img/equipo-bandera.webp 1600w" sizes="(min-width:900px) 55vw, 100vw" width="1600" height="1200" alt="El equipo Laguna Swim con la bandera de México en la alberca" fetchpriority="high" decoding="async">
+        <span class="ls-hero-der">
+          <span id="fb-status" class="hdr-status">...</span>
+          <button type="button" id="lang-btn" class="ls-lang" onclick="toggleLang()" aria-label="Switch to English" title="English">EN</button>
+        </span>
       </div>
-      <div class="ls-hero-velo" aria-hidden="true"></div>
-      <div class="ls-hero-luz" aria-hidden="true"></div>
       <div class="ls-hero-in">
-        <div class="ls-hero-top ls-in" style="--d:0">
-          <span class="ls-pill"><i class="ls-punto" aria-hidden="true"></i>Escuela de natación · Torreón</span>
-          <span class="ls-hero-der">
-            <span id="fb-status" class="hdr-status">...</span>
-            <button type="button" id="lang-btn" class="ls-lang" onclick="toggleLang()" aria-label="Switch to English" title="English">EN</button>
-          </span>
+        <h1 id="ls-titulo" class="ls-display ls-in" style="--d:0">Clases de natación en Torreón.</h1>
+        <p class="ls-apoyo ls-in" style="--d:1">Para niños, jóvenes y Masters, con el coach Checo Villarreal.</p>
+        <div class="ls-acciones ls-in" style="--d:2">
+          <a class="ls-btn ls-btn-wa" href="https://wa.me/528713164850?text=Hola%20Coach%20Sergio,%20quiero%20inscribirme%20en%20Laguna%20Swim" target="_blank" rel="noopener">Inscríbete ahora</a>
+          <a class="ls-btn ls-btn-linea" href="#horarios">Horarios y precios</a>
         </div>
-        <h1 id="ls-titulo" class="ls-display">
-          <span class="ls-l1"><span class="ls-in" style="--d:1">Fuertes</span></span>
-          <span class="ls-l2"><span class="ls-in" style="--d:2"><span class="ls-oro-txt">y Valientes</span></span></span>
-        </h1>
-        <p class="ls-verso ls-in" style="--d:3">Josué 1:9</p>
-        <p class="ls-apoyo ls-in" style="--d:4">Clases de natación en Torreón para niños, jóvenes y Masters, con el coach Checo Villarreal.</p>
-        <div class="ls-acciones ls-in" style="--d:5">
-          <a class="ls-btn ls-btn-wa ls-brillo" href="https://wa.me/528713164850?text=Hola%20Coach%20Sergio,%20quiero%20inscribirme%20en%20Laguna%20Swim" target="_blank" rel="noopener">Inscríbete ahora</a>
-          <button type="button" class="ls-btn ls-btn-vidrio" onclick="document.getElementById('horarios').scrollIntoView({behavior:'smooth',block:'start'})">Horarios y precios</button>
-        </div>
-        <ul class="ls-sellos ls-in" style="--d:6" aria-label="Datos del equipo">
+        <p class="ls-verso ls-in" style="--d:3">Fuertes y Valientes · Josué 1:9</p>
+        <ul class="ls-sellos ls-in" style="--d:4" aria-label="Datos del equipo">
           <li><b>30+</b> años</li><li><b>ASCA</b> Nivel 4</li><li><b>2</b> sedes</li><li><b>60+</b> medallas Panam</li>
         </ul>
       </div>
     </section>
 
-    <!-- ===== Presumir el mes que cerró ===== -->
-    <section class="ls-c ls-cierre" id="home-mes-anterior" aria-labelledby="ls-t-cierre" hidden>
-      <h2 id="ls-t-cierre" class="ls-h2">Así cerramos <span class="ls-s" id="cierre-mes">el mes</span> 🎉</h2>
-      <p class="ls-texto">Esto lograron nuestros nadadores. ¡Gracias por cada brazada!</p>
-      <div class="ls-cifras" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div style="grid-column:1/-1"><span style="margin:0 0 8px;font-size:.95rem">Entre todos nadamos</span><b id="cierre-metros" style="font-size:clamp(2.6rem,13vw,4rem)">—</b></div>
-        <div><b id="cierre-sesiones">—</b><span>sesiones</span></div>
-        <div id="cierre-personas-box"><b id="cierre-personas">—</b><span>nadadores</span></div>
-      </div>
-      <h3 class="ls-h3">Podio de metros</h3>
-      <div id="cierre-podio" class="ls-top5"></div>
-      <div class="ls-acciones" id="cierre-aviso" style="display:none">
-        <button type="button" class="ls-btn ls-btn-oro" onclick="abrirModalEntrenamiento()">Subir mis metros de noviembre</button>
-      </div>
-      <div class="ls-acciones" id="cierre-equipo" style="display:none">
-        <a class="ls-btn ls-btn-oro" href="nazas.html#equipo" style="text-decoration:none">🏆 Diploma del equipo para compartir</a>
-      </div>
-      <p class="ls-nota" id="cierre-nota" style="display:none">Los números pueden cambiar: puedes subir tus metros de noviembre hasta hoy a las 12 de la noche.</p>
+    <!-- ===== Accesos rápidos (fila de íconos que se desliza) ===== -->
+    <nav class="ls-accesos" aria-label="Accesos rápidos">
+      <ul>
+        <li><a class="ls-acceso" href="#horarios"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Horarios y precios</span></a></li>
+        <li><a class="ls-acceso" href="https://wa.me/528713164850?text=Hola%20Coach%20Sergio,%20quiero%20inscribirme%20en%20Laguna%20Swim" target="_blank" rel="noopener"><span class="ls-acceso-ico ls-acceso-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M9 11h6M9 14h4"/></svg></span><span>Inscríbete</span></a></li>
+        <li><a class="ls-acceso" href="#coach"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Tu coach</span></a></li>
+        <li><a class="ls-acceso" href="#resultados"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8"/></svg></span><span>Resultados</span></a></li>
+        <li><a class="ls-acceso" href="#eventos"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><span>Eventos</span></a></li>
+        <li><a class="ls-acceso" href="#reto-mes"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9c2 0 2-1.5 4.5-1.5S10 9 12 9s2-1.5 4.5-1.5S19 9 21 9M3 15c2 0 2-1.5 4.5-1.5S10 15 12 15s2-1.5 4.5-1.5S19 15 21 15"/></svg></span><span>Reto del mes</span></a></li>
+        <li><a class="ls-acceso" href="#juegos"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L14 15h-4l-.7.6A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4Z"/><path d="M8 10.5v3M6.5 12h3"/></svg></span><span>Juegos</span></a></li>
+        <li><button type="button" class="ls-acceso" onclick="showTab('store')"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>Tienda</span></button></li>
+        <li><button type="button" class="ls-acceso" onclick="openBlog()"><span class="ls-acceso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h11v14H6a1 1 0 0 1-1-1Z"/><path d="M16 9h3v9a1 1 0 0 1-2 0V9M8 9h5M8 12h5M8 15h3"/></svg></span><span>Muro</span></button></li>
+      </ul>
+    </nav>
+
+    <!-- ===== Lo más nuevo (tarjetas que se deslizan de lado) ===== -->
+    <section class="ls-c ls-nuevos" aria-labelledby="ls-t-nuevos">
+      <h2 id="ls-t-nuevos" class="ls-h2">Lo más nuevo. <span class="ls-gris">Lo que pasa en el equipo.</span></h2>
+      <ul class="ls-carril">
+        <li><a class="ls-tarjeta" href="#aniversario">
+          <span class="ls-tarjeta-txt"><b>30 años de historia. 1 año de nueva identidad.</b><span>El 14 de diciembre celebramos el primer año como Laguna Swim International.</span></span>
+          <img src="img/equipo-bandera-800.webp" width="800" height="600" alt="El equipo Laguna Swim con la bandera de México" loading="lazy" decoding="async">
+        </a></li>
+        <li><a class="ls-tarjeta" href="copa.html">
+          <span class="ls-tarjeta-txt"><b>1ª Copa Laguna Swim de Aguas Abiertas</b><span>Domingo 30 de mayo de 2027 · Presa Francisco Zarco, Lerdo.</span></span>
+          <img src="img/copa-hero.webp" width="1000" height="729" alt="La Presa Francisco Zarco entre montañas" loading="lazy" decoding="async">
+        </a></li>
+        <li><a class="ls-tarjeta" href="#juegos">
+          <span class="ls-tarjeta-txt"><b>Reto 50 m libre</b><span>Compite con la cámara de tu celular contra tres rivales virtuales.</span></span>
+          <img src="img/nada-mas-lejos-800.webp" width="450" height="800" alt="Nadador de crol con gorra de Laguna Swim" loading="lazy" decoding="async" style="object-position:50% 42%">
+        </a></li>
+        <li><a class="ls-tarjeta" href="#eventos">
+          <span class="ls-tarjeta-txt"><b>Oceanman Gijón, España</b><span>11–12 de septiembre de 2027. Viaja con el equipo.</span></span>
+          <img src="img/cozumel-playa-800.webp" width="600" height="800" alt="Un nadador del equipo con la playera de Laguna Swim en la playa" loading="lazy" decoding="async">
+        </a></li>
+        <li><a class="ls-tarjeta" href="#reto-mes">
+          <span class="ls-tarjeta-txt"><b>Reto de metros del mes</b><span>Sube tus metros cada vez que nades y gana premios por constancia.</span></span>
+          <img src="img/equipo-alberca-800.webp" width="600" height="800" alt="Cuatro nadadoras del equipo sonríen dentro de la alberca" loading="lazy" decoding="async">
+        </a></li>
+      </ul>
     </section>
 
-    <!-- ===== Tramo 3: horarios y sedes ===== -->
+    <!-- ===== Horarios y precios ===== -->
     <section class="ls-c ls-horarios" id="horarios" aria-labelledby="ls-t-horarios">
-      <h2 id="ls-t-horarios" class="ls-h2">Horarios <span class="ls-s">y sedes</span></h2>
+      <h2 id="ls-t-horarios" class="ls-h2">Horarios y precios. <span class="ls-gris">Elige tu sede.</span></h2>
       <p class="ls-texto">Principiantes: <strong>3 veces por semana</strong>. Mensualidad según la sede.</p>
       <div class="ls-sedes">
         <article class="ls-sede">
@@ -3851,12 +3865,11 @@ body.blog-active #tab-timer { display: none !important; }
       </div>
     </section>
 
-    <!-- ===== Tramo 8: el coach ===== -->
-    <section class="ls-c ls-coach" aria-labelledby="ls-t-coach">
-      <h2 id="ls-t-coach" class="ls-h2">Tu <span class="ls-s">coach</span></h2>
-      <p class="ls-coach-nombre">Sergio "Checo" Villarreal</p>
+    <!-- ===== El coach ===== -->
+    <section class="ls-c ls-coach" id="coach" aria-labelledby="ls-t-coach">
+      <h2 id="ls-t-coach" class="ls-h2">Tu coach. <span class="ls-gris">Sergio "Checo" Villarreal.</span></h2>
+      <p class="ls-lead">30 años formando nadadores en La Laguna</p>
       <p class="ls-texto">ASCA Level 4 Certified · Lic. en Acondicionamiento Físico · 30 años entrenando en La Laguna.</p>
-      <p class="ls-texto"><strong>30 años formando nadadores en La Laguna</strong></p>
       <div class="ls-cifras ls-cifras-claro">
         <div><b data-cuenta="30" data-suf="+">30+</b><span>años de experiencia</span></div>
         <div><b data-cuenta="60" data-suf="+">60+</b><span>medallas panamericanas</span></div>
@@ -3865,86 +3878,130 @@ body.blog-active #tab-timer { display: none !important; }
       <button type="button" class="ls-btn ls-btn-azul" onclick="showTab('profile')">Conoce al coach</button>
     </section>
 
-    <!-- ===== Tramo 6b: Resultados de competencias ===== -->
-    <section class="ls-c" id="sec-resultados-comp" aria-labelledby="ls-t-resultados-comp">
-      <h2 id="ls-t-resultados-comp" class="ls-h2">Resultados <span class="ls-s">recientes</span></h2>
-
-      <!-- === Serial Escuelas Etapa 10 === -->
-      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:0.9rem;margin-bottom:1rem">
-        <div style="font-size:0.65rem;font-weight:800;color:var(--accent-soft);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.3rem">Serial de Escuelas de Natación de La Laguna 2026</div>
-        <div style="font-size:0.88rem;font-weight:900;color:#fff;margin-bottom:0.1rem">Etapa 10 — La Jabonera · 7 de noviembre 2026</div>
-        <div style="font-size:0.78rem;color:rgba(255,255,255,0.75);margin-bottom:0.5rem">Laguna Swim: <strong style="color:var(--accent)">6° lugar general</strong> · 542 puntos en la etapa</div>
-        <div style="font-size:0.72rem;color:rgba(255,255,255,0.55)">Acumulado temporada: <strong style="color:var(--accent-soft)">5° general · 7,831 puntos</strong></div>
-        <div style="margin-top:0.65rem">
-          <div style="font-size:0.65rem;font-weight:700;color:rgba(255,255,255,0.4);margin-bottom:0.3rem;text-transform:uppercase">📸 Fotos de la etapa</div>
-          <div id="foto-grid-serial-etapa10" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:8px;overflow:hidden;min-height:48px">
-            <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);text-align:center;padding:0.5rem;grid-column:1/-1">Las fotos aparecerán aquí</div>
+    <!-- ===== Resultados de competencias ===== -->
+    <section class="ls-c ls-resultados" id="sec-resultados-comp" aria-labelledby="ls-t-resultados-comp">
+      <span id="resultados" class="ls-ancla" aria-hidden="true"></span>
+      <h2 id="ls-t-resultados-comp" class="ls-h2">Resultados. <span class="ls-gris">Lo que logra el equipo.</span></h2>
+      <div class="ls-res-grid">
+        <!-- === Serial Municipal Masters Final === -->
+        <article class="ls-res ls-res-oro">
+          <p class="ls-res-serie">Serial Municipal de Masters de Natación 2026 · Final</p>
+          <h3 class="ls-res-titulo">Tres campeones de Laguna Swim</h3>
+          <ul class="ls-campeones">
+            <li><b>Sergio "Checo" Villarreal</b><span>Campeón varonil 40–44 · 229 puntos</span></li>
+            <li><b>Leticia Samaniego</b><span>Campeona femenil 55–59 · 212 puntos</span></li>
+            <li><b>Jesús Mendoza</b><span>Campeón varonil 45–49 · 201 puntos</span></li>
+          </ul>
+          <p class="ls-res-fotos-t">Fotos de la premiación</p>
+          <div id="foto-grid-masters-final" class="ls-res-fotos" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:12px;overflow:hidden;min-height:48px">
+            <div style="font-size:0.8125rem;color:rgba(255,255,255,0.5);text-align:center;padding:0.5rem;grid-column:1/-1">Las fotos aparecerán aquí</div>
           </div>
-          <button id="btn-subir-serial10" onclick="abrirSubirFotoResultado('serial-etapa10')" style="display:none;margin-top:0.4rem;font-size:0.68rem;background:rgba(56,189,248,0.15);border:1px solid var(--accent);color:var(--accent);border-radius:7px;padding:4px 12px;cursor:pointer;font-weight:700">+ Subir fotos</button>
-        </div>
-        <div style="margin-top:0.5rem;font-size:0.65rem;color:rgba(255,255,255,0.3)">Siguiente etapa: Etapa 11 · 28 de noviembre 2026</div>
+          <button id="btn-subir-masters-final" class="ls-res-subir" onclick="abrirSubirFotoResultado('masters-final')" style="display:none">+ Subir fotos</button>
+        </article>
+
+        <!-- === Serial Escuelas Etapa 10 === -->
+        <article class="ls-res">
+          <p class="ls-res-serie">Serial de Escuelas de Natación de La Laguna 2026</p>
+          <h3 class="ls-res-titulo">Etapa 10 — La Jabonera · 7 de noviembre 2026</h3>
+          <p class="ls-res-dato">Laguna Swim: <strong>6° lugar general</strong> · 542 puntos en la etapa.</p>
+          <p class="ls-res-dato">Acumulado de la temporada: <strong>5° general · 7,831 puntos</strong>.</p>
+          <p class="ls-res-fotos-t">Fotos de la etapa</p>
+          <div id="foto-grid-serial-etapa10" class="ls-res-fotos" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:12px;overflow:hidden;min-height:48px">
+            <div style="font-size:0.8125rem;color:rgba(255,255,255,0.5);text-align:center;padding:0.5rem;grid-column:1/-1">Las fotos aparecerán aquí</div>
+          </div>
+          <button id="btn-subir-serial10" class="ls-res-subir" onclick="abrirSubirFotoResultado('serial-etapa10')" style="display:none">+ Subir fotos</button>
+          <p class="ls-nota">Siguiente etapa: Etapa 11 · 28 de noviembre 2026.</p>
+        </article>
       </div>
+      <p class="ls-nota">Los resultados de cada etapa se irán publicando aquí conforme avance la temporada.</p>
+    </section>
 
-      <!-- === Serial Municipal Masters Final === -->
-      <div style="background:linear-gradient(135deg,rgba(255,215,0,0.07),rgba(0,0,0,0.3));border:1px solid rgba(255,215,0,0.3);border-radius:14px;padding:0.9rem;margin-bottom:1rem">
-        <div style="font-size:0.65rem;font-weight:800;color:#FFD700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.3rem">🏆 Serial Municipal de Masters de Natación 2026 — Final</div>
-        <div style="font-size:0.88rem;font-weight:900;color:#FFD700;margin-bottom:0.5rem">¡Tres campeones de Laguna Swim!</div>
-        <div style="display:flex;flex-direction:column;gap:0.35rem">
-          <div style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.08);border-radius:9px;padding:0.45rem 0.6rem">
-            <span style="font-size:1.2rem">🥇</span>
-            <div>
-              <div style="font-size:0.8rem;font-weight:900;color:#FFD700">Sergio "Checo" Villarreal</div>
-              <div style="font-size:0.68rem;color:rgba(255,255,255,0.75)">CAMPEÓN varonil 40–44 · 229 puntos</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.08);border-radius:9px;padding:0.45rem 0.6rem">
-            <span style="font-size:1.2rem">🥇</span>
-            <div>
-              <div style="font-size:0.8rem;font-weight:900;color:#FFD700">Leticia Samaniego</div>
-              <div style="font-size:0.68rem;color:rgba(255,255,255,0.75)">CAMPEONA femenil 55–59 · 212 puntos</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.08);border-radius:9px;padding:0.45rem 0.6rem">
-            <span style="font-size:1.2rem">🥇</span>
-            <div>
-              <div style="font-size:0.8rem;font-weight:900;color:#FFD700">Jesús Mendoza</div>
-              <div style="font-size:0.68rem;color:rgba(255,255,255,0.75)">CAMPEÓN varonil 45–49 · 201 puntos</div>
-            </div>
-          </div>
-        </div>
-        <div style="margin-top:0.7rem">
-          <div style="font-size:0.65rem;font-weight:700;color:rgba(255,215,0,0.4);margin-bottom:0.3rem;text-transform:uppercase">📸 Fotos de la premiación</div>
-          <div id="foto-grid-masters-final" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:8px;overflow:hidden;min-height:48px">
-            <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);text-align:center;padding:0.5rem;grid-column:1/-1">Las fotos aparecerán aquí</div>
-          </div>
-          <button id="btn-subir-masters-final" onclick="abrirSubirFotoResultado('masters-final')" style="display:none;margin-top:0.4rem;font-size:0.68rem;background:rgba(255,215,0,0.15);border:1px solid #FFD700;color:#FFD700;border-radius:7px;padding:4px 12px;cursor:pointer;font-weight:700">+ Subir fotos</button>
-        </div>
+    <!-- ===== Presumir el mes que cerró (solo se muestra al inicio de mes) ===== -->
+    <section class="ls-c ls-cierre" id="home-mes-anterior" aria-labelledby="ls-t-cierre" hidden>
+      <h2 id="ls-t-cierre" class="ls-h2">Así cerramos <span class="ls-s" id="cierre-mes">el mes</span>.</h2>
+      <p class="ls-texto">Esto lograron nuestros nadadores. ¡Gracias por cada brazada!</p>
+      <div class="ls-cifras" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div style="grid-column:1/-1"><span style="margin:0 0 8px;font-size:1rem">Entre todos nadamos</span><b id="cierre-metros" style="font-size:clamp(2.6rem,13vw,4rem)">—</b></div>
+        <div><b id="cierre-sesiones">—</b><span>sesiones</span></div>
+        <div id="cierre-personas-box"><b id="cierre-personas">—</b><span>nadadores</span></div>
       </div>
+      <h3 class="ls-h3">Podio de metros</h3>
+      <div id="cierre-podio" class="ls-top5"></div>
+      <div class="ls-acciones" id="cierre-aviso" style="display:none">
+        <button type="button" class="ls-btn ls-btn-oro" onclick="abrirModalEntrenamiento()">Subir mis metros de noviembre</button>
+      </div>
+      <div class="ls-acciones" id="cierre-equipo" style="display:none">
+        <a class="ls-btn ls-btn-oro" href="nazas.html#equipo">Diploma del equipo para compartir</a>
+      </div>
+      <p class="ls-nota" id="cierre-nota" style="display:none">Los números pueden cambiar: puedes subir tus metros de noviembre hasta hoy a las 12 de la noche.</p>
+    </section>
 
-      <!-- Próximos resultados: estructura lista -->
-      <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);text-align:center;margin-top:0.3rem">
-        Los resultados de cada etapa se irán publicando aquí conforme avance la temporada.
+    <!-- ===== Próximos eventos ===== -->
+    <section class="ls-c ls-eventos" id="eventos" aria-labelledby="ls-t-eventos">
+      <h2 id="ls-t-eventos" class="ls-h2">Próximos eventos. <span class="ls-gris">Compite con el equipo.</span></h2>
+      <div class="ls-eventos-grid">
+        <figure class="ls-foto-marco">
+          <img src="img/oceanman-cozumel.webp" srcset="img/oceanman-cozumel-800.webp 800w, img/oceanman-cozumel.webp 1600w" sizes="(max-width:900px) 100vw, 580px" width="1600" height="1200" alt="El equipo Laguna Swim con medallas y la bandera de México en la playa de Cozumel, en Oceanman" loading="lazy" decoding="async">
+          <figcaption>El equipo en Oceanman Cozumel.</figcaption>
+        </figure>
+        <div class="ls-eventos-lista">
+          <a class="ls-evento" href="copa.html">
+            <b class="ls-evento-nombre">1ª Copa Laguna Swim de Aguas Abiertas</b>
+            <span class="ls-evento-fecha">Domingo 30 de mayo · 2027</span>
+            <span class="ls-evento-lugar">Presa Francisco Zarco, Lerdo · 3 km · 1.5 km · Aletas · 500 m infantil</span>
+            <span class="ls-evento-cinta">Inscripciones abiertas desde el 15 de octubre</span>
+            <span class="ls-flecha" aria-hidden="true"></span>
+          </a>
+          <div class="ls-evento ls-evento-wfc">
+            <span class="ls-evento-nombre">Oceanman Gijón, España</span>
+            <span class="ls-evento-fecha">11–12 de septiembre · 2027</span>
+            <span class="ls-evento-lugar">Playa de San Lorenzo, Gijón, Asturias · Próximo viaje internacional del equipo</span>
+            <div id="gijon-countdown" class="ls-cuenta" aria-label="Cuenta regresiva Gijón">
+              <div><b id="gij-d">--</b><span>días</span></div>
+              <div><b id="gij-h">--</b><span>horas</span></div>
+              <div><b id="gij-m">--</b><span>min</span></div>
+              <div><b id="gij-s">--</b><span>seg</span></div>
+            </div>
+            <button type="button" class="ls-btn ls-btn-wa" onclick="contactoGijon()">Quiero ir · Escríbele al coach</button>
+            <p class="ls-nota">Vamos como equipo Laguna Swim. Antes de inscribirte, ponte de acuerdo con el Coach Checo.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Vive el equipo: comunidad, retos y eventos (después de lo que decide un padre) ===== -->
-    <div class="ls-c ls-grupo">
-      <h2 class="ls-h2">Vive <span class="ls-s">el equipo</span></h2>
-      <p class="ls-texto">Retos, eventos y comunidad Laguna Swim.</p>
-    </div>
+    <!-- ===== Vuelos para competencias (Travelpayouts / Aviasales) ===== -->
+    <section class="ls-c ls-vuelos" id="vuelos" aria-labelledby="ls-t-vuelos">
+      <h2 id="ls-t-vuelos" class="ls-h2">Viaja con el equipo. <span class="ls-gris">Busca tu vuelo a la competencia.</span></h2>
+      <p class="ls-texto">Busca tu vuelo desde Torreón o desde Monterrey: tú decides cuál sale mejor.</p>
+      <div class="ls-sedes">
+        <div class="ls-sede">
+          <h3>Desde Torreón (TRC)</h3>
+          <button type="button" class="ls-btn ls-btn-vidrio" id="vuelos-trc-btn" onclick="cargarVuelos('trc')">Buscar vuelos desde Torreón</button>
+          <p class="ls-nota" id="vuelos-trc-msg" role="status" aria-live="polite"></p>
+          <div id="vuelos-trc" class="ls-vuelos-caja"></div>
+        </div>
+        <div class="ls-sede">
+          <h3>Desde Monterrey (MTY)</h3>
+          <button type="button" class="ls-btn ls-btn-vidrio" id="vuelos-mty-btn" onclick="cargarVuelos('mty')">Buscar vuelos desde Monterrey</button>
+          <p class="ls-nota" id="vuelos-mty-msg" role="status" aria-live="polite"></p>
+          <div id="vuelos-mty" class="ls-vuelos-caja"></div>
+        </div>
+      </div>
+      <p class="ls-nota">Buscador de vuelos verificado por Aviasales / Travelpayouts. Es un enlace de afiliado: si compras por aquí, Laguna Swim recibe una pequeña comisión, sin costo extra para ti.</p>
+    </section>
 
-    <!-- ===== Tramo 4: entrenamientos de la semana ===== -->
-    <section class="ls-c ls-semana" aria-labelledby="ls-t-semana">
-      <h2 id="ls-t-semana" class="ls-h2">Reto de <span class="ls-s" id="home-reto-mes">este mes</span></h2>
-      <p class="ls-texto">Sube tus metros cada vez que nades. Premio a los más constantes y a los que más metros naden en el mes.</p>
+    <!-- ===== Reto de metros del mes ===== -->
+    <section class="ls-c ls-semana" id="reto-mes" aria-labelledby="ls-t-semana">
+      <h2 id="ls-t-semana" class="ls-h2">Reto de <span class="ls-s" id="home-reto-mes">este mes</span>. <span class="ls-gris">Sube tus metros cada vez que nades.</span></h2>
+      <p class="ls-texto">Premio a los más constantes y a los que más metros naden en el mes.</p>
       <div class="ls-cifras" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div style="grid-column:1/-1"><span style="margin:0 0 8px;font-size:.95rem">Entre todos llevamos</span><b id="home-stat-metros" style="font-size:clamp(2.6rem,13vw,4rem)">—</b></div>
+        <div style="grid-column:1/-1"><span style="margin:0 0 8px;font-size:1rem">Entre todos llevamos</span><b id="home-stat-metros" style="font-size:clamp(2.6rem,13vw,4rem)">—</b></div>
         <div><b id="home-stat-sesiones">—</b><span>sesiones</span></div>
         <div><b id="home-stat-personas">—</b><span>nadadores</span></div>
       </div>
-      <div class="ls-reto-tabs" role="tablist" style="display:flex;gap:8px;margin:20px 0 10px">
-        <button type="button" role="tab" id="reto-tab-metros" class="ls-btn ls-btn-oro" style="flex:1;padding:10px" onclick="retoVerRanking('metros')">🏊 Más metros</button>
-        <button type="button" role="tab" id="reto-tab-dias" class="ls-btn ls-btn-linea" style="flex:1;padding:10px" onclick="retoVerRanking('dias')">🔥 Más constantes</button>
+      <div class="ls-reto-tabs" role="tablist">
+        <button type="button" role="tab" id="reto-tab-metros" class="ls-btn ls-btn-oro" onclick="retoVerRanking('metros')">Más metros</button>
+        <button type="button" role="tab" id="reto-tab-dias" class="ls-btn ls-btn-linea" onclick="retoVerRanking('dias')">Más constantes</button>
       </div>
       <h3 class="ls-h3" id="home-top-titulo">Top 10 por metros del mes</h3>
       <div id="home-top5" class="ls-top5">
@@ -3953,28 +4010,14 @@ body.blog-active #tab-timer { display: none !important; }
       <div class="ls-acciones">
         <button type="button" class="ls-btn ls-btn-oro" onclick="abrirModalEntrenamiento()">Subir mi entrenamiento</button>
         <button type="button" class="ls-btn ls-btn-linea" onclick="verEntrenamientosPublicos()">Ver todos</button>
-        <a class="ls-btn ls-btn-linea" href="nazas.html" style="color:#fff;text-decoration:none">Ruta del Nazas · mi diploma</a>
+        <a class="ls-btn ls-btn-linea" href="nazas.html">Ruta del Nazas · mi diploma</a>
       </div>
       <p class="ls-nota">Sin registro: solo tu nombre y tus metros. Constancia = días distintos que nadaste en el mes. Cada entrenamiento te hace avanzar en la Ruta del Nazas.</p>
     </section>
 
-    <!-- ===== Aniversario: ~30 años de historia del equipo; cuenta regresiva al 1er año de la
-         identidad Laguna Swim International (nueva etapa iniciada el 14 dic 2025) ===== -->
-    <section class="ls-c ls-aniv" aria-labelledby="ls-t-aniv">
-      <h2 id="ls-t-aniv" class="ls-h2">30 años de historia · <span class="ls-s">1 año de nueva identidad</span></h2>
-      <p class="ls-texto">El equipo Laguna Swim tiene una historia de aproximadamente 30 años formando nadadores en La Laguna. El 14 de diciembre de 2025 comenzó una nueva etapa bajo el nombre y la identidad de Laguna Swim International. Gracias por ser parte de este nuevo capítulo.</p>
-      <p class="ls-nota">30 años formando nadadores. 1 año como Laguna Swim International.</p>
-      <div id="aniv-countdown" class="ls-cuenta" aria-label="Cuenta regresiva al primer aniversario de la identidad Laguna Swim International">
-        <div><b id="aniv-d">--</b><span>días</span></div>
-        <div><b id="aniv-h">--</b><span>horas</span></div>
-        <div><b id="aniv-m">--</b><span>min</span></div>
-        <div><b id="aniv-s">--</b><span>seg</span></div>
-      </div>
-    </section>
-
-    <!-- ===== Tramo 5: simuladores ===== -->
-    <section class="ls-c ls-sims" aria-labelledby="ls-t-sims">
-      <h2 id="ls-t-sims" class="ls-h2">Juega <span class="ls-s">y compite</span></h2>
+    <!-- ===== Juega y compite ===== -->
+    <section class="ls-c ls-sims" id="juegos" aria-labelledby="ls-t-sims">
+      <h2 id="ls-t-sims" class="ls-h2">Juega y compite. <span class="ls-gris">Desde tu celular.</span></h2>
       <article class="ls-reto50" aria-labelledby="ls-t-reto50">
         <em class="ls-nuevo ls-reto50-tag">Novedad del equipo</em>
         <h3 id="ls-t-reto50" class="ls-reto50-titulo">Reto 50 m libre</h3>
@@ -3986,11 +4029,11 @@ body.blog-active #tab-timer { display: none !important; }
       </article>
       <ul class="ls-lista">
         <li><button type="button" class="ls-fila" onclick="aguasabiertasAbrirJuego()">
-          <span class="ls-fila-txt"><b>Aguas abiertas <em class="ls-nuevo">Nuevo</em></b><span>5 niveles desde entrenamiento hasta la Gran Travesía 10K con Coach Checo.</span></span>
+          <span class="ls-fila-txt"><b>Aguas abiertas</b><span>5 niveles desde entrenamiento hasta la Gran Travesía 10K con Coach Checo.</span></span>
           <span class="ls-flecha" aria-hidden="true"></span>
         </button></li>
         <li><button type="button" class="ls-fila" onclick="waterpoloAbrirJuego()">
-          <span class="ls-fila-txt"><b>Waterpolo <em class="ls-nuevo">Nuevo</em></b><span>Partido internacional con salida oficial, tomas de tiro en primera persona y duelo 1v1 en línea.</span></span>
+          <span class="ls-fila-txt"><b>Waterpolo</b><span>Partido internacional con salida oficial, tomas de tiro en primera persona y duelo 1v1 en línea.</span></span>
           <span class="ls-flecha" aria-hidden="true"></span>
         </button></li>
         <li><button type="button" class="ls-fila" onclick="goTimer('s-role')">
@@ -4000,58 +4043,21 @@ body.blog-active #tab-timer { display: none !important; }
       </ul>
     </section>
 
-    <!-- ===== Tramo 6: proximos eventos ===== -->
-    <section class="ls-c ls-eventos" aria-labelledby="ls-t-eventos">
-      <h2 id="ls-t-eventos" class="ls-h2">Próximos <span class="ls-s">eventos</span></h2>
-      <figure class="ls-foto-marco">
-        <img src="img/oceanman-cozumel.webp" srcset="img/oceanman-cozumel-800.webp 800w, img/oceanman-cozumel.webp 1600w" sizes="(max-width:900px) 100vw, 1180px" width="1600" height="1200" alt="El equipo Laguna Swim con medallas y la bandera de México en la playa de Cozumel, en Oceanman" loading="lazy" decoding="async">
-        <figcaption>El equipo en Oceanman Cozumel.</figcaption>
-      </figure>
-
-      <a class="ls-evento" href="copa.html">
-        <span class="ls-evento-cinta">Inscripciones desde el 15 de octubre</span>
-        <b class="ls-evento-nombre">1ª Copa Laguna Swim de Aguas Abiertas</b>
-        <span class="ls-evento-fecha">Domingo 30 de mayo · 2027</span>
-        <span class="ls-evento-lugar">Presa Francisco Zarco, Lerdo · 3 km · 1.5 km · Aletas · 500 m infantil</span>
-        <span class="ls-flecha" aria-hidden="true"></span>
-      </a>
-
-      <div class="ls-evento ls-evento-wfc">
-        <span class="ls-evento-cinta">Próximo viaje internacional</span>
-        <span class="ls-evento-nombre">🇪🇸 Oceanman Gijón, España</span>
-        <span class="ls-evento-fecha">11–12 de septiembre · 2027</span>
-        <span class="ls-evento-lugar">Playa de San Lorenzo, Gijón, Asturias · Equipo Laguna Swim</span>
-        <div id="gijon-countdown" class="ls-cuenta" aria-label="Cuenta regresiva Gijón">
-          <div><b id="gij-d">--</b><span>días</span></div>
-          <div><b id="gij-h">--</b><span>horas</span></div>
-          <div><b id="gij-m">--</b><span>min</span></div>
-          <div><b id="gij-s">--</b><span>seg</span></div>
-        </div>
-        <button type="button" class="ls-btn ls-btn-wa" onclick="contactoGijon()">Quiero ir · Escríbele al coach</button>
-        <p class="ls-nota">Vamos como equipo Laguna Swim. Antes de inscribirte, ponte de acuerdo con el Coach Checo.</p>
+    <!-- ===== Aniversario: ~30 años de historia del equipo; cuenta regresiva al 1er año de la
+         identidad Laguna Swim International (nueva etapa iniciada el 14 dic 2025) ===== -->
+    <section class="ls-c ls-aniv" id="aniversario" aria-labelledby="ls-t-aniv">
+      <h2 id="ls-t-aniv" class="ls-h2">30 años de historia · <span class="ls-s">1 año de nueva identidad</span></h2>
+      <p class="ls-texto">El equipo Laguna Swim tiene una historia de aproximadamente 30 años formando nadadores en La Laguna. El 14 de diciembre de 2025 comenzó una nueva etapa bajo el nombre y la identidad de Laguna Swim International. Gracias por ser parte de este nuevo capítulo.</p>
+      <p class="ls-nota">30 años formando nadadores. 1 año como Laguna Swim International.</p>
+      <div id="aniv-countdown" class="ls-cuenta" aria-label="Cuenta regresiva al primer aniversario de la identidad Laguna Swim International">
+        <div><b id="aniv-d">--</b><span>días</span></div>
+        <div><b id="aniv-h">--</b><span>horas</span></div>
+        <div><b id="aniv-m">--</b><span>min</span></div>
+        <div><b id="aniv-s">--</b><span>seg</span></div>
       </div>
     </section>
 
-    <!-- ===== Vuelos para competencias (Travelpayouts / Aviasales) ===== -->
-    <section class="ls-c ls-vuelos" id="vuelos" aria-labelledby="ls-t-vuelos">
-      <h2 id="ls-t-vuelos" class="ls-h2">Viaja con <span class="ls-s">Laguna Swim</span> ✈️</h2>
-      <p class="ls-texto">¿Viajamos a competencia? Busca tu vuelo desde Torreón o desde Monterrey: tú decides cuál sale mejor.</p>
-      <div class="ls-sede">
-        <h3>✈️ Desde Torreón (TRC)</h3>
-        <button type="button" class="ls-btn ls-btn-vidrio" id="vuelos-trc-btn" onclick="cargarVuelos('trc')">Buscar vuelos desde Torreón</button>
-        <p class="ls-nota" id="vuelos-trc-msg" role="status" aria-live="polite"></p>
-        <div id="vuelos-trc" class="ls-vuelos-caja"></div>
-      </div>
-      <div class="ls-sede">
-        <h3>✈️ Desde Monterrey (MTY)</h3>
-        <button type="button" class="ls-btn ls-btn-vidrio" id="vuelos-mty-btn" onclick="cargarVuelos('mty')">Buscar vuelos desde Monterrey</button>
-        <p class="ls-nota" id="vuelos-mty-msg" role="status" aria-live="polite"></p>
-        <div id="vuelos-mty" class="ls-vuelos-caja"></div>
-      </div>
-      <p class="ls-nota">Buscador de vuelos verificado por Aviasales / Travelpayouts. Es un enlace de afiliado: si compras por aquí, Laguna Swim recibe una pequeña comisión, sin costo extra para ti.</p>
-    </section>
-
-    <!-- ===== Tramo 2: frase de la semana ===== -->
+    <!-- ===== Frase de la semana ===== -->
     <section class="ls-c ls-frase" aria-labelledby="ls-t-frase">
       <h2 id="ls-t-frase" class="ls-h2">Frase <span class="ls-s">de la semana</span></h2>
       <figure class="hero-frase" id="hero-frase">
@@ -4064,7 +4070,7 @@ body.blog-active #tab-timer { display: none !important; }
       </div>
     </section>
 
-    <!-- ===== Tramo 7: lo ultimo del muro (solo si hay publicaciones) ===== -->
+    <!-- ===== Lo último del muro (solo si hay publicaciones) ===== -->
     <section class="ls-c ls-muro" id="home-muro-sec" style="display:none" aria-labelledby="ls-t-muro">
       <h2 id="ls-t-muro" class="ls-h2">Lo último <span class="ls-s">del muro</span></h2>
       <div class="home-muro" id="home-muro"></div>
@@ -4073,14 +4079,14 @@ body.blog-active #tab-timer { display: none !important; }
 
     <!-- ===== Patrocinadores ===== -->
     <section class="ls-c ls-patro" id="home-spons-section" aria-labelledby="ls-t-patro">
-      <h2 id="ls-t-patro" class="ls-h2">Nuestros <span class="ls-s">patrocinadores</span></h2>
+      <h2 id="ls-t-patro" class="ls-h2">Patrocinadores. <span class="ls-gris">Gracias por su apoyo.</span></h2>
       <p class="ls-texto">Gracias a ellos hacemos crecer la natación en La Laguna. Tócalos para conocerlos.</p>
       <div class="spons-home-grid" id="home-spons-grid"></div>
     </section>
 
-    <!-- ===== Tramo 9: todo lo demas ===== -->
+    <!-- ===== Únete al equipo (cierre) ===== -->
     <section class="ls-c ls-mas" aria-labelledby="ls-t-mas">
-      <h2 id="ls-t-mas" class="ls-h2">Únete <span class="ls-s">al equipo</span></h2>
+      <h2 id="ls-t-mas" class="ls-h2">Únete al equipo. <span class="ls-gris">Entrena, compite y viaja.</span></h2>
       <div class="ls-par">
         <figure><img src="img/equipo-alberca.webp" srcset="img/equipo-alberca-800.webp 800w, img/equipo-alberca.webp 1200w" sizes="(max-width:900px) 50vw, 580px" width="1200" height="1600" alt="Cuatro nadadoras del equipo sonríen dentro de la alberca después de entrenar" loading="lazy" decoding="async"><figcaption>Después del entrenamiento.</figcaption></figure>
         <figure><img src="img/cozumel-playa.webp" srcset="img/cozumel-playa-800.webp 800w, img/cozumel-playa.webp 1200w" sizes="(max-width:900px) 50vw, 580px" width="1200" height="1600" alt="Un nadador del equipo con la playera de Laguna Swim en la playa de Cozumel" loading="lazy" decoding="async"><figcaption>En Cozumel, con la playera del equipo.</figcaption></figure>
