@@ -10588,8 +10588,10 @@ function switchMuroTab(tab) {
   document.getElementById('muro-fotos').style.display = tab === 'fotos' ? 'block' : 'none';
   document.getElementById('muro-videos').style.display = tab === 'videos' ? 'block' : 'none';
   // FABs
-  document.getElementById('fab-sesion').style.display = tab === 'sesiones' ? 'flex' : 'none';
-  document.getElementById('fab-foto').style.display = tab === 'fotos' ? 'flex' : 'none';
+  var fabSes = document.getElementById('fab-sesion');
+  if (fabSes) fabSes.style.display = tab === 'sesiones' ? 'flex' : 'none';
+  var fabFot = document.getElementById('fab-foto');
+  if (fabFot) fabFot.style.display = tab === 'fotos' ? 'flex' : 'none';
   var fabVideo = document.getElementById('fab-video');
   if (fabVideo) {
     var esCoach = state.user && state.user.email === CONFIG.coach;
