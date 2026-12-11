@@ -3837,6 +3837,18 @@ body.blog-active #tab-timer { display: none !important; }
       </ul>
     </section>
 
+    <!-- ===== Video del primer año ===== -->
+    <section class="ls-c ls-video" data-home id="primer-anio" aria-labelledby="ls-t-video">
+      <h2 id="ls-t-video" class="ls-h2">Nuestro primer año. <span class="ls-gris">Míralo en video.</span></h2>
+      <div class="ls-video-caja" id="ls-video-caja">
+        <button type="button" class="ls-video-play" onclick="verPrimerAnio()" aria-label="Reproducir el video de nuestro primer año">
+          <img src="img/primer-anio.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+          <span aria-hidden="true">&#9654;</span>
+        </button>
+      </div>
+      <a class="ls-btn ls-btn-linea ls-video-abrir" href="https://vt.tiktok.com/ZSG24mwTu/" target="_blank" rel="noopener">Abrir en TikTok</a>
+    </section>
+
     <!-- ===== Horarios y precios ===== -->
     <section class="ls-c ls-horarios" data-home id="horarios" aria-labelledby="ls-t-horarios">
       <h2 id="ls-t-horarios" class="ls-h2">Horarios y precios. <span class="ls-gris">Elige tu sede.</span></h2>
@@ -16125,6 +16137,14 @@ function igCode(u) {
   return m ? { tipo: m[1].toLowerCase() === 'p' ? 'p' : 'reel', code: m[2] } : null;
 }
 function fbEsVideo(u) { return /\/videos?\/|\/reel\/|fb\.watch|\/share\/[rv]\/|\/watch/i.test(u); }
+
+// Video del primer año en Inicio: el reproductor de TikTok se carga solo al tocar.
+async function verPrimerAnio() {
+  var link = 'https://vt.tiktok.com/ZSG24mwTu/';
+  var info = await linkInfo(link, 'tiktok');
+  if (!info.embedId) { location.href = link; return; }
+  document.getElementById('ls-video-caja').innerHTML = '<iframe src="https://www.tiktok.com/player/v1/' + encodeURIComponent(info.embedId) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Nuestro primer año en TikTok"></iframe>';
+}
 
 function linkEmbedHtml(p) {
   var u = p.link || '', pl = p.plataforma || linkPlataforma(u), h = '';

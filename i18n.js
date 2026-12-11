@@ -10,6 +10,7 @@
     'Inicio': 'Home', 'Competir': 'Compete', 'Tienda': 'Store',
 
     // ---- Portada ----
+    'Nuestro primer año.': 'Our first year.', 'Míralo en video.': 'Watch the video.', 'Abrir en TikTok': 'Open in TikTok',
     'Escuela de natación · Torreón': 'Swim school · Torreón',
     'Fuertes': 'Strong', 'y Valientes': 'and Courageous', 'Josué 1:9': 'Joshua 1:9',
     'Clases de natación en Torreón para niños, jóvenes y Masters, con el coach Checo Villarreal.':

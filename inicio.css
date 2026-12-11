@@ -343,3 +343,11 @@ body.ls-barras-ocultas .ls-flota.on{opacity:0;transform:translate(-50%,16px);poi
 .ls-res .ls-campeones + .ls-res-dato{margin-top:12px!important}
 .ls-res-coach{margin-top:12px!important;padding:10px 14px;border-radius:14px;background:var(--sup-hondo);font-size:var(--t-nota)}
 .ls-res-coach span{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:#0369a1;color:#fff;font-weight:700;font-size:.75rem}
+
+/* ---------- Video del primer año ---------- */
+.ls-video{text-align:center}
+.ls-video-caja{width:min(100%,340px);aspect-ratio:9/16;margin:0 auto 14px;border-radius:22px;overflow:hidden;background:#071e52}
+.ls-video-caja iframe{width:100%;height:100%;border:0;display:block}
+.ls-video-play{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.ls-video-play img{width:100%;height:100%;object-fit:cover;display:block}
+.ls-video-play span{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.6);border:2px solid #fff;color:#fff;font-size:1.25rem;padding-left:4px}
