@@ -6,7 +6,7 @@
   "display": "standalone",
   "background_color": "#071e38",
   "theme_color": "#071e38",
-  "orientation": "portrait",
+  "orientation": "any",
   "icons": [
     {
       "src": "https://res.cloudinary.com/dg84htrzg/image/upload/v1776700825/logo_laguna_swim_rym5fq.jpg",
