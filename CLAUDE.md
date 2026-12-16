@@ -22,3 +22,9 @@ Idioma del sitio y de las respuestas: español (México).
 - Servir con `python3 -m http.server` y abrir las páginas en Playwright: sin errores JS,
   sin enlaces locales rotos. Probar flujos de coach simulando `state.user = {email: CONFIG.coach}`.
 - No hay pruebas automáticas ni build.
+
+## Videos
+- Todo video (reel, TikTok, intro, resumen de evento, video del sitio) sigue el skill
+  `video-premium` (`.claude/skills/video-premium/SKILL.md`): formato, marca, subtítulos y
+  export final con `scripts/master.sh`. Herramientas: `ffmpeg-skill`, `video-use`, `hyperframes`.
+- No subir videos pesados al repo; trabajar en el scratchpad.
