@@ -16833,6 +16833,10 @@ body.v7 .modal-box {
       datos = filas; return datos;
     });
   }
+  // Nombre de competencia sin comillas ni signos sueltos, para que no se dupliquen por un error de captura
+  function limpiaComp(c) {
+    return String(c || '').replace(/["'`´“”‘’«»]/g, '').replace(/\s+/g, ' ').replace(/^[\s.,;:\-–—]+|[\s.,;:\-–—]+$/g, '').trim();
+  }
   function nombres() {
     var vistos = {}, out = [];
     (datos || []).forEach(function (f) { if (f.y === ANIO && !vistos[f.k]) { vistos[f.k] = 1; out.push(f.n); } });
@@ -16842,8 +16846,8 @@ body.v7 .modal-box {
     var k = norm(nombre), grupos = {}, orden = [];
     (datos || []).forEach(function (f) {
       if (f.k !== k || f.y !== ANIO) return;
-      var ck = norm(f.comp) || 'otro';
-      if (!grupos[ck]) { grupos[ck] = { nombre: f.comp || 'Competencia', pruebas: 0 }; orden.push(ck); }
+      var lc = limpiaComp(f.comp), ck = norm(lc).replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim() || 'otro';
+      if (!grupos[ck]) { grupos[ck] = { nombre: lc || 'Competencia', pruebas: 0 }; orden.push(ck); }
       grupos[ck].pruebas++;
     });
     return orden.map(function (c) { return grupos[c]; });
