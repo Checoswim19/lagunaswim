@@ -17043,14 +17043,22 @@ body.v7 .modal-box {
   }
   // Una misma persona escrita con apellidos distintos: cada grupo se junta solo, sin que tenga que marcar nada.
   // Para agregar otra: ['nombre apellido', 'nombre otro apellido'] (sin acentos).
+  // 'mostrar' es el nombre que sale en el diploma. Las variantes van sin acentos.
   var MISMA_PERSONA = [
-    ['kenya martinez', 'kenya lopez']
+    { mostrar: 'Kenya Martínez López', nombres: ['kenya martinez', 'kenya lopez', 'kenia martinez', 'kenia lopez'] }
   ];
+  function nombreCompleto(k) {
+    for (var i = 0; i < MISMA_PERSONA.length; i++) {
+      if (MISMA_PERSONA[i].nombres.some(function (e) { return contiene(k, e); })) return MISMA_PERSONA[i].mostrar;
+    }
+    return null;
+  }
   function contiene(k, entrada) { var w = k.split(' '); return entrada.split(' ').every(function (x) { return w.indexOf(x) >= 0; }); }
   function expandir(ks) {
     var todos = {}; (datos || []).forEach(function (f) { todos[f.k] = 1; }); metros.forEach(function (f) { todos[f.k] = 1; });
     var out = ks.slice();
     MISMA_PERSONA.forEach(function (grupo) {
+      grupo = grupo.nombres;
       var dentro = ks.some(function (k) { return grupo.some(function (e) { return contiene(k, e); }); });
       if (!dentro) return;
       Object.keys(todos).forEach(function (k) {
@@ -17077,7 +17085,7 @@ body.v7 .modal-box {
     cargar().then(function () {
       var exacto = nombres().filter(function (n) { return norm(n) === norm(nombre); })[0];
       if (exacto) nombre = exacto;
-      nombreActual = nombre; baseKey = norm(nombre);
+      nombreActual = nombreCompleto(norm(nombre)) || nombre; baseKey = norm(nombre);
       var ks = expandir([baseKey]), por = metrosDe(ks);
       var hay = eventosDe(ks).length || por['2026-11'] + por['2026-12'] > 0;
       msg.textContent = hay ? '' : 'No encontré resultados con ese nombre, pero tu diploma va igual. Si es un error, escríbelo como en el ranking.';
