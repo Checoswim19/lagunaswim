@@ -16814,7 +16814,13 @@ body.v7 .modal-box {
   function cargar() {
     if (datos) return Promise.resolve(datos);
     if (typeof db === 'undefined' || !db.ref) return Promise.reject(new Error('sin conexion'));
-    return Promise.all([db.ref('ranking').once('value'), db.ref('oa').once('value')]).then(function (s) {
+    // Cada lista se lee por separado: si una no se puede leer (permisos o conexion), la otra igual cuenta
+    var fallos = []; window.__fundFallos = fallos;
+    var leer = function (nodo) {
+      return db.ref(nodo).once('value').catch(function (e) { try { console.warn('Diploma: no se pudo leer ' + nodo, e && e.code); } catch (e2) {} fallos.push(nodo + ': ' + ((e && (e.code || e.message)) || 'error')); return { _fallo: true, val: function () { return null; } }; });
+    };
+    return Promise.all([leer('ranking'), leer('oa')]).then(function (s) {
+      if (s[0]._fallo && s[1]._fallo) throw new Error('sin datos');
       var filas = [];
       [s[0], s[1]].forEach(function (snap, i) {
         var d = snap.val() || {};
@@ -16823,6 +16829,7 @@ body.v7 .modal-box {
           filas.push({ n: String(r.swimmer), k: norm(r.swimmer), comp: String(r.comp || '').trim(), dist: r.dist, style: r.style || '', time: r.time || '', ms: Number(r.timeMs) || 0, y: parseInt(r.year, 10) || 0, oa: i === 1 });
         });
       });
+      if (s[0]._fallo) { throw new Error('sin ranking'); }
       datos = filas; return datos;
     });
   }
@@ -16926,7 +16933,7 @@ body.v7 .modal-box {
       if (exacto) nombre = exacto;
       msg.textContent = ev.length ? '' : 'No encontré resultados con ese nombre, pero tu diploma va igual. Si es un error, escríbelo como en el ranking.';
       dibujar(nombre, ev, mejorasDe(nombre));
-    }).catch(function () { msg.textContent = 'No pude cargar los resultados. Revisa tu conexión e intenta de nuevo.'; });
+    }).catch(function () { msg.textContent = 'No pude cargar los resultados. Revisa tu conexión e intenta de nuevo.' + (window.__fundFallos && window.__fundFallos.length ? ' (' + window.__fundFallos.join(' · ') + ')' : ''); });
   }
   function compartir() {
     if (!ultimoBlob) return;
