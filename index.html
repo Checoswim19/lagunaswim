@@ -16877,6 +16877,33 @@ body.v7 .modal-box {
   function limpiaComp(c) {
     return String(c || '').replace(/["'`´“”‘’«»]/g, '').replace(/\s+/g, ' ').replace(/^[\s.,;:\-–—]+|[\s.,;:\-–—]+$/g, '').trim();
   }
+  // Participaciones en aguas abiertas internacionales (primer año del equipo). Cada persona se reconoce por las palabras de su nombre.
+  var AA = [
+    { ev: 'Oceanman Costa Rica', claves: ['costa rica'], g: [
+      ['elena ontiveros', '1° OceanKids U11'], ['barbara acosta', '1° OceanKids U13'], ['jesus delgado', '3° OceanKids U11'],
+      ['marian lopez', '7° Half Junior'], ['zoe galindo', '7° Sprint Junior'], ['renata magadan', '8° Sprint Junior'],
+      ['hector ali reyes', '9° OceanKids U11'], ['victoria ontiveros', '10° Sprint Junior'], ['matteo reyes', '13° Sprint Junior'],
+      ['juan luis gutierrez', '13° Oceanman M40-49'], ['sergio elias villarreal', '40° Half M40-49'] ] },
+    { ev: 'Oceanman Cozumel', claves: ['cozumel'], g: [
+      ['alexa cruz', '1° U13'], ['sebastian cruz', '2° U13'], ['renata magadan', '2° U15'], ['alejandra navarro', '2° Inspiration Sprint'],
+      ['salvador morales', '5° U15'], ['diego alexis chairez', '5° U11'], ['zoe galindo', '6° U15'], ['kenya martinez', '21° Master 20-29 Sprint'],
+      ['andrea vega', '78° Master 20-29 Sprint'], ['sergio elias villarreal', '24° Master 40-49 Sprint'] ] },
+    { ev: 'Varadero, Cuba', claves: ['cuba', 'varadero'], g: [
+      ['jesus mendoza', '3° en 3 km'], ['sergio elias villarreal', '5° en 5 km'] ] },
+    { ev: 'Mundial Oceanman, Rep. Dominicana', claves: ['dominicana', 'world final', 'mundial'], g: [
+      ['sebastian cruz', '2° Mundial U13'], ['alexa cruz', '4° U13'], ['hector ali reyes', '6° U11'], ['barbara acosta', '7° U13'],
+      ['sergio elias villarreal', '7° Open Sprint'], ['diego alexis chairez', '12° U11'], ['zoe galindo', '15° U15'], ['marian lopez', '20° Half 5 km'] ] }
+  ];
+  function lugarAA(g, keys) {
+    for (var i = 0; i < g.length; i++) {
+      var req = g[i][0].split(' ');
+      for (var j = 0; j < keys.length; j++) {
+        var w = keys[j].split(' ');
+        if (req.every(function (x) { return w.indexOf(x) >= 0; })) return g[i][1];
+      }
+    }
+    return null;
+  }
   function eventosDe(keys) {
     var grupos = {}, orden = [];
     (datos || []).forEach(function (f) {
@@ -16885,7 +16912,20 @@ body.v7 .modal-box {
       if (!grupos[ck]) { grupos[ck] = { nombre: lc || 'Competencia', pruebas: 0 }; orden.push(ck); }
       grupos[ck].pruebas++;
     });
-    return orden.map(function (c) { return grupos[c]; });
+    var lista = orden.map(function (c) { return grupos[c]; });
+    // Las participaciones fijas van primero (en orden de fecha) y reemplazan a lo guardado del mismo evento
+    var fijos = [];
+    AA.forEach(function (a) {
+      var lg = lugarAA(a.g, keys);
+      if (lg) fijos.push({ nombre: a.ev + ' · ' + lg, claves: a.claves });
+    });
+    if (fijos.length) {
+      lista = lista.filter(function (e) {
+        var n = norm(e.nombre);
+        return !fijos.some(function (f) { return f.claves.some(function (c) { return n.indexOf(c) >= 0; }); });
+      });
+    }
+    return fijos.concat(lista);
   }
   function metrosDe(keys) {
     var por = { '2026-11': 0, '2026-12': 0 };
@@ -16967,7 +17007,7 @@ body.v7 .modal-box {
     ctx.fillText('por ser fundador de Laguna Swim International.', W / 2, 850);
     var y = 925, hayMts = mts.total > 0, hayMej = mejoras && mejoras.length;
     if (eventos.length) {
-      ctx.fillStyle = '#ffd24a'; ctx.font = '700 36px Georgia, serif'; ctx.fillText('Este ' + ANIO + ' nadaste en:', W / 2, y); y += 62;
+      ctx.fillStyle = '#ffd24a'; ctx.font = '700 36px Georgia, serif'; ctx.fillText('En tu primer año nadaste en:', W / 2, y); y += 62;
       var max = (hayMts || hayMej) ? 5 : 8;
       eventos.slice(0, max).forEach(function (e) {
         ctx.fillStyle = '#fff'; ajustar(ctx, e.nombre, '38px Georgia, serif', 900, 38);
