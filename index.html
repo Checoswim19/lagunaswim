@@ -16952,7 +16952,13 @@ body.v7 .modal-box {
   $('fund-name').addEventListener('keydown', function (e) { if (e.key === 'Enter') crear(); });
   $('fund-share').addEventListener('click', compartir);
   $('fund-close').addEventListener('click', window.cerrarDiplomaFundador);
-  if (/[?&]fundador\b/.test(location.search)) window.addEventListener('load', function () { setTimeout(window.abrirDiplomaFundador, 600); });
+  // Enlaces ?fundador y #fundador: abren el diploma sin esperar a que cargue todo lo demas
+  if (/[?&]fundador\b/.test(location.search) || location.hash === '#fundador') {
+    var abierto = false;
+    var abrirUna = function () { if (abierto) return; abierto = true; window.abrirDiplomaFundador(); };
+    setTimeout(abrirUna, 400);
+    window.addEventListener('load', function () { setTimeout(abrirUna, 300); });
+  }
 })();
 </script>
 <script src="inicio.js" defer></script>
