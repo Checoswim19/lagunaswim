@@ -16784,13 +16784,16 @@ body.v7 .modal-box {
 #fund-box{width:100%;max-width:440px;background:#0b2a55;border:1px solid rgba(255,214,102,.4);border-radius:18px;padding:18px;color:#fff;margin:auto}
 #fund-box h2{font-size:1.15rem;margin:0 0 4px;color:#ffd24a}
 #fund-box p{font-size:.82rem;color:#b9d9ff;margin:0 0 12px;line-height:1.4}
-#fund-box input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:1rem;box-sizing:border-box}
+#fund-box input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:1rem;box-sizing:border-box}
 #fund-box button{width:100%;margin-top:10px;padding:12px;border-radius:10px;border:0;font-weight:800;font-size:.95rem;cursor:pointer}
 #fund-go{background:#ffd24a;color:#0a1a2f}
 #fund-share{background:#38bdf8;color:#04162f}
 #fund-close{background:transparent;color:#b9d9ff;border:1px solid rgba(255,255,255,.25)!important}
 #fund-cv{width:100%;height:auto;border-radius:12px;margin-top:12px;display:none}
 #fund-msg{font-size:.8rem;color:#ffd24a;margin-top:8px;min-height:1em}
+#fund-rel{margin-top:10px;font-size:.82rem;color:#dcecff}
+#fund-rel label{display:flex;gap:8px;align-items:center;padding:6px 0}
+#fund-rel input{width:18px;height:18px}
 </style>
 <div id="fund-modal" role="dialog" aria-modal="true" aria-labelledby="fund-t">
   <div id="fund-box">
@@ -16800,6 +16803,7 @@ body.v7 .modal-box {
     <datalist id="fund-lista"></datalist>
     <button type="button" id="fund-go">Crear mi diploma</button>
     <div id="fund-msg" role="status"></div>
+    <div id="fund-rel"></div>
     <canvas id="fund-cv" width="1080" height="1920"></canvas>
     <button type="button" id="fund-share" style="display:none">Compartir o descargar</button>
     <button type="button" id="fund-close">Cerrar</button>
@@ -16807,61 +16811,98 @@ body.v7 .modal-box {
 </div>
 <script>
 (function () {
-  var ANIO = 2026, datos = null, listo = false, logo = null, ultimoBlob = null;
+  var ANIO = 2026, MESES = ['2026-11', '2026-12'], datos = null, metros = [], logo = null, ultimoBlob = null, nombreActual = '', baseKey = '';
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+  function limpiaNombre(s) { return String(s || '').replace(/["'`´“”‘’«»]/g, '').replace(/\s+/g, ' ').trim(); }
   function $(id) { return document.getElementById(id); }
 
   function cargar() {
     if (datos) return Promise.resolve(datos);
     if (typeof db === 'undefined' || !db.ref) return Promise.reject(new Error('sin conexion'));
-    // Cada lista se lee por separado: si una no se puede leer (permisos o conexion), la otra igual cuenta
     var fallos = []; window.__fundFallos = fallos;
+    // Cada lista se lee por separado: si una no se puede leer (permisos o conexion), las demas igual cuentan
     var leer = function (nodo) {
-      return db.ref(nodo).once('value').catch(function (e) { try { console.warn('Diploma: no se pudo leer ' + nodo, e && e.code); } catch (e2) {} fallos.push(nodo + ': ' + ((e && (e.code || e.message)) || 'error')); return { _fallo: true, val: function () { return null; } }; });
+      return db.ref(nodo).once('value').catch(function (e) {
+        try { console.warn('Diploma: no se pudo leer ' + nodo, e && e.code); } catch (e2) {}
+        fallos.push(nodo + ': ' + ((e && (e.code || e.message)) || 'error'));
+        return { _fallo: true, val: function () { return null; } };
+      });
     };
-    return Promise.all([leer('ranking'), leer('oa')]).then(function (s) {
+    var hist = MESES.map(function (ym) { return leer('nazas_historial/' + ym); });
+    return Promise.all([leer('ranking'), leer('oa'), leer('entrenamientos_publicos')].concat(hist)).then(function (s) {
       if (s[0]._fallo && s[1]._fallo) throw new Error('sin datos');
+      if (s[0]._fallo) throw new Error('sin ranking');
       var filas = [];
       [s[0], s[1]].forEach(function (snap, i) {
         var d = snap.val() || {};
         Object.keys(d).forEach(function (k) {
           var r = d[k]; if (!r || !r.swimmer) return;
-          filas.push({ n: String(r.swimmer), k: norm(r.swimmer), comp: String(r.comp || '').trim(), dist: r.dist, style: r.style || '', time: r.time || '', ms: Number(r.timeMs) || 0, y: parseInt(r.year, 10) || 0, oa: i === 1 });
+          var n = limpiaNombre(r.swimmer);
+          filas.push({ n: n, k: norm(n), comp: String(r.comp || '').trim(), dist: r.dist, style: r.style || '', time: r.time || '', ms: Number(r.timeMs) || 0, y: parseInt(r.year, 10) || 0, oa: i === 1 });
         });
       });
-      if (s[0]._fallo) { throw new Error('sin ranking'); }
+      // Metros de noviembre y diciembre: entrenamientos subidos + historial ya cerrado (igual que el diploma del mes)
+      metros = [];
+      var ent = s[2].val() || {};
+      Object.keys(ent).forEach(function (k) {
+        var v = ent[k] || {}, ym = String(v.fecha || '').slice(0, 7);
+        if (MESES.indexOf(ym) < 0 || !v.nombre) return;
+        var n = limpiaNombre(v.nombre);
+        metros.push({ n: n, k: norm(n), ym: ym, m: +v.metros || 0 });
+      });
+      MESES.forEach(function (ym, i) {
+        var h = s[3 + i].val(); if (!h || !h.personas) return;
+        Object.keys(h.personas).forEach(function (k) {
+          var p = h.personas[k] || {}, n = limpiaNombre(p.nombre);
+          if (n) metros.push({ n: n, k: norm(n), ym: ym, m: +p.metros || 0 });
+        });
+      });
       datos = filas; return datos;
     });
-  }
-  // Nombre de competencia sin comillas ni signos sueltos, para que no se dupliquen por un error de captura
-  function limpiaComp(c) {
-    return String(c || '').replace(/["'`´“”‘’«»]/g, '').replace(/\s+/g, ' ').replace(/^[\s.,;:\-–—]+|[\s.,;:\-–—]+$/g, '').trim();
   }
   function nombres() {
     var vistos = {}, out = [];
     (datos || []).forEach(function (f) { if (f.y === ANIO && !vistos[f.k]) { vistos[f.k] = 1; out.push(f.n); } });
+    metros.forEach(function (f) { if (f.m > 0 && !vistos[f.k]) { vistos[f.k] = 1; out.push(f.n); } });
     return out.sort();
   }
-  function eventosDe(nombre) {
-    var k = norm(nombre), grupos = {}, orden = [];
+  function limpiaComp(c) {
+    return String(c || '').replace(/["'`´“”‘’«»]/g, '').replace(/\s+/g, ' ').replace(/^[\s.,;:\-–—]+|[\s.,;:\-–—]+$/g, '').trim();
+  }
+  function eventosDe(keys) {
+    var grupos = {}, orden = [];
     (datos || []).forEach(function (f) {
-      if (f.k !== k || f.y !== ANIO) return;
+      if (keys.indexOf(f.k) < 0 || f.y !== ANIO) return;
       var lc = limpiaComp(f.comp), ck = norm(lc).replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim() || 'otro';
       if (!grupos[ck]) { grupos[ck] = { nombre: lc || 'Competencia', pruebas: 0 }; orden.push(ck); }
       grupos[ck].pruebas++;
     });
     return orden.map(function (c) { return grupos[c]; });
   }
-
+  function metrosDe(keys) {
+    var por = { '2026-11': 0, '2026-12': 0 };
+    metros.forEach(function (f) { if (keys.indexOf(f.k) >= 0) por[f.ym] += f.m; });
+    return por;
+  }
+  // Nombres parecidos (mismo primer nombre y mismo ultimo apellido) que la persona puede sumar a mano
+  function parecidos(nombre) {
+    var t = norm(nombre).split(' '), out = [], vistos = {};
+    nombres().forEach(function (n) {
+      var k = norm(n), p = k.split(' ');
+      if (k === norm(nombre) || vistos[k]) return;
+      if (p.length > 1 && t.length > 1 && p[0] === t[0] && p[p.length - 1] === t[t.length - 1]) { vistos[k] = 1; out.push(n); }
+    });
+    return out;
+  }
   function fmt(ms) {
     var t = ms / 1000; if (t >= 60) { var m = Math.floor(t / 60), s2 = t - m * 60; return m + ':' + (s2 < 10 ? '0' : '') + s2.toFixed(2); }
     return t.toFixed(2);
   }
   // Mejora = tu mejor tiempo de este año contra tu mejor de un año anterior, en la misma prueba de piscina
-  function mejorasDe(nombre) {
-    var k = norm(nombre), por = {};
+  function mejorasDe(keys) {
+    var por = {};
     (datos || []).forEach(function (f) {
-      if (f.k !== k || f.oa || !(f.ms > 0) || f.ms >= 9999999 || !f.dist || !f.style) return;
+      if (keys.indexOf(f.k) < 0 || f.oa || !(f.ms > 0) || f.ms >= 9999999 || !f.dist || !f.style) return;
       var pk = f.dist + '|' + f.style, o = por[pk] || (por[pk] = { dist: f.dist, style: f.style, act: 0, prev: 0, prevY: 0 });
       if (f.y === ANIO) { if (!o.act || f.ms < o.act) o.act = f.ms; }
       else if (f.y < ANIO && f.y >= o.prevY) { if (f.y > o.prevY || !o.prev || f.ms < o.prev) { o.prev = f.ms; o.prevY = f.y; } }
@@ -16880,9 +16921,9 @@ body.v7 .modal-box {
     ctx.globalAlpha = 1;
   }
   function ajustar(ctx, txt, fuente, max, ini) {
-    var px = ini; do { ctx.font = fuente.replace('{px}', px); px -= 2; } while (ctx.measureText(txt).width > max && px > 36);
+    var px = ini; do { ctx.font = fuente.replace('{px}', px); px -= 2; } while (ctx.measureText(txt).width > max && px > 30);
   }
-  function dibujar(nombre, eventos, mejoras) {
+  function dibujar(nombre, eventos, mejoras, mts) {
     var cv = $('fund-cv'), ctx = cv.getContext('2d'), W = 1080, H = 1920;
     var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b3a75'); g.addColorStop(.5, '#082a58'); g.addColorStop(1, '#051a3b');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -16890,53 +16931,80 @@ body.v7 .modal-box {
     ctx.fillStyle = rg; ctx.fillRect(0, 0, W, 900);
     chispas(ctx);
     ctx.textAlign = 'center';
-    if (logo && logo.complete && logo.naturalWidth) ctx.drawImage(logo, W / 2 - 280, 50, 560, 560 * logo.naturalHeight / logo.naturalWidth);
-    var oro = ctx.createLinearGradient(0, 790, 0, 880); oro.addColorStop(0, '#fff0b8'); oro.addColorStop(.5, '#ffd24a'); oro.addColorStop(1, '#d99a1c');
-    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 30px sans-serif'; ctx.fillText('D I P L O M A   D E   F U N D A D O R', W / 2, 640);
-    ctx.fillStyle = '#ffd24a'; ctx.fillRect(W / 2 - 70, 670, 140, 4);
-    ctx.fillStyle = '#fff'; ctx.font = 'italic 44px Georgia, serif'; ctx.fillText('Se otorga con gratitud a', W / 2, 745);
-    ctx.fillStyle = oro; ajustar(ctx, nombre, 'italic 700 {px}px Georgia, serif', 900, 110); ctx.fillText(nombre, W / 2, 870);
+    if (logo && logo.complete && logo.naturalWidth) ctx.drawImage(logo, W / 2 - 250, 40, 500, 500 * logo.naturalHeight / logo.naturalWidth);
+    var oro = ctx.createLinearGradient(0, 680, 0, 780); oro.addColorStop(0, '#fff0b8'); oro.addColorStop(.5, '#ffd24a'); oro.addColorStop(1, '#d99a1c');
+    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 30px sans-serif'; ctx.fillText('D I P L O M A   D E   F U N D A D O R', W / 2, 560);
+    ctx.fillStyle = '#ffd24a'; ctx.fillRect(W / 2 - 70, 590, 140, 4);
+    ctx.fillStyle = '#fff'; ctx.font = 'italic 44px Georgia, serif'; ctx.fillText('Se otorga con gratitud a', W / 2, 655);
+    ctx.fillStyle = oro; ajustar(ctx, nombre, 'italic 700 {px}px Georgia, serif', 900, 110); ctx.fillText(nombre, W / 2, 770);
     ctx.fillStyle = '#eaf4ff'; ctx.font = '42px Georgia, serif';
-    ctx.fillText('por ser fundador de Laguna Swim International.', W / 2, 950);
-    var y = 1025;
+    ctx.fillText('por ser fundador de Laguna Swim International.', W / 2, 850);
+    var y = 925, hayMts = mts.total > 0, hayMej = mejoras && mejoras.length;
     if (eventos.length) {
-      ctx.fillStyle = '#ffd24a'; ctx.font = '700 36px Georgia, serif'; ctx.fillText('Este ' + ANIO + ' nadaste en:', W / 2, y); y += 66;
-      var max = mejoras && mejoras.length ? 6 : 9;
+      ctx.fillStyle = '#ffd24a'; ctx.font = '700 36px Georgia, serif'; ctx.fillText('Este ' + ANIO + ' nadaste en:', W / 2, y); y += 62;
+      var max = (hayMts || hayMej) ? 5 : 8;
       eventos.slice(0, max).forEach(function (e) {
         ctx.fillStyle = '#fff'; ajustar(ctx, e.nombre, '38px Georgia, serif', 900, 38);
-        ctx.fillText(e.nombre, W / 2, y); y += 52;
+        ctx.fillText(e.nombre, W / 2, y); y += 50;
       });
-      if (eventos.length > max) { ctx.fillStyle = '#b9d9ff'; ctx.font = 'italic 34px Georgia, serif'; ctx.fillText('y ' + (eventos.length - max) + ' más', W / 2, y); y += 52; }
+      if (eventos.length > max) { ctx.fillStyle = '#b9d9ff'; ctx.font = 'italic 34px Georgia, serif'; ctx.fillText('y ' + (eventos.length - max) + ' más', W / 2, y); y += 50; }
     } else {
-      ctx.fillStyle = '#fff'; ctx.font = '40px Georgia, serif'; ctx.fillText('Cada metro que nadaste este año', W / 2, y); ctx.fillText('fue parte del equipo.', W / 2, y + 56); y += 120;
+      ctx.fillStyle = '#fff'; ctx.font = '40px Georgia, serif'; ctx.fillText('Cada metro que nadaste este año', W / 2, y); ctx.fillText('fue parte del equipo.', W / 2, y + 54); y += 110;
     }
-    if (mejoras && mejoras.length) {
-      y += 24; ctx.fillStyle = '#ffd24a'; ctx.font = '700 36px Georgia, serif'; ctx.fillText('Y este año mejoraste:', W / 2, y); y += 58;
+    if (hayMts) {
+      var meses = [], nm = { '2026-11': 'noviembre', '2026-12': 'diciembre' };
+      MESES.forEach(function (ym) { if (mts.por[ym] > 0) meses.push(nm[ym]); });
+      y += 26; ctx.fillStyle = '#ffd24a'; ctx.font = '700 36px Georgia, serif';
+      ctx.fillText('En ' + meses.join(' y ') + ' nadaste', W / 2, y); y += 64;
+      ctx.fillStyle = '#fff'; ctx.font = '700 58px Georgia, serif';
+      ctx.fillText(mts.total.toLocaleString('es-MX') + ' metros', W / 2, y); y += 30;
+    }
+    if (hayMej) {
+      y += 34; ctx.fillStyle = '#ffd24a'; ctx.font = '700 36px Georgia, serif'; ctx.fillText('Y este año mejoraste:', W / 2, y); y += 56;
       mejoras.forEach(function (o) {
         ctx.fillStyle = '#fff'; ctx.font = '38px Georgia, serif';
-        ctx.fillText('Bajaste ' + fmt(o.dif) + ' seg en ' + o.dist + ' ' + String(o.style).toLowerCase(), W / 2, y); y += 52;
+        ctx.fillText('Bajaste ' + fmt(o.dif) + ' seg en ' + o.dist + ' ' + String(o.style).toLowerCase(), W / 2, y); y += 50;
       });
-      ctx.fillStyle = '#b9d9ff'; ctx.font = 'italic 28px Georgia, serif'; ctx.fillText('contra tu mejor marca de ' + 'años anteriores', W / 2, y); y += 40;
+      ctx.fillStyle = '#b9d9ff'; ctx.font = 'italic 28px Georgia, serif'; ctx.fillText('contra tu mejor marca de años anteriores', W / 2, y); y += 36;
     }
-    var yc = Math.max(y + 50, 1690);
+    var yc = Math.max(y + 56, 1700);
     ctx.fillStyle = '#fff'; ctx.font = 'italic 42px Georgia, serif';
     ctx.fillText('Muchas gracias. Esperamos estar en', W / 2, yc);
-    ctx.fillText('tus propósitos del año que entra.', W / 2, yc + 58);
-    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 32px sans-serif'; ctx.fillText('Coach Checo · lagunaswim.net', W / 2, 1870);
+    ctx.fillText('tus propósitos del año que entra.', W / 2, yc + 56);
+    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 32px sans-serif'; ctx.fillText('Coach Checo · lagunaswim.net', W / 2, 1878);
     cv.style.display = 'block'; $('fund-share').style.display = 'block';
     cv.toBlob(function (b) { ultimoBlob = b; }, 'image/png');
   }
+  function clavesMarcadas() {
+    var ks = [baseKey];
+    Array.prototype.forEach.call(document.querySelectorAll('#fund-rel input:checked'), function (c) { ks.push(c.value); });
+    return ks;
+  }
+  function pintar() {
+    var ks = clavesMarcadas(), por = metrosDe(ks);
+    dibujar(nombreActual, eventosDe(ks), mejorasDe(ks), { por: por, total: por['2026-11'] + por['2026-12'] });
+  }
   function crear() {
-    var nombre = $('fund-name').value.trim().replace(/\s+/g, ' ');
-    var msg = $('fund-msg'); msg.textContent = '';
+    var nombre = limpiaNombre($('fund-name').value);
+    var msg = $('fund-msg'); msg.textContent = ''; $('fund-rel').innerHTML = '';
     if (nombre.length < 3) { msg.textContent = 'Escribe tu nombre completo.'; return; }
     msg.textContent = 'Buscando tus resultados...';
     cargar().then(function () {
-      var ev = eventosDe(nombre);
       var exacto = nombres().filter(function (n) { return norm(n) === norm(nombre); })[0];
       if (exacto) nombre = exacto;
-      msg.textContent = ev.length ? '' : 'No encontré resultados con ese nombre, pero tu diploma va igual. Si es un error, escríbelo como en el ranking.';
-      dibujar(nombre, ev, mejorasDe(nombre));
+      nombreActual = nombre; baseKey = norm(nombre);
+      var ks = [baseKey], por = metrosDe(ks);
+      var hay = eventosDe(ks).length || por['2026-11'] + por['2026-12'] > 0;
+      msg.textContent = hay ? '' : 'No encontré resultados con ese nombre, pero tu diploma va igual. Si es un error, escríbelo como en el ranking.';
+      var rel = parecidos(nombre), box = $('fund-rel');
+      if (rel.length) {
+        var t = document.createElement('div'); t.textContent = 'También hay nombres parecidos. Marca solo los que son tuyos para sumar sus resultados:'; box.appendChild(t);
+        rel.forEach(function (n) {
+          var l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.value = norm(n);
+          c.addEventListener('change', pintar); l.appendChild(c); l.appendChild(document.createTextNode(n)); box.appendChild(l);
+        });
+      }
+      pintar();
     }).catch(function () { msg.textContent = 'No pude cargar los resultados. Revisa tu conexión e intenta de nuevo.' + (window.__fundFallos && window.__fundFallos.length ? ' (' + window.__fundFallos.join(' · ') + ')' : ''); });
   }
   function compartir() {
@@ -16958,7 +17026,7 @@ body.v7 .modal-box {
     setTimeout(function () { try { $('fund-name').focus(); } catch (e) {} }, 100);
   };
   window.cerrarDiplomaFundador = function () { $('fund-modal').classList.remove('on'); };
-  window.__fundTest = function (n, f) { datos = f; $('fund-name').value = n; crear(); };
+  window.__fundTest = function (n, f, m) { datos = f; metros = m || []; $('fund-name').value = n; crear(); };
   $('fund-go').addEventListener('click', crear);
   $('fund-name').addEventListener('keydown', function (e) { if (e.key === 'Enter') crear(); });
   $('fund-share').addEventListener('click', compartir);
