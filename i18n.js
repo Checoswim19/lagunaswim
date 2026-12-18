@@ -185,6 +185,8 @@
     '🎁 Regalos de Navidad: el equipo que usamos': '🎁 Christmas gifts: the gear we use',
     'Lo que uso y recomiendo a mis nadadores. Compras en Mercado Libre. Revisa el tiempo de entrega antes de comprar.': 'What I use and recommend to my swimmers. Purchases on Mercado Libre. Check the delivery time before you buy.',
     'Regalos de Navidad para nadadores': 'Christmas gifts for swimmers',
+    'Tu diploma de fundador 2026': 'Your 2026 founder diploma',
+    'Escribe tu nombre y descarga todo lo que nadaste este año con Laguna Swim.': 'Type your name and download everything you swam this year with Laguna Swim.',
     'Goggles, snorkel, parka, mochila y más: lo que usamos en el equipo.': 'Goggles, snorkel, parka, backpack and more: what we use on the team.',
     'Lo que uso y recomiendo a mis nadadores. Compras en Mercado Libre.': 'What I use and recommend to my swimmers. Purchases on Mercado Libre.',
     'Goggles Escualo Connor (espejo)': 'Escualo Connor goggles (mirrored)',
