@@ -16791,6 +16791,7 @@ body.v7 .modal-box {
 #fund-close{background:transparent;color:#b9d9ff;border:1px solid rgba(255,255,255,.25)!important}
 #fund-cv{width:100%;height:auto;border-radius:12px;margin-top:12px;display:none}
 #fund-msg{font-size:.8rem;color:#ffd24a;margin-top:8px;min-height:1em}
+#fund-sug button{width:100%;text-align:left;margin:4px 0 0;padding:10px 12px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:10px;font-weight:600;font-size:.9rem}
 #fund-rel{margin-top:10px;font-size:.82rem;color:#dcecff}
 #fund-rel label{display:flex;gap:8px;align-items:center;padding:6px 0}
 #fund-rel input{width:18px;height:18px}
@@ -16799,8 +16800,8 @@ body.v7 .modal-box {
   <div id="fund-box">
     <h2 id="fund-t">Tu diploma de fundador 2026</h2>
     <p>Escribe tu nombre como aparece en los resultados y descarga tu diploma con todo lo que nadaste este año.</p>
-    <input id="fund-name" type="text" maxlength="60" list="fund-lista" autocomplete="off" placeholder="Tu nombre y apellido">
-    <datalist id="fund-lista"></datalist>
+    <input id="fund-name" type="text" maxlength="60" autocomplete="off" placeholder="Tu nombre y apellido">
+    <div id="fund-sug"></div>
     <button type="button" id="fund-go">Crear mi diploma</button>
     <div id="fund-msg" role="status"></div>
     <div id="fund-rel"></div>
@@ -16891,15 +16892,33 @@ body.v7 .modal-box {
     metros.forEach(function (f) { if (keys.indexOf(f.k) >= 0) por[f.ym] += f.m; });
     return por;
   }
-  // Nombres parecidos (mismo primer nombre y mismo ultimo apellido) que la persona puede sumar a mano
+  // Nombres parecidos: comparten al menos dos palabras (ej. "Zoe Galindo" y "Zoe Israel Galindo"). La persona decide cuales son suyos.
+  var VACIAS = { de: 1, del: 1, la: 1, las: 1, los: 1, y: 1, e: 1 };
+  function palabras(n) { return norm(n).split(' ').filter(function (w) { return w && !VACIAS[w]; }); }
   function parecidos(nombre) {
-    var t = norm(nombre).split(' '), out = [], vistos = {};
+    var t = palabras(nombre), out = [], vistos = {};
     nombres().forEach(function (n) {
-      var k = norm(n), p = k.split(' ');
+      var k = norm(n);
       if (k === norm(nombre) || vistos[k]) return;
-      if (p.length > 1 && t.length > 1 && p[0] === t[0] && p[p.length - 1] === t[t.length - 1]) { vistos[k] = 1; out.push(n); }
+      var comunes = palabras(n).filter(function (w) { return t.indexOf(w) >= 0; }).length;
+      if (comunes >= 2) { vistos[k] = 1; out.push(n); }
     });
     return out;
+  }
+  // Sugerencias mientras escribe: cada palabra escrita debe empezar alguna palabra del nombre, en cualquier orden
+  function sugerir() {
+    var box = $('fund-sug'); box.innerHTML = '';
+    var q = palabras($('fund-name').value);
+    if (!q.length || !datos) return;
+    var res = nombres().filter(function (n) {
+      var pn = palabras(n);
+      return q.every(function (w) { return pn.some(function (x) { return x.indexOf(w) === 0; }); });
+    }).slice(0, 6);
+    res.forEach(function (n) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', function () { $('fund-name').value = n; box.innerHTML = ''; crear(); });
+      box.appendChild(b);
+    });
   }
   function fmt(ms) {
     var t = ms / 1000; if (t >= 60) { var m = Math.floor(t / 60), s2 = t - m * 60; return m + ':' + (s2 < 10 ? '0' : '') + s2.toFixed(2); }
@@ -16993,7 +17012,7 @@ body.v7 .modal-box {
   }
   function crear() {
     var nombre = limpiaNombre($('fund-name').value);
-    var msg = $('fund-msg'); msg.textContent = ''; $('fund-rel').innerHTML = '';
+    var msg = $('fund-msg'); msg.textContent = ''; $('fund-rel').innerHTML = ''; $('fund-sug').innerHTML = '';
     if (nombre.length < 3) { msg.textContent = 'Escribe tu nombre completo.'; return; }
     msg.textContent = 'Buscando tus resultados...';
     cargar().then(function () {
@@ -17032,15 +17051,13 @@ body.v7 .modal-box {
   window.abrirDiplomaFundador = function () {
     $('fund-modal').classList.add('on');
     if (!logo) { logo = new Image(); logo.src = 'img/tarjeta-lsi-blanco.webp'; }
-    cargar().then(function () {
-      var dl = $('fund-lista'); if (dl.children.length) return;
-      nombres().forEach(function (n) { var o = document.createElement('option'); o.value = n; dl.appendChild(o); });
-    }).catch(function () {});
+    cargar().then(sugerir).catch(function () {});
     setTimeout(function () { try { $('fund-name').focus(); } catch (e) {} }, 100);
   };
   window.cerrarDiplomaFundador = function () { $('fund-modal').classList.remove('on'); };
   window.__fundTest = function (n, f, m) { datos = f; metros = m || []; $('fund-name').value = n; crear(); };
-  $('fund-go').addEventListener('click', crear);
+  $('fund-name').addEventListener('input', sugerir);
+  $('fund-go').addEventListener('click', function () { $('fund-sug').innerHTML = ''; crear(); });
   $('fund-name').addEventListener('keydown', function (e) { if (e.key === 'Enter') crear(); });
   $('fund-share').addEventListener('click', compartir);
   $('fund-close').addEventListener('click', window.cerrarDiplomaFundador);
