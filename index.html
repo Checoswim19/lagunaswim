@@ -16857,6 +16857,13 @@ body.v7 .modal-box {
           if (n) metros.push({ n: n, k: norm(n), ym: ym, m: +p.metros || 0 });
         });
       });
+      window.__fundDiag = {
+        ranking: s[0].val() ? Object.keys(s[0].val()).length : 0,
+        oa: s[1]._fallo ? 'NO SE PUDO LEER' : (s[1].val() ? Object.keys(s[1].val()).length : 0),
+        oa2026: filas.filter(function (f) { return f.oa && f.y === ANIO; }).length,
+        oaSinAnio: filas.filter(function (f) { return f.oa && f.y !== ANIO; }).length,
+        metros: metros.length, fallos: fallos.slice()
+      };
       datos = filas; return datos;
     });
   }
@@ -17005,6 +17012,12 @@ body.v7 .modal-box {
         });
       }
       pintar();
+      if (/[?&]debug\b/.test(location.search) && window.__fundDiag) {
+        var d = window.__fundDiag, ks2 = [baseKey], oaMios = (datos || []).filter(function (f) { return f.oa && ks2.indexOf(f.k) >= 0; }).map(function (f) { return f.y + ' ' + f.comp; });
+        var dg = document.createElement('div'); dg.style.cssText = 'font-size:.7rem;color:#9fd3ff;margin-top:8px;word-break:break-word';
+        dg.textContent = 'ranking ' + d.ranking + ' · aguas abiertas ' + d.oa + ' (2026: ' + d.oa2026 + ', otros años: ' + d.oaSinAnio + ') · metros ' + d.metros + ' · fallos: ' + (d.fallos.join(', ') || 'ninguno') + ' · tus OA: ' + (oaMios.join(' | ') || 'ninguno');
+        $('fund-rel').appendChild(dg);
+      }
     }).catch(function () { msg.textContent = 'No pude cargar los resultados. Revisa tu conexión e intenta de nuevo.' + (window.__fundFallos && window.__fundFallos.length ? ' (' + window.__fundFallos.join(' · ') + ')' : ''); });
   }
   function compartir() {
