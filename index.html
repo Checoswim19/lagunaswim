@@ -16819,8 +16819,8 @@ body.v7 .modal-box {
       [s[0], s[1]].forEach(function (snap, i) {
         var d = snap.val() || {};
         Object.keys(d).forEach(function (k) {
-          var r = d[k]; if (!r || parseInt(r.year, 10) !== ANIO || !r.swimmer) return;
-          filas.push({ n: String(r.swimmer), k: norm(r.swimmer), comp: String(r.comp || '').trim(), dist: r.dist, style: r.style || '', time: r.time || '', oa: i === 1 });
+          var r = d[k]; if (!r || !r.swimmer) return;
+          filas.push({ n: String(r.swimmer), k: norm(r.swimmer), comp: String(r.comp || '').trim(), dist: r.dist, style: r.style || '', time: r.time || '', ms: Number(r.timeMs) || 0, y: parseInt(r.year, 10) || 0, oa: i === 1 });
         });
       });
       datos = filas; return datos;
@@ -16828,13 +16828,13 @@ body.v7 .modal-box {
   }
   function nombres() {
     var vistos = {}, out = [];
-    (datos || []).forEach(function (f) { if (!vistos[f.k]) { vistos[f.k] = 1; out.push(f.n); } });
+    (datos || []).forEach(function (f) { if (f.y === ANIO && !vistos[f.k]) { vistos[f.k] = 1; out.push(f.n); } });
     return out.sort();
   }
   function eventosDe(nombre) {
     var k = norm(nombre), grupos = {}, orden = [];
     (datos || []).forEach(function (f) {
-      if (f.k !== k) return;
+      if (f.k !== k || f.y !== ANIO) return;
       var ck = norm(f.comp) || 'otro';
       if (!grupos[ck]) { grupos[ck] = { nombre: f.comp || 'Competencia', pruebas: 0 }; orden.push(ck); }
       grupos[ck].pruebas++;
@@ -16842,6 +16842,24 @@ body.v7 .modal-box {
     return orden.map(function (c) { return grupos[c]; });
   }
 
+  function fmt(ms) {
+    var t = ms / 1000; if (t >= 60) { var m = Math.floor(t / 60), s2 = t - m * 60; return m + ':' + (s2 < 10 ? '0' : '') + s2.toFixed(2); }
+    return t.toFixed(2);
+  }
+  // Mejora = tu mejor tiempo de este año contra tu mejor de un año anterior, en la misma prueba de piscina
+  function mejorasDe(nombre) {
+    var k = norm(nombre), por = {};
+    (datos || []).forEach(function (f) {
+      if (f.k !== k || f.oa || !(f.ms > 0) || f.ms >= 9999999 || !f.dist || !f.style) return;
+      var pk = f.dist + '|' + f.style, o = por[pk] || (por[pk] = { dist: f.dist, style: f.style, act: 0, prev: 0, prevY: 0 });
+      if (f.y === ANIO) { if (!o.act || f.ms < o.act) o.act = f.ms; }
+      else if (f.y < ANIO && f.y >= o.prevY) { if (f.y > o.prevY || !o.prev || f.ms < o.prev) { o.prev = f.ms; o.prevY = f.y; } }
+    });
+    return Object.keys(por).map(function (x) { return por[x]; })
+      .filter(function (o) { return o.act && o.prev && o.prev - o.act >= 10; })
+      .map(function (o) { o.dif = o.prev - o.act; return o; })
+      .sort(function (a, b) { return b.dif - a.dif; }).slice(0, 3);
+  }
   function chispas(ctx) {
     var r = 7; function R() { r = (r * 9301 + 49297) % 233280; return r / 233280; }
     for (var i = 0; i < 46; i++) {
@@ -16853,7 +16871,7 @@ body.v7 .modal-box {
   function ajustar(ctx, txt, fuente, max, ini) {
     var px = ini; do { ctx.font = fuente.replace('{px}', px); px -= 2; } while (ctx.measureText(txt).width > max && px > 36);
   }
-  function dibujar(nombre, eventos) {
+  function dibujar(nombre, eventos, mejoras) {
     var cv = $('fund-cv'), ctx = cv.getContext('2d'), W = 1080, H = 1920;
     var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b3a75'); g.addColorStop(.5, '#082a58'); g.addColorStop(1, '#051a3b');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -16861,30 +16879,39 @@ body.v7 .modal-box {
     ctx.fillStyle = rg; ctx.fillRect(0, 0, W, 900);
     chispas(ctx);
     ctx.textAlign = 'center';
-    if (logo && logo.complete && logo.naturalWidth) ctx.drawImage(logo, W / 2 - 330, 60, 660, 660 * logo.naturalHeight / logo.naturalWidth);
-    var oro = ctx.createLinearGradient(0, 920, 0, 1015); oro.addColorStop(0, '#fff0b8'); oro.addColorStop(.5, '#ffd24a'); oro.addColorStop(1, '#d99a1c');
-    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 30px sans-serif'; ctx.fillText('D I P L O M A   D E   F U N D A D O R', W / 2, 760);
-    ctx.fillStyle = '#ffd24a'; ctx.fillRect(W / 2 - 70, 790, 140, 4);
-    ctx.fillStyle = '#fff'; ctx.font = 'italic 44px Georgia, serif'; ctx.fillText('Se otorga con gratitud a', W / 2, 870);
-    ctx.fillStyle = oro; ajustar(ctx, nombre, 'italic 700 {px}px Georgia, serif', 900, 110); ctx.fillText(nombre, W / 2, 1000);
+    if (logo && logo.complete && logo.naturalWidth) ctx.drawImage(logo, W / 2 - 280, 50, 560, 560 * logo.naturalHeight / logo.naturalWidth);
+    var oro = ctx.createLinearGradient(0, 790, 0, 880); oro.addColorStop(0, '#fff0b8'); oro.addColorStop(.5, '#ffd24a'); oro.addColorStop(1, '#d99a1c');
+    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 30px sans-serif'; ctx.fillText('D I P L O M A   D E   F U N D A D O R', W / 2, 640);
+    ctx.fillStyle = '#ffd24a'; ctx.fillRect(W / 2 - 70, 670, 140, 4);
+    ctx.fillStyle = '#fff'; ctx.font = 'italic 44px Georgia, serif'; ctx.fillText('Se otorga con gratitud a', W / 2, 745);
+    ctx.fillStyle = oro; ajustar(ctx, nombre, 'italic 700 {px}px Georgia, serif', 900, 110); ctx.fillText(nombre, W / 2, 870);
     ctx.fillStyle = '#eaf4ff'; ctx.font = '42px Georgia, serif';
-    ctx.fillText('por ser fundador de Laguna Swim International.', W / 2, 1090);
-    var y = 1170;
+    ctx.fillText('por ser fundador de Laguna Swim International.', W / 2, 950);
+    var y = 1025;
     if (eventos.length) {
       ctx.fillStyle = '#ffd24a'; ctx.font = '700 36px Georgia, serif'; ctx.fillText('Este ' + ANIO + ' nadaste en:', W / 2, y); y += 66;
-      var max = 9;
+      var max = mejoras && mejoras.length ? 6 : 9;
       eventos.slice(0, max).forEach(function (e) {
         ctx.fillStyle = '#fff'; ajustar(ctx, e.nombre, '38px Georgia, serif', 900, 38);
-        ctx.fillText(e.nombre, W / 2, y); y += 56;
+        ctx.fillText(e.nombre, W / 2, y); y += 52;
       });
-      if (eventos.length > max) { ctx.fillStyle = '#b9d9ff'; ctx.font = 'italic 34px Georgia, serif'; ctx.fillText('y ' + (eventos.length - max) + ' más', W / 2, y); y += 56; }
+      if (eventos.length > max) { ctx.fillStyle = '#b9d9ff'; ctx.font = 'italic 34px Georgia, serif'; ctx.fillText('y ' + (eventos.length - max) + ' más', W / 2, y); y += 52; }
     } else {
       ctx.fillStyle = '#fff'; ctx.font = '40px Georgia, serif'; ctx.fillText('Cada metro que nadaste este año', W / 2, y); ctx.fillText('fue parte del equipo.', W / 2, y + 56); y += 120;
     }
+    if (mejoras && mejoras.length) {
+      y += 24; ctx.fillStyle = '#ffd24a'; ctx.font = '700 36px Georgia, serif'; ctx.fillText('Y este año mejoraste:', W / 2, y); y += 58;
+      mejoras.forEach(function (o) {
+        ctx.fillStyle = '#fff'; ctx.font = '38px Georgia, serif';
+        ctx.fillText('Bajaste ' + fmt(o.dif) + ' seg en ' + o.dist + ' ' + String(o.style).toLowerCase(), W / 2, y); y += 52;
+      });
+      ctx.fillStyle = '#b9d9ff'; ctx.font = 'italic 28px Georgia, serif'; ctx.fillText('contra tu mejor marca de ' + 'años anteriores', W / 2, y); y += 40;
+    }
+    var yc = Math.max(y + 50, 1690);
     ctx.fillStyle = '#fff'; ctx.font = 'italic 42px Georgia, serif';
-    ctx.fillText('Muchas gracias. Esperamos estar en', W / 2, Math.max(y + 50, 1620));
-    ctx.fillText('tus propósitos del año que entra.', W / 2, Math.max(y + 50, 1620) + 58);
-    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 32px sans-serif'; ctx.fillText('Coach Checo · lagunaswim.net', W / 2, 1850);
+    ctx.fillText('Muchas gracias. Esperamos estar en', W / 2, yc);
+    ctx.fillText('tus propósitos del año que entra.', W / 2, yc + 58);
+    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 32px sans-serif'; ctx.fillText('Coach Checo · lagunaswim.net', W / 2, 1870);
     cv.style.display = 'block'; $('fund-share').style.display = 'block';
     cv.toBlob(function (b) { ultimoBlob = b; }, 'image/png');
   }
@@ -16898,7 +16925,7 @@ body.v7 .modal-box {
       var exacto = nombres().filter(function (n) { return norm(n) === norm(nombre); })[0];
       if (exacto) nombre = exacto;
       msg.textContent = ev.length ? '' : 'No encontré resultados con ese nombre, pero tu diploma va igual. Si es un error, escríbelo como en el ranking.';
-      dibujar(nombre, ev);
+      dibujar(nombre, ev, mejorasDe(nombre));
     }).catch(function () { msg.textContent = 'No pude cargar los resultados. Revisa tu conexión e intenta de nuevo.'; });
   }
   function compartir() {
