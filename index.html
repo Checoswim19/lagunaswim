@@ -16872,6 +16872,18 @@ body.v7 .modal-box {
     var vistos = {}, out = [];
     (datos || []).forEach(function (f) { if (f.y === ANIO && !vistos[f.k]) { vistos[f.k] = 1; out.push(f.n); } });
     metros.forEach(function (f) { if (f.m > 0 && !vistos[f.k]) { vistos[f.k] = 1; out.push(f.n); } });
+    // Quienes nadaron Oceanman/aguas abiertas salen de la tabla fija (AA) y a veces no tienen filas en el ranking:
+    // tambien se sugieren, salvo que ya esten en la lista con otro nombre parecido.
+    var yaEn = out.map(function (n) { return norm(n).split(' '); }), vistoAA = {};
+    AA.forEach(function (a) {
+      a.g.forEach(function (x) {
+        var req = x[0].split(' '), id = req.join(' ');
+        if (vistoAA[id] || id === 'sergio elias villarreal') return;
+        vistoAA[id] = 1;
+        if (yaEn.some(function (w) { return coincideAA(req, w); })) return;
+        out.push(NOM_AA[id] || req.map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' '));
+      });
+    });
     return out.sort();
   }
   function limpiaComp(c) {
@@ -16906,6 +16918,13 @@ body.v7 .modal-box {
     var ape = req[req.length - 1];
     return w.indexOf(ape) >= 0 && req.slice(0, -1).some(function (x) { return w.indexOf(x) >= 0; });
   }
+  // Nombre con acentos y apellidos completos para las sugerencias (clave = nombre de la tabla AA, sin acentos)
+  var NOM_AA = {
+    'sebastian cruz': 'Sebastián Cruz Escobedo', 'alexa cruz': 'Alexa Cruz Escobedo', 'hector ali reyes': 'Héctor Alí Reyes Herrera',
+    'barbara acosta': 'Bárbara Acosta Gallegos', 'diego alexis chairez': 'Diego Alexis Chairez Ramírez', 'zoe galindo': 'Zoé Israel Galindo Vega',
+    'marian lopez': 'Marian Sofía López Reyes', 'jesus delgado': 'Jesús Delgado', 'jesus mendoza': 'Jesús Mendoza', 'renata magadan': 'Renata Magadán',
+    'juan luis gutierrez': 'Juan Luis Gutiérrez', 'salvador morales': 'Salvador Morales', 'kenya martinez': 'Kenya Martínez López'
+  };
   function lugarAA(g, keys) {
     for (var i = 0; i < g.length; i++) {
       var req = g[i][0].split(' ');
