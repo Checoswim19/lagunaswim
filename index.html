@@ -16822,7 +16822,7 @@ body.v7 .modal-box {
 </div>
 <script>
 (function () {
-  var ANIO = 2026, MESES = ['2026-11', '2026-12'], datos = null, metros = [], logo = null, ultimoBlob = null, nombreActual = '', baseKey = '';
+  var ANIO = 2026, MESES = ['2026-11', '2026-12'], datos = null, metros = [], logo = null, ultimoBlob = null, nombreActual = '', baseKey = '', esAsistente = null;
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
   function limpiaNombre(s) { return String(s || '').replace(/["'`´“”‘’«»]/g, '').replace(/\s+/g, ' ').trim(); }
   function $(id) { return document.getElementById(id); }
@@ -16893,6 +16893,10 @@ body.v7 .modal-box {
         if (yaEn.some(function (w) { return coincideAA(req, w); })) return;
         out.push(NOM_AA[id] || req.map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' '));
       });
+    });
+    ASISTENTES.forEach(function (a) {
+      var w = norm(a.mostrar).split(' ');
+      if (!out.some(function (n) { var x = norm(n).split(' '); return w.every(function (t) { return x.indexOf(t) >= 0; }); })) out.push(a.mostrar);
     });
     return out.sort();
   }
@@ -17086,6 +17090,83 @@ body.v7 .modal-box {
   // Una misma persona escrita con apellidos distintos: cada grupo se junta solo, sin que tenga que marcar nada.
   // Para agregar otra: ['nombre apellido', 'nombre otro apellido'] (sin acentos).
   // 'mostrar' es el nombre que sale en el diploma. Las variantes van sin acentos.
+  // Asistentes del equipo (reconocimiento de agradecimiento). Para agregar a alguien: { mostrar: 'Nombre completo', nombres: ['nombre apellido'] } (sin acentos).
+  // Si tambien nadaron, su diploma muestra ademas lo que nadaron este año.
+  var ASISTENTES = [
+    { mostrar: 'Alizze Requenes Espinoza', nombres: ['alizze requenes', 'alize requenes', 'alisse requenes'] },
+    { mostrar: 'Geraldine Vargas', nombres: ['geraldine vargas'] },
+    { mostrar: 'Misty Herrera', nombres: ['misty herrera'] },
+    { mostrar: 'Daniel Méndez', nombres: ['daniel mendez'] }
+  ];
+  function asistenteDe(k) {
+    for (var i = 0; i < ASISTENTES.length; i++) {
+      if (ASISTENTES[i].nombres.some(function (e) { return contiene(k, e); })) return ASISTENTES[i];
+    }
+    return null;
+  }
+  // Todas las formas en que aparece esa persona en los resultados y en los metros
+  function clavesAsistente(a, base) {
+    var ks = [base], todos = {};
+    (datos || []).forEach(function (f) { todos[f.k] = 1; }); metros.forEach(function (f) { todos[f.k] = 1; });
+    Object.keys(todos).forEach(function (k) { if (ks.indexOf(k) < 0 && a.nombres.some(function (e) { return contiene(k, e); })) ks.push(k); });
+    return ks;
+  }
+  function lineas(ctx, txt, max) {
+    var pal = txt.split(' '), out = [], l = '';
+    pal.forEach(function (w) {
+      var t = l ? l + ' ' + w : w;
+      if (ctx.measureText(t).width > max && l) { out.push(l); l = w; } else l = t;
+    });
+    if (l) out.push(l);
+    return out;
+  }
+  function dibujarGracias(nombre, eventos, mts) {
+    var cv = $('fund-cv'), ctx = cv.getContext('2d'), W = 1080, H = 1920;
+    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b3a75'); g.addColorStop(.5, '#082a58'); g.addColorStop(1, '#051a3b');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(W / 2, 150, 20, W / 2, 150, 760); rg.addColorStop(0, 'rgba(42,120,196,.9)'); rg.addColorStop(1, 'rgba(42,120,196,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, 900);
+    chispas(ctx);
+    ctx.textAlign = 'center';
+    if (logo && logo.complete && logo.naturalWidth) ctx.drawImage(logo, W / 2 - 250, 40, 500, 500 * logo.naturalHeight / logo.naturalWidth);
+    var oro = ctx.createLinearGradient(0, 680, 0, 780); oro.addColorStop(0, '#fff0b8'); oro.addColorStop(.5, '#ffd24a'); oro.addColorStop(1, '#d99a1c');
+    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 30px sans-serif'; ctx.fillText('R E C O N O C I M I E N T O', W / 2, 560);
+    ctx.fillStyle = '#ffd24a'; ctx.fillRect(W / 2 - 70, 590, 140, 4);
+    ctx.fillStyle = '#fff'; ctx.font = 'italic 44px Georgia, serif'; ctx.fillText('Con infinita gratitud a', W / 2, 655);
+    ctx.fillStyle = oro; ajustar(ctx, nombre, 'italic 700 {px}px Georgia, serif', 900, 110); ctx.fillText(nombre, W / 2, 770);
+    ctx.fillStyle = '#eaf4ff'; ctx.font = '42px Georgia, serif';
+    ctx.fillText('por ser asistente de Laguna Swim International', W / 2, 850);
+    ctx.fillText('durante nuestro primer año.', W / 2, 906);
+    ctx.fillStyle = '#ffd24a'; ctx.fillRect(W / 2 - 70, 950, 140, 4);
+    var y = 1030; ctx.fillStyle = '#fff'; ctx.font = 'italic 40px Georgia, serif';
+    var cuerpo = 'Gracias por tu tiempo, tu apoyo y tu compromiso con nuestros nadadores y con el equipo. Este primer año se hizo realidad también gracias a ti, y te lo agradezco muy infinitamente.';
+    lineas(ctx, cuerpo, 860).forEach(function (l) { ctx.fillText(l, W / 2, y); y += 60; });
+    y += 20; ctx.fillStyle = '#b9d9ff'; ctx.font = 'italic 36px Georgia, serif';
+    ctx.fillText('Eres parte de esta historia.', W / 2, y); y += 70;
+    var hayMts = mts && mts.total > 0, hayEv = eventos && eventos.length;
+    if (hayEv || hayMts) {
+      ctx.fillStyle = '#ffd24a'; ctx.font = '700 34px Georgia, serif'; ctx.fillText('Y este año también nadaste:', W / 2, y); y += 52;
+      if (hayEv) {
+        var max = hayMts ? 3 : 5;
+        eventos.slice(0, max).forEach(function (e) {
+          ctx.fillStyle = '#fff'; ajustar(ctx, e.nombre, '34px Georgia, serif', 900, 34); ctx.fillText(e.nombre, W / 2, y); y += 46;
+        });
+        if (eventos.length > max) { ctx.fillStyle = '#b9d9ff'; ctx.font = 'italic 30px Georgia, serif'; ctx.fillText('y ' + (eventos.length - max) + ' más', W / 2, y); y += 46; }
+      }
+      if (hayMts) {
+        var nm = { '2026-11': 'noviembre', '2026-12': 'diciembre' }, meses = [];
+        MESES.forEach(function (ym) { if (mts.por[ym] > 0) meses.push(nm[ym]); });
+        ctx.fillStyle = '#fff'; ctx.font = '700 38px Georgia, serif';
+        ctx.fillText(mts.total.toLocaleString('es-MX') + ' metros en ' + meses.join(' y '), W / 2, y + 6);
+      }
+    }
+    ctx.fillStyle = '#fff'; ctx.font = 'italic 42px Georgia, serif';
+    ctx.fillText('Con cariño y gratitud,', W / 2, 1710);
+    ctx.fillStyle = '#ffd24a'; ctx.font = 'italic 700 52px Georgia, serif'; ctx.fillText('Coach Checo', W / 2, 1775);
+    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 32px sans-serif'; ctx.fillText('Laguna Swim International · lagunaswim.net', W / 2, 1878);
+    cv.style.display = 'block'; $('fund-share').style.display = 'block';
+    cv.toBlob(function (b) { ultimoBlob = b; }, 'image/png');
+  }
   var MISMA_PERSONA = [
     { mostrar: 'Kenya Martínez López', nombres: ['kenya martinez', 'kenya lopez', 'kenia martinez', 'kenia lopez'] }
   ];
@@ -17116,6 +17197,7 @@ body.v7 .modal-box {
     return expandir(ks);
   }
   function pintar() {
+    if (esAsistente) { var ka = clavesAsistente(esAsistente, baseKey), pa = metrosDe(ka); dibujarGracias(nombreActual, eventosDe(ka), { por: pa, total: pa['2026-11'] + pa['2026-12'] }); return; }
     var ks = clavesMarcadas(), por = metrosDe(ks);
     dibujar(nombreActual, eventosDe(ks), mejorasDe(ks), { por: por, total: por['2026-11'] + por['2026-12'] });
   }
@@ -17128,6 +17210,8 @@ body.v7 .modal-box {
       var exacto = nombres().filter(function (n) { return norm(n) === norm(nombre); })[0];
       if (exacto) nombre = exacto;
       nombreActual = nombrePropio(nombreCompleto(norm(nombre)) || nombre); baseKey = norm(nombre);
+      esAsistente = asistenteDe(baseKey);
+      if (esAsistente) { nombreActual = esAsistente.mostrar; msg.textContent = ''; pintar(); return; }
       var ks = expandir([baseKey]), por = metrosDe(ks);
       var hay = eventosDe(ks).length || por['2026-11'] + por['2026-12'] > 0;
       msg.textContent = hay ? '' : 'No encontré resultados con ese nombre, pero tu diploma va igual. Si es un error, escríbelo como en el ranking.';
@@ -17150,9 +17234,9 @@ body.v7 .modal-box {
   }
   function compartir() {
     if (!ultimoBlob) return;
-    var nombre = 'Diploma fundador Laguna Swim.png', file = new File([ultimoBlob], nombre, { type: 'image/png' });
+    var nombre = (esAsistente ? 'Reconocimiento Laguna Swim.png' : 'Diploma fundador Laguna Swim.png'), file = new File([ultimoBlob], nombre, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: 'Soy fundador de Laguna Swim International' }).catch(function () {});
+      navigator.share({ files: [file], title: esAsistente ? 'Reconocimiento Laguna Swim International' : 'Soy fundador de Laguna Swim International' }).catch(function () {});
       return;
     }
     var a = document.createElement('a'); a.href = URL.createObjectURL(ultimoBlob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
