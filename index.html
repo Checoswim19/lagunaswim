@@ -16822,7 +16822,7 @@ body.v7 .modal-box {
 </div>
 <script>
 (function () {
-  var ANIO = 2026, MESES = ['2026-11', '2026-12'], datos = null, metros = [], logo = null, ultimoBlob = null, nombreActual = '', baseKey = '', esAsistente = null;
+  var ANIO = 2026, MESES = ['2026-11', '2026-12'], datos = null, metros = [], logo = null, ultimoBlob = null, nombreActual = '', baseKey = '', esAsistente = null, esPatrocinador = null;
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
   function limpiaNombre(s) { return String(s || '').replace(/["'`´“”‘’«»]/g, '').replace(/\s+/g, ' ').trim(); }
   function $(id) { return document.getElementById(id); }
@@ -16894,6 +16894,7 @@ body.v7 .modal-box {
         out.push(NOM_AA[id] || req.map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' '));
       });
     });
+    PATROCINADORES.forEach(function (pt) { if (out.indexOf(pt.mostrar) < 0) out.push(pt.mostrar); });
     ASISTENTES.forEach(function (a) {
       var w = norm(a.mostrar).split(' ');
       if (!out.some(function (n) { var x = norm(n).split(' '); return w.every(function (t) { return x.indexOf(t) >= 0; }); })) out.push(a.mostrar);
@@ -17098,6 +17099,63 @@ body.v7 .modal-box {
     { mostrar: 'Misty Herrera', nombres: ['misty herrera'] },
     { mostrar: 'Daniel Méndez Garibay', nombres: ['daniel mendez', 'daniel garibay'] }
   ];
+  // Patrocinadores del año (reconocimiento de agradecimiento). Se reconocen por el nombre completo escrito (sin acentos ni mayusculas).
+  // Para agregar uno: { mostrar: 'Nombre como sale en el diploma', alias: ['nombre', 'otra forma de escribirlo'] }
+  var PATROCINADORES = [
+    { mostrar: 'Margo', alias: ['margo'] },
+    { mostrar: 'Rincón del Noas', alias: ['rincon del noas', 'el rincon del noas'] },
+    { mostrar: 'Lagunero Primero', alias: ['lagunero primero', 'el lagunero primero'] },
+    { mostrar: 'Ferrealberca', alias: ['ferrealberca', 'ferre alberca'] },
+    { mostrar: 'Mendoza Abogados', alias: ['mendoza abogados'] },
+    { mostrar: 'Súper Chikis', alias: ['super chikis', 'super chiquis', 'chikis'] },
+    { mostrar: 'Álvarez Impresores', alias: ['alvarez impresores'] },
+    { mostrar: 'Instituto Municipal del Deporte de Torreón', alias: ['instituto municipal del deporte de torreon', 'instituto municipal del deporte', 'imdt', 'imudt'] }
+  ];
+  function patrocinadorDe(k) {
+    k = norm(k);
+    for (var i = 0; i < PATROCINADORES.length; i++) {
+      if (PATROCINADORES[i].alias.indexOf(k) >= 0) return PATROCINADORES[i];
+    }
+    return null;
+  }
+  function dibujarPatrocinador(nombre) {
+    var cv = $('fund-cv'), ctx = cv.getContext('2d'), W = 1080, H = 1920;
+    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b3a75'); g.addColorStop(.5, '#082a58'); g.addColorStop(1, '#051a3b');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(W / 2, 150, 20, W / 2, 150, 760); rg.addColorStop(0, 'rgba(42,120,196,.9)'); rg.addColorStop(1, 'rgba(42,120,196,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, 900);
+    chispas(ctx);
+    ctx.textAlign = 'center';
+    if (logo && logo.complete && logo.naturalWidth) ctx.drawImage(logo, W / 2 - 250, 40, 500, 500 * logo.naturalHeight / logo.naturalWidth);
+    var oro = ctx.createLinearGradient(0, 680, 0, 820); oro.addColorStop(0, '#fff0b8'); oro.addColorStop(.5, '#ffd24a'); oro.addColorStop(1, '#d99a1c');
+    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 30px sans-serif'; ctx.fillText('R E C O N O C I M I E N T O', W / 2, 560);
+    ctx.fillStyle = '#ffd24a'; ctx.fillRect(W / 2 - 70, 590, 140, 4);
+    ctx.fillStyle = '#fff'; ctx.font = 'italic 44px Georgia, serif'; ctx.fillText('Con profunda gratitud a', W / 2, 655);
+    // Nombre: una sola linea si cabe; si es largo, en dos lineas
+    var px = 100, ln;
+    for (;;) {
+      ctx.font = 'italic 700 ' + px + 'px Georgia, serif'; ln = lineas(ctx, nombre, 900);
+      if (ln.length === 1 || (px <= 72 && ln.length <= 2) || px <= 44) break;
+      px -= 4;
+    }
+    ctx.fillStyle = oro; var y = 770;
+    ln.forEach(function (l, i) { ctx.fillText(l, W / 2, y); if (i < ln.length - 1) y += Math.round(px * 1.12); });
+    y += 80; ctx.fillStyle = '#eaf4ff'; ctx.font = '42px Georgia, serif';
+    ctx.fillText('por su apoyo a Laguna Swim International', W / 2, y);
+    ctx.fillText('durante nuestro primer año.', W / 2, y + 56); y += 116;
+    ctx.fillStyle = '#ffd24a'; ctx.fillRect(W / 2 - 70, y, 140, 4); y += 80;
+    ctx.fillStyle = '#fff'; ctx.font = 'italic 40px Georgia, serif';
+    var cuerpo = 'Gracias por creer en nuestro equipo. Su apoyo en diversos eventos de este año hizo posible que nuestros nadadores compitieran, crecieran y representaran con orgullo a La Laguna. Gracias de todo corazón.';
+    lineas(ctx, cuerpo, 860).forEach(function (l) { ctx.fillText(l, W / 2, y); y += 60; });
+    y += 24; ctx.fillStyle = '#b9d9ff'; ctx.font = 'italic 36px Georgia, serif';
+    ctx.fillText('Somos equipo con ustedes.', W / 2, y);
+    ctx.fillStyle = '#fff'; ctx.font = 'italic 42px Georgia, serif';
+    ctx.fillText('Con gratitud,', W / 2, 1710);
+    ctx.fillStyle = '#ffd24a'; ctx.font = 'italic 700 52px Georgia, serif'; ctx.fillText('Coach Checo', W / 2, 1775);
+    ctx.fillStyle = '#9fd3ff'; ctx.font = '700 32px sans-serif'; ctx.fillText('Laguna Swim International · lagunaswim.net', W / 2, 1878);
+    cv.style.display = 'block'; $('fund-share').style.display = 'block';
+    cv.toBlob(function (b) { ultimoBlob = b; }, 'image/png');
+  }
   function asistenteDe(k) {
     for (var i = 0; i < ASISTENTES.length; i++) {
       if (ASISTENTES[i].nombres.some(function (e) { return contiene(k, e); })) return ASISTENTES[i];
@@ -17197,6 +17255,7 @@ body.v7 .modal-box {
     return expandir(ks);
   }
   function pintar() {
+    if (esPatrocinador) { dibujarPatrocinador(nombreActual); return; }
     if (esAsistente) { var ka = clavesAsistente(esAsistente, baseKey), pa = metrosDe(ka); dibujarGracias(nombreActual, eventosDe(ka), { por: pa, total: pa['2026-11'] + pa['2026-12'] }); return; }
     var ks = clavesMarcadas(), por = metrosDe(ks);
     dibujar(nombreActual, eventosDe(ks), mejorasDe(ks), { por: por, total: por['2026-11'] + por['2026-12'] });
@@ -17210,6 +17269,8 @@ body.v7 .modal-box {
       var exacto = nombres().filter(function (n) { return norm(n) === norm(nombre); })[0];
       if (exacto) nombre = exacto;
       nombreActual = nombrePropio(nombreCompleto(norm(nombre)) || nombre); baseKey = norm(nombre);
+      esPatrocinador = patrocinadorDe(baseKey);
+      if (esPatrocinador) { esAsistente = null; nombreActual = esPatrocinador.mostrar; msg.textContent = ''; pintar(); return; }
       esAsistente = asistenteDe(baseKey);
       if (esAsistente) { nombreActual = esAsistente.mostrar; msg.textContent = ''; pintar(); return; }
       var ks = expandir([baseKey]), por = metrosDe(ks);
@@ -17234,9 +17295,9 @@ body.v7 .modal-box {
   }
   function compartir() {
     if (!ultimoBlob) return;
-    var nombre = (esAsistente ? 'Reconocimiento Laguna Swim.png' : 'Diploma fundador Laguna Swim.png'), file = new File([ultimoBlob], nombre, { type: 'image/png' });
+    var nombre = (esPatrocinador ? 'Agradecimiento patrocinador Laguna Swim.png' : esAsistente ? 'Reconocimiento Laguna Swim.png' : 'Diploma fundador Laguna Swim.png'), file = new File([ultimoBlob], nombre, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: esAsistente ? 'Reconocimiento Laguna Swim International' : 'Soy fundador de Laguna Swim International' }).catch(function () {});
+      navigator.share({ files: [file], title: (esPatrocinador || esAsistente) ? 'Reconocimiento Laguna Swim International' : 'Soy fundador de Laguna Swim International' }).catch(function () {});
       return;
     }
     var a = document.createElement('a'); a.href = URL.createObjectURL(ultimoBlob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
