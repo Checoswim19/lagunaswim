@@ -8975,6 +8975,16 @@ function resetDrills() {
   if (c) c.style.display = 'block';
 }
 
+// Nombre propio para diplomas: Primera Letra Mayuscula en cada nombre y apellido, sin importar como se escribio
+// ("diego CHAIREZ" -> "Diego Chairez"). Las particulas (de, del, la, los, y...) quedan en minuscula salvo al inicio.
+function nombrePropio(s) {
+  var peq = { de: 1, del: 1, la: 1, las: 1, los: 1, y: 1, e: 1, da: 1, di: 1, dos: 1, van: 1, von: 1 };
+  return String(s || '').replace(/\s+/g, ' ').trim().split(' ').map(function (w, i) {
+    var l = w.toLowerCase();
+    if (i > 0 && peq[l]) return l;
+    return l.replace(/(^|[-'’])(\S)/g, function (m, a, b) { return a + b.toUpperCase(); });
+  }).join(' ');
+}
 function escapeHtml(t) {
   return String(t)
     .replace(/&/g, '&amp;')
@@ -10096,15 +10106,15 @@ function drawDiploma(canvas, datos, W, H) {
     // Nombre (con auto-fit)
     var nf = Math.round(W * 0.042);
     ctx.font = 'bold ' + nf + 'px system-ui';
-    while (ctx.measureText(datos.nombre).width > W - 180 && nf > 16) {
+    while (ctx.measureText(nombrePropio(datos.nombre)).width > W - 180 && nf > 16) {
       nf--;
       ctx.font = 'bold ' + nf + 'px system-ui';
     }
     ctx.fillStyle = '#fff';
-    ctx.fillText(datos.nombre, W / 2, Math.round(H * 0.398));
+    ctx.fillText(nombrePropio(datos.nombre), W / 2, Math.round(H * 0.398));
 
     // Línea bajo el nombre
-    var nw = ctx.measureText(datos.nombre).width;
+    var nw = ctx.measureText(nombrePropio(datos.nombre)).width;
     ctx.strokeStyle = 'rgba(56,189,248,0.4)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -13465,15 +13475,15 @@ function drawDiplomaEval(canvas, datos, W, H) {
     // Nombre (con auto-fit)
     var nf = Math.round(W * 0.042);
     ctx.font = 'bold ' + nf + 'px system-ui';
-    while (ctx.measureText(datos.nombre).width > W - 180 && nf > 16) {
+    while (ctx.measureText(nombrePropio(datos.nombre)).width > W - 180 && nf > 16) {
       nf--;
       ctx.font = 'bold ' + nf + 'px system-ui';
     }
     ctx.fillStyle = '#fff';
-    ctx.fillText(datos.nombre, W / 2, Math.round(H * 0.398));
+    ctx.fillText(nombrePropio(datos.nombre), W / 2, Math.round(H * 0.398));
 
     // Línea bajo el nombre
-    var nw = ctx.measureText(datos.nombre).width;
+    var nw = ctx.measureText(nombrePropio(datos.nombre)).width;
     ctx.strokeStyle = 'rgba(125,211,252,0.5)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -17117,7 +17127,7 @@ body.v7 .modal-box {
     cargar().then(function () {
       var exacto = nombres().filter(function (n) { return norm(n) === norm(nombre); })[0];
       if (exacto) nombre = exacto;
-      nombreActual = nombreCompleto(norm(nombre)) || nombre; baseKey = norm(nombre);
+      nombreActual = nombrePropio(nombreCompleto(norm(nombre)) || nombre); baseKey = norm(nombre);
       var ks = expandir([baseKey]), por = metrosDe(ks);
       var hay = eventosDe(ks).length || por['2026-11'] + por['2026-12'] > 0;
       msg.textContent = hay ? '' : 'No encontré resultados con ese nombre, pero tu diploma va igual. Si es un error, escríbelo como en el ranking.';
