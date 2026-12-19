@@ -16897,12 +16897,20 @@ body.v7 .modal-box {
       ['oliver rojas', 'Campeón individual · 9-10 años'], ['sebastian cruz', 'Subcampeón individual · 11-12 años'], ['alexa cruz', '3er lugar · 11-12 años'],
       ['zoe galindo', 'Gran desempeño individual'], ['kenya lopez', 'Gran desempeño individual'], ['jesus delgado', 'Gran desempeño individual'] ] }
   ];
+  // Coincide si estan todas las palabras del nombre fijo; o, si se escribio con menos nombres
+  // ("Diego Chairez", "Ali Reyes"), si estan el apellido (ultima palabra) y al menos otra palabra.
+  // El coach va estricto para no confundirlo con otro Sergio Villarreal.
+  function coincideAA(req, w) {
+    if (req.every(function (x) { return w.indexOf(x) >= 0; })) return true;
+    if (req.length < 3 || req.join(' ') === 'sergio elias villarreal') return false;
+    var ape = req[req.length - 1];
+    return w.indexOf(ape) >= 0 && req.slice(0, -1).some(function (x) { return w.indexOf(x) >= 0; });
+  }
   function lugarAA(g, keys) {
     for (var i = 0; i < g.length; i++) {
       var req = g[i][0].split(' ');
       for (var j = 0; j < keys.length; j++) {
-        var w = keys[j].split(' ');
-        if (req.every(function (x) { return w.indexOf(x) >= 0; })) return g[i][1];
+        if (coincideAA(req, keys[j].split(' '))) return g[i][1];
       }
     }
     return null;
