@@ -1,0 +1,8 @@
+"visitas": {
+  ".read": "auth != null && auth.token.email == 'checoswim@gmail.com'",
+  "$dia": {
+    "$clave": {
+      ".write": "$dia.matches(/^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/) && ($clave == 'vistas' || $clave == 'personas' || $clave.matches(/^[pm]_[a-z0-9-]+$/)) && $clave.length <= 32 && newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+    }
+  }
+}

@@ -450,7 +450,8 @@ footer { text-align: center; color: var(--suave); font-size: 13px; }
     try { await Promise.all([document.fonts.load('700 80px Cinzel'), document.fonts.load('600 40px Barlow'), document.fonts.load('800 40px "Barlow Condensed"')]); } catch (e) {}
     var logo = await cargarImg('img/logo-fondo-alberca.webp');
     var firma = await cargarImg(FIRMA_SRC);
-    var W = 2000, H = 1414;
+    var marcas = window.LSMarcas ? await LSMarcas.para(actual.mes) : [];
+    var W = 2000, H = 1414 + (marcas.length ? 170 : 0);
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
 
@@ -534,6 +535,7 @@ footer { text-align: center; color: var(--suave); font-size: 13px; }
     x.fillText('Folio ' + folio, W - 580, 1310);
     x.fillStyle = n.b; x.font = 'italic 600 28px Barlow, sans-serif';
     x.fillText('Fuertes y Valientes · Josué 1:9', W / 2, 1300);
+    if (marcas.length) LSMarcas.dibujar(x, marcas, W / 2, 1366, W - 320, { alto: 84, maxCelda: 320, letrero: 24, tinta: '#4d6274', borde: '#d9d2c2' });
 
     var blob = await new Promise(function (r) { c.toBlob(r, 'image/png'); });
     var url = URL.createObjectURL(blob);
@@ -591,7 +593,8 @@ footer { text-align: center; color: var(--suave); font-size: 13px; }
     var W = 1080, cols = d.lista.length > 45 ? 4 : 3, margen = 80, gap = 20;
     var colW = (W - margen * 2 - gap * (cols - 1)) / cols, rowH = cols === 3 ? 38 : 32, fz = cols === 3 ? 22 : 19;
     var filas = Math.ceil(d.lista.length / cols), TOP = 820;
-    var H = Math.max(1350, TOP + filas * rowH + 190);
+    var marcas = window.LSMarcas ? await LSMarcas.para(ym) : [];
+    var H = Math.max(1350, TOP + filas * rowH + 190) + (marcas.length ? 150 : 0);
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
     var fondo = x.createLinearGradient(0, 0, 0, H);
@@ -647,6 +650,7 @@ footer { text-align: center; color: var(--suave); font-size: 13px; }
     x.fillText('Fuertes y Valientes · Josué 1:9', W / 2, H - 112);
     x.fillStyle = 'rgba(234,244,251,.7)'; x.font = '500 24px Barlow, sans-serif';
     x.fillText('lagunaswim.net', W / 2, H - 76);
+    if (marcas.length) LSMarcas.dibujar(x, marcas, W / 2, H - 266, W - 160, { alto: 78, maxCelda: 230, letrero: 24, tinta: '#7cc8f2', borde: '#c99400' });
 
     var blob = await new Promise(function (r) { c.toBlob(r, 'image/png'); });
     var url = URL.createObjectURL(blob);
@@ -729,6 +733,8 @@ footer { text-align: center; color: var(--suave); font-size: 13px; }
   });
 })();
 </script>
+<script src="marcas.js"></script>
 <script src="tarjeta.js" defer></script>
+<script src="visitas.js" defer></script>
 </body>
 </html>

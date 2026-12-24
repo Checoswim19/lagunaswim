@@ -11313,6 +11313,7 @@ function openSponsSheet(i) {
   var p = PATROCINADORES[i];
   if (!p) return;
   sponsOpenIdx = i;
+  if (window.LSVisitas) LSVisitas.marca(p.nombre);
   var inf = sponsInfo(p);
   document.getElementById('sp-sheet-logo').innerHTML = sponsLogoHTML(p);
   document.getElementById('sp-sheet-name').textContent = p.nombre;
@@ -17388,5 +17389,6 @@ body.v7 .modal-box {
 <script src="inicio.js" defer></script>
 <script src="i18n.js" defer></script>
 <script src="tarjeta.js" defer></script>
+<script src="visitas.js" defer></script>
 </body>
 </html>

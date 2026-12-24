@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Visitas · Laguna Swim</title><link rel="icon" href="logo-256.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f9;color:#0b2236;font:16px/1.5 Barlow,system-ui,sans-serif}
+header{background:#071e38;color:#fff;padding:16px}header h1{font:800 28px/1.1 "Barlow Condensed",sans-serif;margin:0}header p{margin:2px 0 0;opacity:.8;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:16px}.hidden{display:none!important}
+.card{background:#fff;border:1px solid #cfdde9;border-radius:14px;padding:16px;margin-bottom:14px}.card h2{font:800 22px/1.2 "Barlow Condensed",sans-serif;margin:0 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.kpis .card{margin:0;padding:12px}
+.kpis b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif}.kpis span{font-size:13px;color:#4d6274;display:block;margin-top:4px;line-height:1.3}
+table{width:100%;border-collapse:collapse}td{padding:8px 0;border-bottom:1px solid #e2ebf2}td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}tr:last-child td{border:0}
+button,select{font:700 16px Barlow,sans-serif;border-radius:10px;padding:10px 14px;border:1px solid #9db4c6;background:#fff;color:#0b2236}button.pri{background:#0b5fa5;border-color:#0b5fa5;color:#fff}
+.fila{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.nota{font-size:14px;color:#4d6274;margin:0}
+.dias{display:flex;align-items:flex-end;gap:2px;height:110px}.dias i{flex:1;background:#0b5fa5;border-radius:3px 3px 0 0;min-height:2px}.eje{display:flex;justify-content:space-between;font-size:13px;color:#4d6274}
+</style></head><body>
+<header><h1>Visitas a lagunaswim.net</h1><p id="who">Panel privado del coach</p></header>
+<main>
+<section id="gate" class="card"><h2>Entra con tu cuenta</h2><p id="gateMsg">Solo la cuenta del coach puede ver estos números.</p><button class="pri" id="inBtn">Entrar con Google</button></section>
+<section id="app" class="hidden">
+  <div class="fila"><select id="mes" aria-label="Mes"></select><button class="pri" id="copiar">Copiar reporte</button><button id="salir">Salir</button></div>
+  <div class="kpis"><div class="card"><b id="kV">0</b><span>visitas en el mes</span></div><div class="card"><b id="kP">0</b><span>dispositivos por día, en promedio</span></div><div class="card"><b id="kM">0</b><span>toques a marcas</span></div></div>
+  <div class="card"><h2>Visitas por día</h2><div class="dias" id="dias"></div><div class="eje"><span>1</span><span id="ult"></span></div></div>
+  <div class="card"><h2>Toques por marca</h2><table id="tM"></table></div>
+  <div class="card"><h2>Páginas más vistas</h2><table id="tP"></table></div>
+  <p class="nota" id="nota">Tus visitas desde este dispositivo no se cuentan.</p>
+</section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-app-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-auth-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-database-compat.min.js"></script>
+<script>
+var COACH='checoswim@gmail.com',D={},$=function(i){return document.getElementById(i)};
+var MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function nom(ym){var p=ym.split('-');return MES[+p[1]-1]+' '+p[0]}
+function num(n){return Math.round(n).toLocaleString('es-MX')}
+function bonito(k){k=k.slice(2).replace(/-/g,' ');return k.charAt(0).toUpperCase()+k.slice(1)}
+function hoy(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Monterrey'}).format(new Date())}
+function resumen(ym){var r={v:0,p:0,n:0,m:{},g:{},d:[]},tot=new Date(+ym.slice(0,4),+ym.slice(5),0).getDate();
+  for(var i=1;i<=tot;i++){var x=D[ym+'-'+String(i).padStart(2,'0')]||{};r.d.push(+x.vistas||0);if(x.vistas)r.n++;r.v+=+x.vistas||0;r.p+=+x.personas||0;
+    Object.keys(x).forEach(function(k){if(k.slice(0,2)==='m_')r.m[k]=(r.m[k]||0)+ +x[k];if(k.slice(0,2)==='p_')r.g[k]=(r.g[k]||0)+ +x[k]})}
+  r.prom=r.n?r.p/r.n:0;return r}
+function tabla(el,o,vacio){el.textContent='';var ks=Object.keys(o).sort(function(a,b){return o[b]-o[a]}).slice(0,10);
+  if(!ks.length){el.insertRow().insertCell().textContent=vacio;return}
+  ks.forEach(function(k){var f=el.insertRow();f.insertCell().textContent=bonito(k);f.insertCell().textContent=num(o[k])})}
+function pintar(){var ym=$('mes').value,r=resumen(ym),mx=Math.max.apply(null,r.d.concat(1));
+  $('kV').textContent=num(r.v);$('kP').textContent=num(r.prom);$('kM').textContent=num(Object.values(r.m).reduce(function(a,b){return a+b},0));
+  $('dias').textContent='';r.d.forEach(function(v,i){var b=document.createElement('i');b.style.height=(v/mx*100)+'%';b.title='Día '+(i+1)+': '+v;$('dias').appendChild(b)});$('ult').textContent=r.d.length;
+  tabla($('tM'),r.m,'Sin toques este mes');tabla($('tP'),r.g,'Sin visitas este mes')}
+function llenar(){var s={};s[hoy().slice(0,7)]=1;Object.keys(D).forEach(function(k){s[k.slice(0,7)]=1});var a=$('mes').value;
+  $('mes').textContent='';Object.keys(s).filter(function(k){return /^20\d\d-\d\d$/.test(k)}).sort().reverse().forEach(function(k){$('mes').add(new Option(nom(k),k))});if(a&&s[a])$('mes').value=a;pintar()}
+$('mes').onchange=pintar;
+$('copiar').onclick=function(){var ym=$('mes').value,r=resumen(ym),t='lagunaswim.net · '+nom(ym)+'\nVisitas: '+num(r.v)+'\nDispositivos por día, en promedio: '+num(r.prom);
+  Object.keys(r.m).sort(function(a,b){return r.m[b]-r.m[a]}).forEach(function(k){t+='\n'+bonito(k)+': '+num(r.m[k])+' toques'});
+  navigator.clipboard.writeText(t).then(function(){$('copiar').textContent='Copiado ✓';setTimeout(function(){$('copiar').textContent='Copiar reporte'},1800)})};
+function mostrar(datos){D=datos||{};$('gate').classList.add('hidden');$('app').classList.remove('hidden');llenar()}
+if(window.firebase){
+  firebase.initializeApp({apiKey:"AIzaSyAox5JQc_swfKXpPrPOS_v3ReHpkuxDasA",authDomain:"laguna-swim-chrono.firebaseapp.com",databaseURL:"https://laguna-swim-chrono-default-rtdb.firebaseio.com",projectId:"laguna-swim-chrono",appId:"1:618459577354:web:2e26bda92112ce241c33f3"});
+  var auth=firebase.auth();
+  $('inBtn').onclick=function(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){$('gateMsg').textContent='No se pudo entrar: '+e.message})};
+  $('salir').onclick=function(){auth.signOut().then(function(){location.reload()})};
+  auth.onAuthStateChanged(function(u){if(!u)return;if((u.email||'').toLowerCase()!==COACH){$('gateMsg').textContent='La cuenta '+u.email+' no tiene acceso.';return}
+    try{localStorage.setItem('ls_no_contar','1')}catch(e){}
+    $('who').textContent='Sesión: '+u.email;
+    firebase.database().ref('visitas').orderByKey().limitToLast(400).on('value',function(s){mostrar(s.val())},function(e){$('gateMsg').textContent='No se pudieron leer las visitas: '+e.message+'. Falta publicar las reglas en Firebase.'})});
+}
+</script></body></html>
