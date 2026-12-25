@@ -360,7 +360,7 @@ function pintarProd(){
     <tr><td>· de ellas, para integrantes de relevo</td><td class="n">${relevistas}</td></tr>
     <tr><td>Segundas pruebas (gorra, chip y medalla extra)</td><td class="n">${parts.filter(q => q.segunda).length}</td></tr>
     <tr><td>Souvenirs</td><td class="n">${souv}</td></tr>
-    <tr><td>Trofeos de relevo (3 por categoría con equipos)</td><td class="n">${conRel * 3}</td></tr>
+    <tr><td>Trofeos de relevo (1 por categoría con equipos)</td><td class="n">${conRel}</td></tr>
   </tbody>`;
 }
 $('#fProd').addEventListener('input', pintarProd);
