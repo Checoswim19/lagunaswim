@@ -276,9 +276,9 @@ button.go:disabled{opacity:.55;cursor:wait}
     <p>Ramas femenil y varonil. La edad se toma cumplida al 31 de diciembre de 2027.</p>
     <ul>
       <li><b>500 m:</b> 7–9, 10–12 y 13–14 años.</li>
-      <li><b>1.5 km:</b> 12–14, 15–19, 20–29, 30–39, 40–49, 50–59 y 60+ años.</li>
-      <li><b>3 km:</b> 15–19, 20–29, 30–39, 40–49, 50–59, 60–69 y 70+ años.</li>
-      <li><b>1.5 km Aletas:</b> 12–14, 15–19, 20–29, 30–39, 40–49, 50–59 y 60+ años, con premiación propia.</li>
+      <li><b>1.5 km:</b> 12–19, 20–29, 30–39, 40–49, 50–59 y 60+ años.</li>
+      <li><b>3 km:</b> 15–19, 20–24, 25–29, 30–34, 35–39, 40–44, 45–49, 50–54, 55–59, 60–64, 65–69 y 70+ años.</li>
+      <li><b>1.5 km Aletas:</b> 12–19, 20–29, 30–39, 40–49, 50–59 y 60+ años, con premiación propia.</li>
       <li><b>Relevo 3×500 m:</b> equipos de 3 nadadores en tres categorías: femenil, varonil y mixto (al menos una mujer y un hombre). Categoría libre, sin división por edad.</li>
     </ul>
     <p><b>Relevo:</b> es la única modalidad de relevo y sale después del infantil. Cada integrante nada una sola vez una posta de 500 m (una vuelta al circuito chico). El relevo se entrega con toque de mano en la zona de relevo, dentro del agua; salir antes del toque descalifica al equipo. Quien nade 3 km, 1.5 km o 1.5 km Aletas puede nadar también el relevo: el equipo se inscribe aparte, con su propio número, y al relevo no se le aplica el descuento de segunda prueba.</p>
@@ -325,7 +325,7 @@ button.go:disabled{opacity:.55;cursor:wait}
     <img class="medal-img" src="img/copa-medallas.webp" alt="Medallas de oro, plata y bronce de la Copa Laguna Swim 2027" loading="lazy">
     <p><b>Souvenir exclusivo</b> para los primeros 100 inscritos con pago confirmado.</p>
     <p>Playera oficial, gorra numerada, chip, marcaje de brazo, medalla de finalista, hidratación y fruta en meta. En el relevo, cada integrante recibe gorra numerada, chip, marcaje y medalla, sin playera.</p>
-    <p>Trofeo a los 3 primeros lugares generales por rama en cada distancia, medalla a los 3 primeros de cada categoría trofeo a los 3 primeros equipos de relevo en cada categoría (femenil, varonil y mixto) y trofeo a los 3 equipos con más nadadores inscritos. Para contar en tu equipo, escribe su nombre igual que tus compañeros. Premiación individual a las 11:00 am y de relevos a las 11:45 am; los premios no recogidos al terminar el evento no se envían después.</p>
+    <p>Trofeo a los 3 primeros lugares generales por rama en cada distancia, trofeo a los 3 primeros de cada categoría y rama, trofeo a los 3 primeros equipos de relevo en cada categoría (femenil, varonil y mixto) y trofeo a los 3 equipos con más nadadores inscritos. Para contar en tu equipo, escribe su nombre igual que tus compañeros. Premiación individual a las 11:00 am y de relevos a las 11:45 am; los premios no recogidos al terminar el evento no se envían después.</p>
     <p>Fotos oficiales: seis fotógrafos. Desde el 31 de mayo podrás buscar y comprar tus fotos con tu número de competidor o con una selfie (solo si lo autorizas al inscribirte).</p>
   </details>
 
@@ -574,11 +574,11 @@ const TIERS = [
 ];
 const DIST = {
   '3000': { km:'3 km',   nombre:'Desafío',  tipo:'adulto',   min:15, max:120, salida:'7:00 am',
-            cats:[[15,19],[20,29],[30,39],[40,49],[50,59],[60,69],[70,120]], txt:'3 km · 2 vueltas al circuito grande · salida 7:00 am en el agua · corte al terminar la 1ª vuelta (50 min) · tiempo límite 1 h 45 min' },
+            cats:[[15,19],[20,24],[25,29],[30,34],[35,39],[40,44],[45,49],[50,54],[55,59],[60,64],[65,69],[70,120]], txt:'3 km · 2 vueltas al circuito grande · salida 7:00 am en el agua · corte al terminar la 1ª vuelta (50 min) · tiempo límite 1 h 45 min' },
   '1500': { km:'1.5 km', nombre:'Sprint',   tipo:'adulto',   min:12, max:120, salida:'8:30 am',
-            cats:[[12,14],[15,19],[20,29],[30,39],[40,49],[50,59],[60,120]], txt:'1.5 km · 1 vuelta al circuito grande · salida 8:30 am en el agua · tiempo límite 1 h' },
+            cats:[[12,19],[20,29],[30,39],[40,49],[50,59],[60,120]], txt:'1.5 km · 1 vuelta al circuito grande · salida 8:30 am en el agua · tiempo límite 1 h' },
   '1500a': { km:'1.5 km', nombre:'Aletas', tipo:'adulto',   min:12, max:120, salida:'8:40 am',
-            cats:[[12,14],[15,19],[20,29],[30,39],[40,49],[50,59],[60,120]], txt:'1.5 km con aletas · 1 vuelta al circuito grande · salida 8:40 am en el agua · tiempo límite 1 h' },
+            cats:[[12,19],[20,29],[30,39],[40,49],[50,59],[60,120]], txt:'1.5 km con aletas · 1 vuelta al circuito grande · salida 8:40 am en el agua · tiempo límite 1 h' },
   '500':  { km:'500 m',  nombre:'Infantil', tipo:'infantil', min:7,  max:14,  salida:'9:45 am',
             cats:[[7,9],[10,12],[13,14]], txt:'500 m · 1 vuelta al circuito infantil, después de la meta · salida 9:45 am en el agua · de 7 a 14 años · tiempo límite 30 min' },
   '500r': { km:'3×500', nombre:'Relevo', tipo:'relevo', min:7, max:120, salida:'10:20 am', relevo:true, integrantes:3,
@@ -893,7 +893,7 @@ f.addEventListener('submit', async e => {
     emergenciaNombre: f.emergenciaNombre.value.trim(), emergenciaTel: f.emergenciaTel.value.trim(), medico: f.medico.value.trim(),
     etapa: tier.etapa, precioBase: p.base, descuentoCompetencia: f.descuento.checked, precioGrupo: f.grupo.checked, tipoDescuento: p.tipo, descuento: p.desc, total: p.total,
     fotosSelfie: f.selfie.checked,
-    aceptaciones: { convocatoria:true, boya:true, salud:true, responsiva:true, version:'convocatoria-2027-v3' },
+    aceptaciones: { convocatoria:true, boya:true, salud:true, responsiva:true, version:'convocatoria-2027-v4' },
     estado: 'pendiente de pago', souvenir: false, creado: { '.sv':'timestamp' }
   };
   const datos = relevo ? {

@@ -218,6 +218,15 @@ const activo = r => r.estado !== 'cancelado';
 const pagado = r => r.estado === 'pagado';
 const personas = r => r.relevo ? (r.integrantes || []).length || 3 : 1;
 const horas = r => typeof r.creado === 'number' ? (Date.now() - r.creado) / 36e5 : 0;
+/* Categoría vigente según edad y distancia: también corrige a quien se inscribió antes de cambiar las categorías */
+const CATS15 = [[12,19],[20,29],[30,39],[40,49],[50,59],[60,120]];
+const CATS3K = [[15,19],[20,24],[25,29],[30,34],[35,39],[40,44],[45,49],[50,54],[55,59],[60,64],[65,69],[70,120]];
+function catVigente(distancia, edad, guardada){
+  if (/discapacidad/i.test(guardada || '')) return guardada;
+  const L = /^3 km/.test(distancia || '') ? CATS3K : /^1\.5 km/.test(distancia || '') ? CATS15 : null;
+  const c = L && L.find(([a, b]) => edad >= a && edad <= b);
+  return c ? (c[1] >= 120 ? `${c[0]}+ años` : `${c[0]}–${c[1]} años`) : guardada;
+}
 /* Cada número de competidor como una fila: individuales, segundas pruebas e integrantes de relevo */
 function participaciones(lista){
   const out = [];
@@ -225,8 +234,8 @@ function participaciones(lista){
     if (r.relevo){
       (r.integrantes || []).forEach(m => out.push({ r, prueba:'Relevo 3×500 m', numero: m.numero || (r.folio + '-' + m.posta), nombre: m.nombre + ' ' + m.apellidos, categoria: 'Relevo ' + r.rama, rama: m.sexo === 'F' ? 'Femenil' : 'Varonil', edad: m.edadCompetencia, talla: '', equipo: r.equipo, club: r.club, souvenir: m.souvenir }));
     } else {
-      out.push({ r, prueba: r.distancia, numero: r.numero || r.folio || r.id, nombre: r.nombre + ' ' + r.apellidos, categoria: r.categoria, rama: r.rama, edad: r.edadCompetencia, talla: r.talla, equipo: '', club: r.club, souvenir: r.souvenir });
-      if (r.segunda) out.push({ r, prueba: r.segunda.distancia, numero: r.segunda.numero || 'por asignar', nombre: r.nombre + ' ' + r.apellidos, categoria: r.segunda.categoria, rama: r.rama, edad: r.edadCompetencia, talla: '', equipo: '', club: r.club, segunda: true });
+      out.push({ r, prueba: r.distancia, numero: r.numero || r.folio || r.id, nombre: r.nombre + ' ' + r.apellidos, categoria: catVigente(r.distancia, r.edadCompetencia, r.categoria), rama: r.rama, edad: r.edadCompetencia, talla: r.talla, equipo: '', club: r.club, souvenir: r.souvenir });
+      if (r.segunda) out.push({ r, prueba: r.segunda.distancia, numero: r.segunda.numero || 'por asignar', nombre: r.nombre + ' ' + r.apellidos, categoria: catVigente(r.segunda.distancia, r.edadCompetencia, r.segunda.categoria), rama: r.rama, edad: r.edadCompetencia, talla: '', equipo: '', club: r.club, segunda: true });
     }
   });
   return out;
@@ -313,8 +322,8 @@ function pintarLista(){
       <span class="num">${esc(r.numero || r.folio || '—')}</span>
       <div>
         <h3>${esc(r.relevo ? 'Equipo ' + r.equipo : r.nombre + ' ' + r.apellidos)} ${tagEstado(r)}${r.souvenir ? '<span class="tag t-info">souvenir</span>' : ''}</h3>
-        <div class="meta">${esc(r.distancia)} · ${esc(r.relevo ? r.rama : r.categoria + ' ' + r.rama)}${r.talla && !r.relevo ? ' · playera ' + esc(r.talla) : ''}${r.club ? ' · ' + esc(r.club) : ''} · <b>${money(r.total)}</b>${r.tipoDescuento ? ' (' + esc(r.tipoDescuento) + ')' : ''}</div>
-        ${r.segunda ? `<div class="meta">+ ${esc(r.segunda.distancia)} · ${esc(r.segunda.categoria)} · número <b>${esc(r.segunda.numero)}</b></div>` : ''}
+        <div class="meta">${esc(r.distancia)} · ${esc(r.relevo ? r.rama : catVigente(r.distancia, r.edadCompetencia, r.categoria) + ' ' + r.rama)}${r.talla && !r.relevo ? ' · playera ' + esc(r.talla) : ''}${r.club ? ' · ' + esc(r.club) : ''} · <b>${money(r.total)}</b>${r.tipoDescuento ? ' (' + esc(r.tipoDescuento) + ')' : ''}</div>
+        ${r.segunda ? `<div class="meta">+ ${esc(r.segunda.distancia)} · ${esc(catVigente(r.segunda.distancia, r.edadCompetencia, r.segunda.categoria))} · número <b>${esc(r.segunda.numero)}</b></div>` : ''}
         <div class="meta">${esc(r.whatsapp)} · ${esc(r.correo)} · ${esc(r.ciudad)}${r.tutor ? ' · tutor: ' + esc(r.tutor) : ''}${r.discapacidad ? ' · <span class="tag t-info">discapacidad: ' + esc(r.discapacidad.tipo) + '</span>' : ''}</div>
       </div>
       ${r.relevo ? `<div class="members">${(r.integrantes || []).map(m => `<b>${esc(m.numero || r.folio + '-' + m.posta)}</b> ${esc(m.nombre)} ${esc(m.apellidos)} · ${m.sexo === 'F' ? 'mujer' : 'hombre'}, ${esc(m.edadCompetencia)} años`).join('<br>')}</div>` : ''}
