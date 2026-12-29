@@ -14318,7 +14318,12 @@ window.addEventListener('message', function(event) {
     }
   }
   else if (msg.type === 'CLOSE_GAME') {
-    reto50CerrarJuego();
+    // Cerrar el juego que mandó el aviso
+    var aaFrame = document.getElementById('aguasabiertas-iframe');
+    var wpFrame = document.getElementById('waterpolo-iframe');
+    if (aaFrame && event.source === aaFrame.contentWindow) aguasabiertasCerrarJuego();
+    else if (wpFrame && event.source === wpFrame.contentWindow) waterpoloCerrarJuego();
+    else reto50CerrarJuego();
   }
   else if (msg.type === 'RACE_FINISHED') {
     reto50GuardarResultado(msg.data);
