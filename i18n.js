@@ -113,7 +113,7 @@
       'Race three virtual rivals in an Olympic pool. The camera detects your real strokes.',
     'Jugar ahora': 'Play now', 'Ver ranking': 'See ranking',
     'Aguas abiertas': 'Open water', 'Nuevo': 'New',
-    '5 niveles desde entrenamiento hasta la Gran Travesía 10K con Coach Checo.': '5 levels from training to the 10K Great Crossing with Coach Checo.',
+    'Ahora en 3D: cinco distancias, de 300 m a la Gran Travesía 10K, y tabla de mejores tiempos.': 'Now in 3D: five distances, from 300 m to the 10K Great Crossing, plus a best-times board.',
     'Partido internacional con salida oficial, tomas de tiro en primera persona y duelo 1v1 en línea.':
       'International match with official start, first-person shot cameras and online 1v1 duels.',
     'Cronómetro en vivo': 'Live stopwatch',
