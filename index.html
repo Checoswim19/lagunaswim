@@ -4177,6 +4177,10 @@ body.blog-active #tab-timer { display: none !important; }
           <span class="ls-fila-txt"><b>Aguas abiertas</b><span>Ahora en 3D: cinco distancias, de 300 m a la Gran Travesía 10K, y tabla de mejores tiempos.</span></span>
           <span class="ls-flecha" aria-hidden="true"></span>
         </button></li>
+        <li><button type="button" class="ls-fila" onclick="aguasabiertasAbrirJuego('#tabla')">
+          <span class="ls-fila-txt"><b>Tabla de Aguas abiertas</b><span>Los mejores tiempos del mes en cada distancia.</span></span>
+          <span class="ls-flecha" aria-hidden="true"></span>
+        </button></li>
         <li><button type="button" class="ls-fila" onclick="waterpoloAbrirJuego()">
           <span class="ls-fila-txt"><b>Waterpolo</b><span>Partido internacional con salida oficial, tomas de tiro en primera persona y duelo 1v1 en línea.</span></span>
           <span class="ls-flecha" aria-hidden="true"></span>
@@ -14256,11 +14260,11 @@ var AGUASABIERTAS = {
   iframeSrc: 'aguas-abiertas.html',
 };
 
-function aguasabiertasAbrirJuego() {
+function aguasabiertasAbrirJuego(seccion) {
   var modal = document.getElementById('aguasabiertas-game-modal');
   var iframe = document.getElementById('aguasabiertas-iframe');
   if (iframe.src === 'about:blank' || !iframe.src.endsWith(AGUASABIERTAS.iframeSrc)) {
-    iframe.src = AGUASABIERTAS.iframeSrc + '?t=' + Date.now();
+    iframe.src = AGUASABIERTAS.iframeSrc + '?t=' + Date.now() + (seccion || '');
   }
   modal.classList.remove('modal-hidden');
   document.body.style.overflow = 'hidden';
