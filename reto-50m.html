@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <title>Reto 50 m en 3D · Laguna Swim</title>
 <script>if(/[?&]duelo=/.test(location.search))location.replace("reto-50m-clasico.html"+location.search);</script>
-<meta name="description" content="Nada 50 m crol frente a tu cámara en una alberca olímpica 3D. Mide tu amplitud de brazada, simetría y ángulo de codo. Gratis, de Laguna Swim, Torreón.">
+<meta name="description" content="Nada 50 m crol, dorso, pecho o mariposa frente a tu cámara en una alberca olímpica 3D. Mide tu amplitud de brazada, simetría y ángulo de codo. Gratis, de Laguna Swim, Torreón.">
 <link rel="canonical" href="https://lagunaswim.net/reto-50m.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Laguna Swim International">
 <meta property="og:title" content="Reto 50 m en 3D · Laguna Swim">
-<meta property="og:description" content="Nada 50 m crol frente a tu cámara en una alberca olímpica 3D. Mide tu amplitud de brazada, simetría y ángulo de codo. Gratis, de Laguna Swim, Torreón.">
+<meta property="og:description" content="Nada 50 m crol, dorso, pecho o mariposa frente a tu cámara en una alberca olímpica 3D. Mide tu amplitud de brazada, simetría y ángulo de codo. Gratis, de Laguna Swim, Torreón.">
 <meta property="og:url" content="https://lagunaswim.net/reto-50m.html">
 <meta property="og:image" content="https://lagunaswim.net/logo-og.png">
 <meta property="og:image:width" content="1200">
@@ -1524,6 +1524,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
 .en-carrera .hud{display:grid!important}.hud-cell{border:0!important;padding:0!important;text-align:left!important;background:none!important}.hud-cell:nth-child(1){grid-column:1;grid-row:1}.hud-cell:nth-child(2){grid-column:1/4;grid-row:2;text-align:left!important}.hud-cell:nth-child(3){display:none}.hud-cell:nth-child(4){grid-column:3;grid-row:1;text-align:right!important;padding-right:54px!important}
 .hud-label{display:none!important}.hud-value{font-weight:900!important;letter-spacing:-.02em!important;color:#fff!important;text-shadow:inherit!important}#hudTime{font-size:52px!important;line-height:1!important}#hudPos{font-size:46px!important;line-height:1.1!important}#hudMeters{font-size:22px!important}#hudMeters::after{content:" m de 50"}
 .close-btn{z-index:70!important;top:calc(var(--st) + 10px)!important;right:12px!important;width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(6,24,46,.6)!important;color:#fff!important;border:0!important;font-size:24px!important;display:block!important}
+.bajo-agua .coach-shout{opacity:0!important}
 /* laboratorio */
 #lab{position:absolute;left:0;right:0;bottom:0;z-index:24;display:none;padding:34px 12px calc(var(--sb) + 10px);background:linear-gradient(180deg,rgba(6,20,38,0),rgba(6,20,38,.9) 22%)}
 .en-carrera #lab{display:block}
@@ -1543,6 +1544,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
 .start-btn,.start-btn:hover,.start-btn:active{transform:none!important;min-height:54px;width:100%;margin:5px 0!important;padding:0 18px!important;border:0!important;border-radius:14px!important;background:var(--ama)!important;color:#231a00!important;box-shadow:none!important;letter-spacing:0!important;text-transform:none!important;font-size:17px!important;font-weight:800!important}.start-btn.secondary{background:rgba(255,255,255,.16)!important;color:#fff!important}
 #overlayStart .ab{margin-top:auto;display:grid;gap:10px;width:100%}.ab label{font-weight:650;font-size:15px}.nickname-input{width:100%!important;min-height:52px;border-radius:12px!important;border:0!important;background:#fff!important;color:var(--marino)!important;font-size:19px!important;font-weight:800!important;letter-spacing:0!important;padding:0 14px!important;text-align:left!important;text-transform:uppercase;user-select:text;-webkit-user-select:text}
 .mode-card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:1px;min-height:54px;align-content:center;padding:9px 16px;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;width:100%}.mode-card b{font-weight:850;font-size:17px}.mode-card span{font-size:14px;opacity:.88}#modeCamera{background:var(--ama);color:#231a00}.mode-card:focus-visible,.start-btn:focus-visible{outline:3px solid #fff}
+.cuatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.style-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:46px;border-radius:12px;background:rgba(255,255,255,.16)!important;color:#fff!important;font-weight:750;font-size:15px;display:grid!important;place-items:center;text-align:center;border:0!important;box-shadow:none!important;transform:none!important}.style-btn.active{background:#fff!important;color:var(--marino)!important}.style-btn:focus-visible{outline:3px solid var(--ama)}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nota{font-size:14px;line-height:1.4;opacity:.9}.nota a{color:var(--ama);font-weight:700}#personalBestValue{font-weight:900;color:var(--ama)}
 #overlayCameraReady{background:rgba(6,20,38,.93)!important;justify-content:flex-end!important}#frameStatus{display:none!important}#frameTitle{font-size:clamp(34px,10vw,60px)!important}#calibBox{margin:6px 0!important;max-width:none!important}#calibBar{background:var(--ama)!important}
 #overlayLoading{justify-content:center!important;background:rgba(6,20,38,.9)!important}
@@ -1657,14 +1659,15 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
     <div id="labMet"></div></div>
   <!-- START -->
   <div class="overlay" id="overlayStart">
-    <h1 class="title" id="mainTitle">Reto<br>50 metros</h1>
+    <h1 class="title" id="mainTitle">50 metros<br>crol</h1>
     <p class="subtitle">Nada de verdad frente a tu cámara. Medimos tu amplitud, simetría y ángulo de codo en cada brazada.</p>
     <div class="ab">
       <label for="nicknameInput">Tu nombre o apodo</label>
       <input type="text" class="nickname-input" id="nicknameInput" maxlength="14" autocomplete="off" autocapitalize="characters">
+      <div class="cuatro" role="group" aria-label="Estilo"><button class="style-btn active" id="styleLibre" onclick="selectStyle('libre')">Crol</button><button class="style-btn" id="styleDorso" onclick="selectStyle('dorso')">Dorso</button><button class="style-btn" id="stylePecho" onclick="selectStyle('pecho')">Pecho</button><button class="style-btn" id="styleMariposa" onclick="selectStyle('mariposa')">Mariposa</button></div>
       <button class="mode-card" id="modeCamera"><b>Nadar con la cámara</b><span>Tus brazadas reales, con análisis técnico</span></button>
-      <div class="dos"><button class="mode-card" id="modeTouch"><b>Tocando</b><span>Izquierda y derecha</span></button><button class="mode-card" id="modeKeyboard"><b>Teclado</b><span>Teclas A y L</span></button></div>
-      <p class="nota">Tu mejor tiempo: <span id="personalBestValue">--:--.-</span><br>El video no sale de tu celular. <a href="reto-50m-clasico.html">Otros estilos y duelos 1 contra 1</a></p>
+      <div class="dos"><button class="mode-card" id="modeTouch"><b>Tocando</b><span id="dTouch">Izquierda y derecha</span></button><button class="mode-card" id="modeKeyboard"><b>Teclado</b><span id="dTecla">Teclas A y L</span></button></div>
+      <p class="nota">Tu mejor tiempo: <span id="personalBestValue">--:--.-</span><br>El video no sale de tu celular. <a href="reto-50m-clasico.html">Duelos 1 contra 1</a></p>
     </div>
   </div>
 
@@ -2196,7 +2199,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
   // ============ NUEVO: Selector de 4 estilos ============
   var STYLE_CONFIG = {
     libre: {
-      titleHTML: 'RETO 50M<br>LIBRE',
+      titleHTML: '50 metros<br>crol',
       subtitle: 'Compite contra 3 rivales virtuales en una alberca olímpica. Alterna brazadas izquierda y derecha al ritmo justo, como un verdadero atleta.',
       times: ['00:40.0', '00:45.0', '00:60.0'],
       keyboardDesc: 'Alterna <b>A</b> y <b>L</b>.',
@@ -2204,7 +2207,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
       npcFactor: 1.0,
     },
     dorso: {
-      titleHTML: 'RETO 50M<br>DORSO',
+      titleHTML: '50 metros<br>dorso',
       subtitle: 'Nada de espalda. Alterna brazadas con los brazos hacia atrás del cuerpo. Más técnico, más elegante.',
       times: ['00:45.0', '00:50.0', '01:05.0'],
       keyboardDesc: 'Alterna <b>A</b> y <b>L</b>.',
@@ -2212,7 +2215,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
       npcFactor: 0.95,
     },
     pecho: {
-      titleHTML: 'RETO 50M<br>PECHO',
+      titleHTML: '50 metros<br>pecho',
       subtitle: 'Estilo de braza. Junta las manos al frente y empuja hacia atrás simultáneamente. El más técnico de los cuatro.',
       times: ['00:55.0', '01:05.0', '01:25.0'],
       keyboardDesc: 'Presiona <b>ESPACIO</b>.',
@@ -2220,7 +2223,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
       npcFactor: 0.75,
     },
     mariposa: {
-      titleHTML: 'RETO 50M<br>MARIPOSA',
+      titleHTML: '50 metros<br>mariposa',
       subtitle: 'El estilo más exigente. Mueve AMBOS BRAZOS al mismo tiempo, como en mariposa real. Más cansado, más glorioso.',
       times: ['00:50.0', '01:00.0', '01:15.0'],
       keyboardDesc: 'Presiona <b>ESPACIO</b>.',
@@ -2281,7 +2284,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
     ]
   };
   function coachTip(estilo) {
-    const arr = COACH_TIPS[estilo] || COACH_TIPS.libre;
+    const arr = (COACH_TIPS[estilo] || COACH_TIPS.libre).filter(x => !/^(Últimos|Al final)/.test(x));
     return arr[(Math.random() * arr.length) | 0];
   }
 
@@ -2311,6 +2314,8 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
       refs[2].textContent = cfg.times[2];
     }
 
+    var jt = estilo === 'mariposa' || estilo === 'pecho';
+    $('dTouch').textContent = jt ? 'Un toque por brazada' : 'Izquierda y derecha'; $('dTecla').textContent = jt ? 'Barra espaciadora' : 'Teclas A y L';
     // Mejor tiempo personal de ESTE estilo
     updatePersonalBestUI(estilo);
 
@@ -3045,7 +3050,8 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
   // Mide el punto MÁS ALTO de cada brazada contra el largo del propio brazo del nadador,
   // así el porcentaje no depende de la estatura ni de la distancia a la cámara.
   const LAB = { L: null, R: null, recs: [], ok: { L: false, R: false }, ref: 0, tilt: 0, split25: null, reac: null };
-  function labReset() { LAB.L = LAB.R = null; LAB.recs = []; LAB.ok = { L: false, R: false }; LAB.split25 = null; LAB.reac = null; ['L', 'R'].forEach(a => { $('gN' + a).textContent = '–'; $('gB' + a).style.height = '0%'; $('gC' + a).textContent = ''; }); $('labMsg').textContent = mode === 'camera' ? 'Estira cada brazo hasta arriba' : 'Alterna izquierda y derecha'; $('labMsg').className = ''; labMetricas(); }
+  const EST = () => state.swimStyle || 'libre', juntos = () => EST() === 'mariposa' || EST() === 'pecho', VERBO = () => EST() === 'pecho' ? 'apertura' : 'amplitud';
+  function labReset() { LAB.sinc = []; LAB.plan = []; LAB.tJ = 0; LAB.ult = null; LAB.L = LAB.R = null; LAB.recs = []; LAB.ok = { L: false, R: false }; LAB.split25 = null; LAB.reac = null; ['L', 'R'].forEach(a => { $('gN' + a).textContent = '–'; $('gB' + a).style.height = '0%'; $('gC' + a).textContent = ''; }); $('labMsg').textContent = mode === 'camera' ? { libre: 'Estira cada brazo hasta arriba', dorso: 'Sube un brazo y bájalo atrás', mariposa: 'Sube los dos brazos juntos', pecho: 'Junta las manos y ábrelas' }[EST()] : juntos() ? 'Una brazada a la vez, con planeo' : 'Alterna izquierda y derecha'; $('labMsg').className = ''; labMetricas(); }
   function labPose(lm) {
     const cv = $('cameraCanvas'), asp = cv.width / Math.max(1, cv.height), D = (a, b) => Math.hypot((a.x - b.x) * asp, a.y - b.y), ok = p => p && (p.visibility == null || p.visibility > .45);
     const A = { L: [lm[11], lm[13], lm[15]], R: [lm[12], lm[14], lm[16]] };
@@ -3053,6 +3059,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
     ['L', 'R'].forEach(k => { const [s, e, w] = A[k]; if (ok(s) && ok(e) && ok(w)) { let l = D(s, e) + D(e, w); if (torso > .1) l = Math.min(l, torso * 1.3); LAB.ref = Math.max(LAB.ref * .9992, l); } });
     if (torso > .1) LAB.ref = Math.max(LAB.ref, torso * .95);
     const tilt = Math.abs(Math.atan2(lm[11].y - lm[12].y, Math.abs(lm[11].x - lm[12].x) * asp)) * 57.3;
+    if (EST() === 'pecho' && state.running) { labPecho(lm, A, asp, D); return; }
     ['L', 'R'].forEach(k => {
       const [s, e, w] = A[k]; if (!s || !e || !w || !LAB.ref) return; const alto = (s.y - w.y) / LAB.ref;
       if (w.y > s.y) LAB.ok[k] = true;
@@ -3060,14 +3067,23 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
       else if (LAB[k] && w.y > s.y + .02) { const o = LAB[k]; LAB[k] = null; if (o.n > 1 && state.running && state.playerFinishedAt === null) labRegistra(k, o); }
     });
   }
+  // Pecho: qué tanto abre cada mano desde el centro del cuerpo, y cuánto dura el planeo
+  function labPecho(lm, A, asp, D) {
+    if (!LAB.ref) return; const mx = (lm[11].x + lm[12].x) / 2, sep = Math.abs(lm[15].x - lm[16].x), ya = performance.now(); if (sep < .15) { if (!LAB.tJ) LAB.tJ = ya; }
+    if (sep > .22) { if (LAB.tJ) { LAB.planA = (ya - LAB.tJ) / 1000; LAB.tJ = 0; } ['L', 'R'].forEach(k => { const [s, e, w] = A[k], o = LAB[k] || (LAB[k] = { n: 0, p: 0, codo: 0, tilt: 0 }), p = Math.abs(w.x - mx) * asp / (LAB.ref * .95); o.n++; if (p > o.p) { o.p = p; const a = D(s, e), b = D(e, w), c = D(s, w); o.codo = Math.acos(Math.max(-1, Math.min(1, (a * a + b * b - c * c) / (2 * a * b || 1)))) * 57.3; } labBarra(k, o.p * 100); }); }
+    else if (sep < .15 && LAB.L && LAB.R) { const l = LAB.L, r = LAB.R; LAB.L = LAB.R = null; if (state.playerFinishedAt === null && l.n > 1) { if (LAB.planA && LAB.planA < 4) LAB.plan.push(LAB.planA); labRegistra('L', l, true); labRegistra('R', r); } }
+  }
   function labColor(p) { return p >= 90 ? 'bien' : p >= 72 ? 'medio' : 'mal'; }
   function labBarra(k, p) { p = Math.round(Math.min(100, p)); $('gN' + k).textContent = p + '%'; $('gB' + k).style.height = p + '%'; $('g' + k).className = 'gauge ' + labColor(p); }
-  function labRegistra(k, o) {
-    const p = Math.round(Math.min(100, o.p * 100)), r = { arm: k, pct: p, codo: Math.round(o.codo), tilt: Math.round(o.tilt), d: state.distance }; LAB.recs.push(r);
+  function labRegistra(k, o, callado) {
+    const p = Math.round(Math.min(100, o.p * 100)), r = { arm: k, pct: p, codo: Math.round(o.codo), tilt: Math.round(o.tilt), d: state.distance }; LAB.recs.push(r); const ah = performance.now(); if (EST() === 'mariposa') { if (LAB.ult && LAB.ult.k !== k && ah - LAB.ult.t < 450) { LAB.sinc.push(Math.round(ah - LAB.ult.t)); LAB.ult = null; } else LAB.ult = { k, t: ah }; }
     const lista = k === 'L' ? techData.ampL : techData.ampR; lista.push(p / 100 * ROM_IDEAL); if (lista.length > 40) lista.shift();
     labBarra(k, p); $('gC' + k).textContent = 'codo ' + r.codo + '°'; if (window.R3) R3.amplitud(k, p);
-    const lado = k === 'L' ? 'izquierdo' : 'derecho', t = techSummary(); let m, c;
+    const lado = k === 'L' ? 'izquierdo' : 'derecho', t = techSummary(); let m, c; if (callado) return;
+    const pl = LAB.plan[LAB.plan.length - 1], si = LAB.sinc[LAB.sinc.length - 1];
     if (LAB.recs.length % 5 === 0 && t.asym !== null && t.asym >= 12) { m = `Tu brazo ${t.ladoCorto} llega ${t.asym}% menos`; c = 'medio'; }
+    else if (EST() === 'pecho') { if (pl !== undefined && pl < .16 && LAB.recs.length % 4 === 0) { m = 'Desliza: aguanta las manos juntas'; c = 'medio'; } else if (p >= 90) { m = elegir(['¡Gran jalón!', `Apertura de ${p}%: potente`]); c = 'bien'; } else if (p >= 72) { m = `Buena apertura: ${p}%`; c = 'medio'; } else { m = `Jalón corto: ${p}%. Abre más`; c = 'mal'; } }
+    else if (EST() === 'mariposa' && si > 170 && LAB.sinc.length % 3 === 0) { m = `Brazos desfasados ${(si / 1000).toFixed(2)} s: júntalos`; c = 'medio'; }
     else if (p >= 96) { m = elegir(['¡Extensión completa!', '¡Brazada perfecta!', 'Así se nada: larguísima']); c = 'bien'; }
     else if (p >= 88) { m = `Muy buena amplitud: ${p}%`; c = 'bien'; }
     else if (r.codo < 140) { m = `Codo ${lado} a ${r.codo}°: estíralo`; c = p >= 72 ? 'medio' : 'mal'; }
@@ -3079,11 +3095,12 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
   function labMsg(m, c) { const e = $('labMsg'); e.textContent = m; e.className = c || ''; _labT = performance.now(); }
   function labRitmo(q, iv) { // mensajes de ritmo, en cualquier modo
     if (LAB.reac === null) LAB.reac = (performance.now() - state.startTime) / 1000; labMetricas();
-    if (q < 0) labMsg('Repetiste brazo: alterna', 'mal'); else if (state.strokes > 1 && iv < TOO_FAST_MS) labMsg('Muy rápida: alarga la brazada', 'medio'); else if (iv > TOO_SLOW_MS) labMsg('Mucho planeo: no pierdas ritmo', 'medio'); else if (mode !== 'camera') { if (iv >= IDEAL_MIN_MS && iv <= IDEAL_MAX_MS) labMsg(state.streak >= 6 ? 'Ritmo de competencia x' + state.streak : 'Buen ritmo', 'bien'); else labMsg(iv < IDEAL_MIN_MS ? 'Un poco más larga' : 'Un poco más rápida', 'medio'); }
+    if (q < 0) labMsg('Repetiste brazo: alterna', 'mal'); else if (state.strokes > 1 && q <= .36) labMsg(juntos() ? 'Muy rápida: déjala deslizar' : 'Muy rápida: alarga la brazada', 'medio'); else if (q <= .5 && iv > TOO_SLOW_MS) labMsg('Mucho planeo: no pierdas ritmo', 'medio'); else if (mode !== 'camera') { if (q >= 1.3) labMsg(state.streak >= 6 ? 'Ritmo de competencia x' + state.streak : 'Buen ritmo', 'bien'); else labMsg(iv < IDEAL_MIN_MS * (juntos() ? 1.2 : 1) ? 'Un poco más larga' : 'Un poco más rápida', 'medio'); }
   }
   function labMetricas() {
     const t = techSummary(), u = LAB.recs[LAB.recs.length - 1]; let spm = 0; if (state.strokeIntervals.length >= 2) spm = Math.round(60000 / avg(state.strokeIntervals));
     const M = [['Brazadas/min', spm || '–'], ['Simetría', t.asym === null ? '–' : (100 - t.asym) + '%'], ['Hombros', u ? u.tilt + '°' : '–'], ['m/brazada', state.strokes > 2 ? (state.distance / state.strokes).toFixed(2) : '–']];
+    if (mode === 'camera' && EST() === 'pecho') M[2] = ['Planeo', LAB.plan.length ? LAB.plan[LAB.plan.length - 1].toFixed(1) + ' s' : '–']; if (mode === 'camera' && EST() === 'mariposa') M[2] = ['Desfase', LAB.sinc.length ? (LAB.sinc[LAB.sinc.length - 1] / 1000).toFixed(2) + ' s' : '–'];
     if (mode !== 'camera') { M[1] = ['Regularidad', t.cv === null ? '–' : Math.max(0, 100 - t.cv) + '%']; M[2] = ['Velocidad', state.velocity ? state.velocity.toFixed(1) + ' m/s' : '–']; }
     $('labMet').innerHTML = M.map(m => `<div><b>${m[1]}</b><span>${m[0]}</span></div>`).join('');
   }
@@ -3093,15 +3110,15 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
     const rep = $('techReport'), t = techSummary(), n = state.strokes, tf = state.playerFinishedAt; if (!rep) return; if (n < 4) { rep.style.display = 'none'; return; }
     const R = LAB.recs, prom = f => R.length ? Math.round(avg(R.map(f))) : null, may = R.length ? Math.max(...R.map(r => r.pct)) : null, L = R.filter(r => r.arm === 'L').map(r => r.pct), D = R.filter(r => r.arm === 'R').map(r => r.pct), codo = prom(r => r.codo), til = prom(r => r.tilt);
     let fat = null; if (R.length >= 9) { const k = R.length / 3 | 0; fat = Math.round(avg(R.slice(0, k).map(r => r.pct)) - avg(R.slice(-k).map(r => r.pct))); }
-    const X = []; if (R.length) { X.push(['Amplitud media', prom(r => r.pct) + '%'], ['Tu mejor brazada', may + '%'], ['Brazo izquierdo', L.length ? Math.round(avg(L)) + '%' : '–'], ['Brazo derecho', D.length ? Math.round(avg(D)) + '%' : '–']); if (t.asym !== null) X.push(['Simetría', (100 - t.asym) + '%']); X.push(['Ángulo de codo', codo + '°'], ['Inclinación de hombros', til + '°']); if (fat !== null) X.push(['Pérdida por fatiga', (fat > 0 ? '−' + fat : '0') + '%']); }
+    const X = []; if (R.length) { X.push([EST() === 'pecho' ? 'Apertura media' : 'Amplitud media', prom(r => r.pct) + '%'], ['Tu mejor brazada', may + '%'], ['Brazo izquierdo', L.length ? Math.round(avg(L)) + '%' : '–'], ['Brazo derecho', D.length ? Math.round(avg(D)) + '%' : '–']); if (t.asym !== null) X.push(['Simetría', (100 - t.asym) + '%']); X.push(['Ángulo de codo', codo + '°']); if (EST() === 'pecho') { if (LAB.plan.length) X.push(['Planeo promedio', avg(LAB.plan).toFixed(2) + ' s']); } else if (EST() === 'mariposa') { if (LAB.sinc.length) X.push(['Desfase de brazos', (avg(LAB.sinc) / 1000).toFixed(2) + ' s']); } else X.push(['Inclinación de hombros', til + '°']); if (fat !== null) X.push(['Pérdida por fatiga', (fat > 0 ? '−' + fat : '0') + '%']); }
     if (t.cv !== null) X.push(['Regularidad de ritmo', Math.max(0, 100 - t.cv) + '%']); X.push(['Metros por brazada', (state.distance / n).toFixed(2)]); if (tf) X.push(['Índice SWOLF', Math.round(tf + n)]); if (LAB.split25 && tf) X.push(['Primeros 25 m', LAB.split25.toFixed(1) + ' s'], ['Últimos 25 m', (tf - LAB.split25).toFixed(1) + ' s']); if (LAB.reac !== null) X.push(['Reacción', LAB.reac.toFixed(2) + ' s']);
     $('trMetrics').innerHTML = X.map(x => `<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
     $('trGraf').innerHTML = R.length > 3 ? `<p>Cada brazada de tu carrera</p><div class="barras">${R.map(r => `<i class="${labColor(r.pct)}" style="height:${Math.max(6, r.pct)}%" title="${r.arm === 'L' ? 'Izquierdo' : 'Derecho'} ${r.pct}%"></i>`).join('')}</div>` : '';
-    const O = []; if (R.length) { const a = prom(r => r.pct); if (a < 72) O.push(`Tu amplitud media fue de ${a}%. Lleva la mano hasta arriba antes de bajarla: cada brazada larga te ahorra otra.`); else if (a >= 90) O.push(`Amplitud de ${a}%: brazada larga de verdad. Esa es la que gana carreras.`); if (t.asym !== null && t.asym >= 12) O.push(`Tu brazo ${t.ladoCorto} llega ${t.asym}% menos que el otro. En el agua eso te hace nadar chueco: empareja la extensión.`); if (codo < 145) O.push(`Codo a ${codo}° en promedio. Acércalo a 170° en la extensión.`); if (fat !== null && fat >= 8) O.push(`Al final perdiste ${fat}% de amplitud. Es cansancio: guarda la brazada larga para los últimos 15 metros.`); }
+    const O = []; if (R.length) { const a = prom(r => r.pct); const pe = EST() === 'pecho'; if (a < 72) O.push(pe ? `Tu apertura media fue de ${a}%. Abre más las manos antes de cerrarlas al pecho: ahí está la fuerza del jalón.` : `Tu amplitud media fue de ${a}%. Lleva la mano hasta arriba antes de bajarla: cada brazada larga te ahorra otra.`); else if (a >= 90) O.push(pe ? `Apertura de ${a}%: jalón potente. Combínalo con un buen planeo.` : `Amplitud de ${a}%: brazada larga de verdad. Esa es la que gana carreras.`); if (pe && LAB.plan.length > 3 && avg(LAB.plan) < .2) O.push('Casi no planeas. En pecho se gana tiempo deslizando: junta las manos y aguanta un instante.'); if (EST() === 'mariposa' && LAB.sinc.length > 3 && avg(LAB.sinc) > 150) O.push('Tus brazos no salen juntos. En mariposa eso es descalificación: súbelos al mismo tiempo.'); if (t.asym !== null && t.asym >= 12) O.push(`Tu brazo ${t.ladoCorto} llega ${t.asym}% menos que el otro. En el agua eso te hace nadar chueco: empareja la extensión.`); if (codo < 145 && !pe) O.push(`Codo a ${codo}° en promedio. Acércalo a 170° en la extensión.`); if (fat !== null && fat >= 8) O.push(`Al final perdiste ${fat}% de amplitud. Es cansancio: guarda la brazada larga para los últimos 15 metros.`); }
     if (t.cv !== null && t.cv >= 30) O.push('Tu ritmo varió mucho. Cuenta "uno, dos" y no lo sueltes.'); if (LAB.split25 && tf && tf - LAB.split25 > LAB.split25 * 1.12) O.push('La segunda mitad fue más lenta. Sal un poco más controlado.'); if (!O.length) O.push(R.length ? 'Técnica sólida y pareja. Ahora súbele a las brazadas por minuto sin perder amplitud.' : 'Buen ritmo. Juega con la cámara para medir tu amplitud, simetría y ángulo de codo.');
     $('trAdvice').innerHTML = O.slice(0, 3).map(o => `<p>${o}</p>`).join(''); rep.style.display = 'block';
   }
-  window.RETO = { get state() { return state; }, get mode() { return mode; }, get nick() { return playerNickname; }, audio: getAudioCtx };
+  window.RETO = { get state() { return state; }, get mode() { return mode; }, get nick() { return playerNickname; }, get estilo() { return swimStyle || 'libre'; }, audio: getAudioCtx };
 
   // ============ START ============
   function startRace() {
@@ -3270,7 +3287,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
         var emojisEstilo = { libre: '🏊‍♂️', dorso: '🛌', pecho: '🐸', mariposa: '🦋' };
         var nombresEstilo = { libre: 'Libre', dorso: 'Dorso', pecho: 'Pecho', mariposa: 'Mariposa' };
         var st = state.swimStyle || 'libre';
-        tituloLB.innerHTML = 'Top 10 del mes · Libre';
+        tituloLB.innerHTML = 'Top 10 del mes · ' + (st === 'libre' ? 'Crol' : nombresEstilo[st]);
       }
       $('leaderboardSection').style.display = 'block';
     } else {
@@ -3570,7 +3587,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
     try { beepSound(900, 0.12, 0); } catch (e) {}
     $('frameStatus').style.display = 'none';
     $('frameTitle').textContent = 'Calibremos tu brazada';
-    $('frameHint').textContent = 'Levanta cada brazo arriba del hombro, alternando, como en crol.';
+    $('frameHint').textContent = 'Estira cada brazo hasta arriba, alternando. Así medimos el largo de tu brazo.';
     $('calibBox').style.display = '';
     actualizarCalibUI();
   }
@@ -5777,9 +5794,23 @@ function construir() {
   checo = new THREE.Mesh(GEO.checo, std({ vertexColors: true, roughness: .6 })); checo.castShadow = true; checo.position.set(11.3, .3, -4); scene.add(checo);
   // nombre sobre tu nadador
 }
+// ─── Brazadas de los otros estilos (mismo formato que BRAZADA) ───
+const TRAZO = {
+  libre: BRAZADA,
+  dorso: [[0, .05, .53, -.03, 1, 0, -.3], [.14, .2, .44, -.15, 1, 0, -.5], [.3, .35, .08, -.12, .4, -.7, -.8], [.44, .17, -.4, -.1, .8, 0, -.6], [.54, .06, -.53, .03, 1, 0, -.2], [.67, .05, -.33, .42, 1, 0, 0], [.79, .04, .06, .53, 1, 0, 0], [.91, .05, .41, .34, 1, 0, 0]],
+  mariposa: [[0, .07, .5, .03, 1, .2, -.4], [.14, .15, .5, .09, 1, .3, -.3], [.29, .13, .3, .32, 1, .4, -.1], [.42, .03, .0, .4, 1, .2, 0], [.54, .09, -.4, .2, 1, 0, -.4], [.62, .2, -.46, -.01, .5, .2, -1], [.74, .47, -.2, -.17, .2, .3, -1], [.86, .47, .2, -.16, .2, .3, -1], [.95, .25, .44, -.05, .6, .3, -1]],
+  pecho: [[0, .01, .54, .05, 1, 0, -.1], [.3, .01, .54, .05, 1, 0, -.1], [.43, .3, .45, .09, 1, .1, .1], [.55, .37, .2, .2, 1, -.1, .3], [.65, .09, .09, .29, 1, -.4, .1], [.77, .02, .25, .15, 1, -.3, .2], [.89, .01, .5, .06, 1, 0, 0]],
+};
+const JUNTOS = (e) => e === 'mariposa' || e === 'pecho', FASE_REAL = { libre: .8, dorso: .34, mariposa: .8, pecho: .93 }, CAD = { libre: .82, dorso: .76, mariposa: .8, pecho: .7 };
+function trazo(u, T, o) {
+  u = ((u % 1) + 1) % 1; const n = T.length; let i = n - 1; while (i > 0 && T[i][0] > u) i--; const A = T[(i + n - 1) % n], B = T[i], D = T[(i + 1) % n], E = T[(i + 2) % n], t = (u - B[0]) / ((i === n - 1 ? 1 : D[0]) - B[0]);
+  for (let k = 1; k < 7; k++) o[k - 1] = .5 * (2 * B[k] + (D[k] - A[k]) * t + (2 * A[k] - 5 * B[k] + 4 * D[k] - E[k]) * t * t + (3 * B[k] - A[k] - 3 * D[k] + E[k]) * t * t * t); return o;
+}
 // ─── Pose del nadador ───
 const _e = new THREE.Euler(), _t = [], mezcla = (o, p, k) => { for (let i = 0; i < 6; i++) o[i] = lerp(o[i], p[i], k); };
 function posar(n, k) { // k: {nado, flecha, bloque, vert, pitch, pat}
+  if (R.estilo !== 'libre') return posarEstilo(n, k, R.estilo);
+  for (const m of [n.B.musloL, n.B.musloR]) m.rotation.z = 0;
   const B = n.B, f = n.fase, uL = ((f % 1) + 1) % 1, uR = (uL + .5) % 1, na = k.nado, roll = Math.cos((uL - .76) * 6.283) * .52 * na;
   n.cuerpo.quaternion.setFromEuler(_e.set(-Math.PI / 2 * k.pitch + .04 * na, Math.PI, 0, 'XYZ')); B.pelvis.rotation.y = roll * .55; B.pecho.rotation.y = roll * .45;
   for (const l of [1, -1]) { const o = brazo(l > 0 ? uL : uR, _t), a = n.alc[l > 0 ? 0 : 1]; o[1] = o[1] > 0 ? o[1] * a : o[1]; if (k.flecha) mezcla(o, [-.1, .53, .02, 1, 0, -.4], k.flecha); if (k.bloque) mezcla(o, [.03, .06, .52, 1, -.2, 0], k.bloque); if (k.vert) mezcla(o, [.2 + Math.sin(U.uTime.value * 9 + l + n.i) * .05, .48, .05, 1, 0, -.2], k.vert); n.ik(l, o); }
@@ -5787,27 +5818,42 @@ function posar(n, k) { // k: {nado, flecha, bloque, vert, pitch, pat}
   B.musloL.rotation.x = Math.sin(q) * am - bl * 1.75; B.musloR.rotation.x = -Math.sin(q) * am - bl * 1.45; B.piernaL.rotation.x = .12 + Math.sin(q - 1) * am * 1.2 + bl * .95; B.piernaR.rotation.x = .12 - Math.sin(q - 1) * am * 1.2 + bl * .55; B.pieL.rotation.x = B.pieR.rotation.x = 1.1 * (1 - k.vert) * (1 - bl) - bl * .4;
   B.cabeza.rotation.set(lerp(-.3, .35, clamp(k.flecha + bl, 0, 1)) + k.vert * .3, -roll * .9 + n.resp * 1.2, 0, 'YXZ'); B.cuello.rotation.x = -.08;
 }
+function posarEstilo(n, k, es) {
+  const B = n.B, u = ((n.fase % 1) + 1) % 1, na = k.nado, t = U.uTime.value, dor = es === 'dorso', bl = k.bloque; let roll = 0, pit = k.pitch, sub = 0;
+  if (dor) roll = -Math.cos((u - .76) * 6.283) * .42 * na; else if (es === 'mariposa') { pit -= .1 * Math.cos((u - .66) * 6.283) * na; sub = .07 * Math.cos((u - .68) * 6.283) * na; } else { pit -= .2 * smooth(.46, .62, u) * (1 - smooth(.7, .9, u)) * na; sub = (.1 * smooth(.46, .62, u) * (1 - smooth(.7, .88, u)) - .07) * na; }
+  n.cuerpo.quaternion.setFromEuler(_e.set(-Math.PI / 2 * pit, dor ? 0 : Math.PI, 0, 'XYZ')); n.sub = sub; B.pelvis.rotation.y = roll * .55; B.pecho.rotation.y = roll * .45;
+  for (const l of [1, -1]) { const o = trazo(dor && l < 0 ? u + .5 : u, TRAZO[es], _t), a = n.alc[l > 0 ? 0 : 1]; if (es === 'pecho') o[0] *= lerp(.6, 1.05, a); else if (o[1] > 0) o[1] *= a; if (k.flecha) mezcla(o, [-.1, .53, dor ? -.02 : .02, 1, 0, -.4], k.flecha); if (bl) mezcla(o, dor ? [.05, .3, .42, 1, -.4, -.2] : [.03, .06, .52, 1, -.2, 0], bl); if (k.vert) mezcla(o, [.2 + Math.sin(t * 9 + l + n.i) * .05, .48, .05, 1, 0, -.2], k.vert); n.ik(l, o); }
+  const q = t * 15 * k.pat + n.i, vi = (1 - bl) * (1 - k.vert), pieR = 1.1 * vi - bl * .4; let mL, mR, pL, pR, ab = 0, fx = 0;
+  if (dor) { const am = .22 * clamp(k.pat, .25, 1) * vi; mL = Math.sin(q) * am + .02; mR = -Math.sin(q) * am + .02; pL = .14 + Math.sin(q - 1) * am * 1.2; pR = .14 - Math.sin(q - 1) * am * 1.2; }
+  else if (es === 'mariposa' || k.flecha > .5) { const w = k.flecha > .5 ? t * 11 : u * 12.566 + .6, am = .22 * vi * Math.max(na, k.flecha * .7); mL = mR = Math.sin(w) * am - .03; pL = pR = .2 * vi + Math.sin(w - 1.1) * am * .95; }
+  else { const r = smooth(.52, .74, u) * (1 - smooth(.79, .93, u)) * na * vi; ab = smooth(.6, .8, u) * (1 - smooth(.84, .97, u)) * na * vi; mL = mR = -r * .85; pL = pR = .05 + r * 2.05; fx = r; }
+  if (bl) { const a = dor ? [-1.75, -1.6, 1.75, 1.6] : [-1.75, -1.45, .95, .55]; mL = lerp(mL, a[0], bl); mR = lerp(mR, a[1], bl); pL = lerp(pL, a[2], bl); pR = lerp(pR, a[3], bl); }
+  B.musloL.rotation.x = mL; B.musloR.rotation.x = mR; B.piernaL.rotation.x = pL; B.piernaR.rotation.x = pR; B.musloL.rotation.z = ab * .55; B.musloR.rotation.z = -ab * .55; B.pieL.rotation.x = B.pieR.rotation.x = lerp(pieR, -.2, fx);
+  const ar = es === 'mariposa' ? smooth(.36, .52, u) * (1 - smooth(.66, .84, u)) : es === 'pecho' ? smooth(.44, .6, u) * (1 - smooth(.7, .86, u)) : 0; B.cabeza.rotation.set(dor ? .12 * na : lerp(lerp(-.05, -.75, ar), .3, clamp(k.flecha + bl, 0, 1)) + k.vert * .3, dor ? -roll * .95 : 0, 0, 'YXZ'); B.cuello.rotation.x = dor ? .06 : -.08 - ar * .25;
+}
 const VUELO = .78;
 function mover(n, d, vel, dt, tau, fin) { // d: metros nadados; tau: segundos desde la salida (negativo = en el bloque)
   let z, y, k = { nado: 1, flecha: 0, bloque: 0, vert: 0, pitch: 1, pat: clamp(vel / 1.1, .25, 1.1) };
   const off = 3.3 * (1 - d / LARGO);
-  if (tau < 0) { z = .5; y = 1.6; k = { nado: 0, flecha: 0, bloque: 1, vert: 0, pitch: .72, pat: 0 }; }
-  else if (tau < VUELO) { const u = tau / VUELO, s = smooth(0, .45, u); z = lerp(.5, -off * .8, u); y = 1.6 + u * .95 - u * u * 2.75; k = { nado: 0, flecha: s, bloque: 1 - s, vert: 0, pitch: lerp(.72, 1.2, smooth(0, .9, u)), pat: .3 }; }
+  const dor = R.estilo === 'dorso';
+  if (tau < 0 && dor) { z = -.62; y = -.3; k = { nado: 0, flecha: 0, bloque: 1, vert: 0, pitch: .5, pat: 0 }; }
+  else if (tau < 0) { z = .5; y = 1.6; k = { nado: 0, flecha: 0, bloque: 1, vert: 0, pitch: .72, pat: 0 }; }
+  else if (tau < VUELO) { const u = tau / VUELO, s = smooth(0, .45, u); z = lerp(dor ? -.62 : .5, -off * .8, u); y = dor ? -.3 + u * 2 - u * u * 1.95 : 1.6 + u * .95 - u * u * 2.75; k = { nado: 0, flecha: s, bloque: 1 - s, vert: 0, pitch: lerp(dor ? .5 : .72, dor ? 1.12 : 1.2, smooth(0, .9, u)), pat: .3 }; }
   else { const u = tau - VUELO, s = smooth(1.0, 2.1, u), pr = -.62 * smooth(0, .5, u) * (1 - smooth(.7, 2, u)); z = -(d * .978 + off * lerp(.8, 1, smooth(0, .8, u))); y = alturaOla(n.x, z) - .06 + pr; k.nado = s; k.flecha = 1 - s; k.pitch = lerp(1.12, 1, smooth(.1, 1.1, u)); if (!n.cayo) { n.cayo = true; for (let i = 0; i < 7; i++) espuma(n.x + rrm(.4), z - rrm(.5), .55, .95, rrm(.5), rrm(.5), 2.4); salpica(n.x, .05, z - .3, 46, 2.9, 0, -1.4); if (n.i === YO) sfx.golpe(); } }
   if (fin) { n.vert += (1 - n.vert) * Math.min(1, dt * 2.4); k.vert = n.vert; k.nado *= 1 - n.vert; k.pitch = 1 - n.vert; y -= n.vert * .38; } else n.vert = 0;
-  posar(n, k); n.g.position.set(n.x, y, z); n.g.rotation.set(0, 0, 0); n.z = z;
+  n.sub = 0; posar(n, k); y += n.sub; n.g.position.set(n.x, y, z); n.g.rotation.set(0, 0, 0); n.z = z;
   if (tau > VUELO + .9 && !fin && vel > .15) { n.tE = (n.tE || 0) + dt; if (n.tE > .09) { n.tE = 0; espuma(n.x + rrm(.1), z + .9, .3, .75, rrm(.12), .1, 1.3); if (Math.random() < .5) for (const s of [-1, 1]) espuma(n.x + s * .34, z - .2, .2, .35, s * .5, .1, 1.7); salpica(n.x, .03, z + .95, n.i === YO ? 4 : 2, 1); } }
 }
 const rrm = (a) => (Math.random() * 2 - 1) * a;
-function entradaMano(n, l) { n.g.updateMatrixWorld(true); n.mano(l, _a); espuma(_a.x, _a.z, .26, .75, 0, .2, 1.3); salpica(_a.x, .04, _a.z, n.i === YO ? 13 : 5, 1.35, 0, -.5); if (n.i === YO) sfx.brazada(); }
-function girar(n, dt, cad, objetivo) { const a = n.fase; if (objetivo !== undefined) { const f = objetivo - n.fase; n.fase += Math.min(Math.max(0, f), dt * Math.max(.18, Math.min(2.6, f * 4.2))); } else n.fase += dt * cad; for (const [l, o] of [[1, 0], [-1, .5]]) if (Math.floor(n.fase + o) > Math.floor(a + o)) entradaMano(n, l); }
+function entradaMano(n, l) { if (R.estilo === 'pecho') { if (l > 0 && n.i === YO) sfx.r(0, .5, 700, 300, .8, .6); return; } n.g.updateMatrixWorld(true); n.mano(l, _a); espuma(_a.x, _a.z, .26, .75, 0, .2, 1.3); salpica(_a.x, .04, _a.z, n.i === YO ? 13 : 5, 1.35, 0, -.5); if (n.i === YO) sfx.brazada(); }
+function girar(n, dt, cad, objetivo) { const a = n.fase; if (objetivo !== undefined) { const f = objetivo - n.fase; n.fase += Math.min(Math.max(0, f), dt * Math.max(.18, Math.min(2.6, f * 4.2))); } else n.fase += dt * cad; for (const [l, o] of [[1, 0], [-1, JUNTOS(R.estilo) ? 0 : .5]]) if (Math.floor(n.fase + o) > Math.floor(a + o)) entradaMano(n, l); }
 
 // ─── Estado visual ───
 const E = { fase: 'menu', tSal: 0, ult: -9, toma: '', camP: new V3(NaN), camO: new V3(), fin: false, vVel: 0 };
 window.R3 = {
-  prepara() { E.fase = 'bloque'; E.fin = false; nad.forEach(n => { n.vert = 0; n.cayo = false; n.alc = [1, 1]; n.fase = .3 + n.i * .13; n.meta = n.fase; n.z = .5; }); estP.forEach(e => { e.t = e.d; }); E.toma = ''; sfx.inicia(); },
+  prepara() { E.fase = 'bloque'; E.fin = false; nad.forEach(n => { n.vert = 0; n.cayo = false; n.alc = [1, 1]; n.fase = JUNTOS(R.estilo) ? .02 : .3 + n.i * .13; n.meta = n.fase; n.z = .5; }); estP.forEach(e => { e.t = e.d; }); E.toma = ''; sfx.inicia(); },
   salida() { E.fase = 'carrera'; E.tSal = U.uTime.value; sfx.publico(1); },
-  brazada(arm, calidad) { const n = nad[YO], b = arm === 'L' ? .8 : .3; let m = Math.floor(n.fase) + b; while (m < n.fase + .12) m += 1; if (calidad < 0) m = Math.min(m, n.fase + .35); n.meta = m; E.ult = U.uTime.value; },
+  brazada(arm, calidad) { const n = nad[YO], b = (FASE_REAL[R.estilo] + (arm === 'R' ? .5 : 0)) % 1; let m = Math.floor(n.fase) + b; while (m < n.fase + .12) m += 1; if (calidad < 0) m = Math.min(m, n.fase + .35); n.meta = m; E.ult = U.uTime.value; },
   amplitud(arm, pct) { nad[YO].alc[arm === 'L' ? 0 : 1] = lerp(.62, 1.06, clamp((pct - 45) / 50, 0, 1)); },
   meta(gano) { E.fase = 'meta'; E.tSal2 = U.uTime.value; sfx.publico(gano ? 2 : 1); },
 };
@@ -5815,20 +5861,21 @@ window.R3 = {
 function camara(dt) {
   const t = U.uTime.value, s = R.state, alto = innerHeight > innerWidth, n = nad[YO], px = n.x; let toma, fov = alto ? 62 : 50, sv = 0;
   if (E.fase === 'menu') { toma = 'menu'; const a = t * .05; _a.set(5.5 + Math.sin(a) * 3, 2.1 + Math.sin(t * .13) * .5, n.z - 5.5 + Math.cos(a) * 2); _b.set(px - .4, alto ? -1.6 : .2, n.z + .6); }
-  else if (E.fase === 'bloque') { toma = 'bloque'; const e = Math.sin(t * .25); _a.set(px - 1.9 + e * .3, 1.0, -4.6); _b.set(px - .1, alto ? .35 : 1.1, .4); fov -= 8; }
+  else if (E.fase === 'bloque') { toma = 'bloque' + R.estilo; const e = Math.sin(t * .25), dr = R.estilo === 'dorso'; _a.set(px - (dr ? 2.3 : 1.9) + e * .3, dr ? .8 : 1.0, dr ? -3.6 : -4.6); _b.set(px - .1, dr ? (alto ? -.35 : .2) : alto ? .35 : 1.1, dr ? -.5 : .4); fov -= 8; }
   else if (E.fase === 'meta' || s.distance >= 50) { toma = 'pared'; _a.set(px + 1.5, 1.75, -46.2); _b.set(px - .1, alto ? -.5 : .4, -49.6); }
   else { const tau = t - E.tSal, d = s.distance;
     if (tau < 1.5) { toma = 'clavado'; _a.set(px - 2.6, .95, -6.4); _b.set(px, alto ? .2 : .7, n.z - .4); fov -= 4; }
     else if (d > 19 && d < 26) { toma = 'fondo'; _a.set(px - 2.3, -1.3, n.z - 2.5); _b.set(px, alto ? -.12 : -.2, n.z - .1); }
     else if (d > 41) { toma = 'frente'; _a.set(px + .7, 1.55, -51.7); _b.set(px - .15, alto ? -1.4 : -.3, Math.min(n.z + 1.5, -44)); fov -= clamp((d - 41) * -1.5 + 10, 0, 12); }
     else { toma = 'sigue'; sv = Math.sin(t * .35) * .5; _a.set(px + .9 + sv, 2.35, n.z + 4.6); _b.set(px - .35, alto ? -.15 : .1, n.z - 3.6); } }
+  if (window.FIJA) { cam.position.copy(E.camP); cam.lookAt(E.camO); cam.fov = 40; cam.clearViewOffset(); cam.updateProjectionMatrix(); return; }
   const k = 1 - Math.exp(-dt * 6); if (toma !== E.toma || isNaN(E.camP.x)) { E.toma = toma; E.camP.copy(_a); E.camO.copy(_b); cam.fov = fov; } E.camP.lerp(_a, k); E.camO.lerp(_b, k); cam.position.copy(E.camP); cam.lookAt(E.camO); cam.fov += (fov - cam.fov) * k;
   const lab = document.body.classList.contains('en-carrera'); cam.setViewOffset(innerWidth, innerHeight, 0, lab ? innerHeight * (alto ? .15 : .08) : 0, innerWidth, innerHeight); cam.updateProjectionMatrix();
-  const bajo = cam.position.y < 0; aguaM.uniforms.uBajo.value = bajo ? 1 : 0; U.uFogCol.value.copy(bajo ? AGUA_COL : AIRE_COL); U.uFogDen.value = bajo ? .05 : .011; sfx.fondo(bajo);
+  const bajo = cam.position.y < 0; document.body.classList.toggle('bajo-agua', bajo); aguaM.uniforms.uBajo.value = bajo ? 1 : 0; U.uFogCol.value.copy(bajo ? AGUA_COL : AIRE_COL); U.uFogDen.value = bajo ? .05 : .011; sfx.fondo(bajo);
 }
 // ─── Pantalla gigante ───
 function pantalla() {
-  if (!tabC) return; const g = tabC.getContext('2d'), s = R.state, w = 1024; g.fillStyle = '#071426'; g.fillRect(0, 0, w, 576); g.fillStyle = '#1c7fd0'; g.fillRect(0, 0, w, 96); letra(g, 'RETO 50 M · LAGUNA SWIM', w / 2, 52, 58, '#fff', 960);
+  if (!tabC) return; const g = tabC.getContext('2d'), s = R.state, w = 1024; g.fillStyle = '#071426'; g.fillRect(0, 0, w, 576); g.fillStyle = '#1c7fd0'; g.fillRect(0, 0, w, 96); letra(g, '50 M ' + (R.estilo === 'libre' ? 'CROL' : R.estilo.toUpperCase()) + ' · LAGUNA SWIM', w / 2, 52, 58, '#fff', 960);
   const F = [{ n: R.nick || 'TÚ', d: s.distance, t: s.playerFinishedAt, c: 5, yo: 1 }, ...(s.rivals || []).map((r, i) => ({ n: r.name.toUpperCase(), d: r.distance, t: r.finishedAt, c: [3, 4, 6][i] }))].sort((a, b) => (a.t ?? 999) - (b.t ?? 999) || b.d - a.d); g.textBaseline = 'middle';
   F.forEach((f, i) => { const y = 152 + i * 88; if (f.yo) { g.fillStyle = '#ffc62e'; g.fillRect(24, y - 40, w - 48, 80); } g.fillStyle = f.yo ? '#0b2440' : '#e8f1f8'; g.font = '900 58px Archivo,Arial,sans-serif'; g.textAlign = 'left'; g.fillText(i + 1, 50, y); g.fillText(f.n, 130, y, 520); g.textAlign = 'right'; g.fillText(f.t !== null && f.t !== undefined ? f.t.toFixed(1) : f.d.toFixed(0) + ' m', w - 50, y); });
   letra(g, (s.playerFinishedAt ?? s.elapsed ?? 0).toFixed(1), w / 2, 528, 72, '#ffc62e'); tabT.needsUpdate = true;
@@ -5866,8 +5913,8 @@ const sfx = { c: null, inicia() { try { if (navigator.audioSession) navigator.au
 const med = []; let ant = 0, acum = 0, nf = 0, tPan = 0; const _m = new THREE.Matrix4();
 function cuadro(ms) {
   const dt = clamp(ms / 1000, .001, .06), s = R.state; U.uTime.value += dt; const t = U.uTime.value; nf++;
-  if (E.fase === 'menu') { nad.forEach((n, i) => { n.md = ((n.md ?? 6 + i * 1.7) + dt * (1.25 + i * .02)) % 46; girar(n, dt, .8 + i * .03); n.cayo = true; mover(n, n.md, 1.2, dt, 99, false); }); }
-  else { const tau = E.fase === 'bloque' ? -1 : t - E.tSal; nad.forEach((n, i) => { const yo = i === YO, r = yo ? null : s.rivals[i > YO ? i - 1 : i], d = yo ? s.distance : (r ? r.distance : 0), v = yo ? s.velocity : (d - (n.dA ?? d)) / dt; n.dA = d; n.vS = lerp(n.vS || 0, v, .1); const fin = d >= 49.99; if (!fin && tau > VUELO + .6) { if (yo) girar(n, dt, 0, n.meta + (t - E.ult > .9 ? 0 : .12)); else girar(n, dt, .82 + i * .04); } mover(n, d, n.vS, dt, tau, fin); }); }
+  if (E.fase === 'menu') { nad.forEach((n, i) => { n.md = ((n.md ?? 6 + i * 1.7) + dt * (1.25 + i * .02)) % 46; girar(n, dt, CAD[R.estilo] + i * .03); n.cayo = true; mover(n, n.md, 1.2, dt, 99, false); }); }
+  else { const tau = E.fase === 'bloque' ? -1 : t - E.tSal; nad.forEach((n, i) => { const yo = i === YO, r = yo ? null : s.rivals[i > YO ? i - 1 : i], d = yo ? s.distance : (r ? r.distance : 0), v = yo ? s.velocity : (d - (n.dA ?? d)) / dt; n.dA = d; n.vS = lerp(n.vS || 0, v, .1); const fin = d >= 49.99; if (!fin && tau > VUELO + .6) { if (yo) girar(n, dt, 0, n.meta + (t - E.ult > .9 ? 0 : .12)); else girar(n, dt, CAD[R.estilo] + i * .04); } mover(n, d, n.vS, dt, tau, fin); }); }
   { const n = nad[YO]; checo.position.z += (clamp(n.z - .5, -48, -2) - checo.position.z) * Math.min(1, dt * 1.5); checo.rotation.y = -Math.PI / 2; checo.position.y = .3 + Math.abs(Math.sin(t * 5)) * (E.fase === 'carrera' ? .1 : 0); }
   if (nf % 3 === 0 && calidad > 0) { const e = E.fase === 'carrera' || E.fase === 'meta' ? .14 : .02; genteM.forEach((m, i) => { _m.copy(m); _m.elements[13] += Math.abs(Math.sin(t * 5 + i * 1.9)) * e; gente.setMatrixAt(i, _m); }); gente.instanceMatrix.needsUpdate = true; }
   if (t - tPan > .3) { tPan = t; pantalla(); }
