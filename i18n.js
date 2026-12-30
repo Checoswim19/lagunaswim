@@ -35,7 +35,7 @@
     'El 14 de diciembre celebramos el primer año como Laguna Swim International.': 'On December 14 we celebrate our first year as Laguna Swim International.',
     '1ª Copa Laguna Swim de Aguas Abiertas': '1st Laguna Swim Open Water Cup',
     'Domingo 30 de mayo de 2027 · Presa Francisco Zarco, Lerdo.': 'Sunday, May 30, 2027 · Francisco Zarco Dam, Lerdo.',
-    'Compite con la cámara de tu celular contra tres rivales virtuales.': "Race three virtual rivals with your phone's camera.",
+    'Ahora en 3D: nada frente a tu cámara y mide tu brazada.': 'Now in 3D: swim in front of your camera and measure your stroke.',
     'Oceanman Gijón, España': 'Oceanman Gijón, Spain',
     '11–12 de septiembre de 2027. Viaja con el equipo.': 'September 11–12, 2027. Travel with the team.',
     'Reto de metros del mes': 'Monthly meters challenge',
@@ -109,8 +109,8 @@
     // ---- Juegos ----
     'Juega': 'Play', 'y compite': '& compete',
     'Novedad del equipo': 'Team news', 'Reto 50 m libre': '50 m Freestyle Challenge',
-    'Compite contra tres rivales virtuales en una alberca olímpica. La cámara detecta tus brazadas reales.':
-      'Race three virtual rivals in an Olympic pool. The camera detects your real strokes.',
+    'Ahora en 3D. Nada frente a tu cámara en una alberca olímpica y recibe un informe técnico: amplitud, simetría y ángulo de codo. También hay dorso, pecho, mariposa y duelos 1 contra 1.':
+      'Now in 3D. Swim in front of your camera in an Olympic pool and get a technical report: stroke reach, symmetry and elbow angle. Backstroke, breaststroke, butterfly and 1-on-1 duels are also available.',
     'Jugar ahora': 'Play now', 'Ver ranking': 'See ranking',
     'Aguas abiertas': 'Open water', 'Nuevo': 'New',
     'Ahora en 3D: cinco distancias, de 300 m a la Gran Travesía 10K, y tabla de mejores tiempos.': 'Now in 3D: five distances, from 300 m to the 10K Great Crossing, plus a best-times board.',
