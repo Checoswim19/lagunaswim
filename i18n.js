@@ -112,6 +112,7 @@
     'Ahora en 3D. Nada frente a tu cámara en una alberca olímpica y recibe un informe técnico: amplitud, simetría y ángulo de codo. También hay dorso, pecho, mariposa y duelos 1 contra 1.':
       'Now in 3D. Swim in front of your camera in an Olympic pool and get a technical report: stroke reach, symmetry and elbow angle. Backstroke, breaststroke, butterfly and 1-on-1 duels are also available.',
     'Jugar ahora': 'Play now', 'Ver ranking': 'See ranking',
+    'Ahora en 3D: siete contra siete, torneo por países, penales y repetición de goles.': 'Now in 3D: seven a side, country tournament, penalties and goal replays.',
     'Tabla de Aguas abiertas': 'Open water leaderboard', 'Los mejores tiempos del mes en cada distancia.': 'Best times of the month at each distance.',
     'Aguas abiertas': 'Open water', 'Nuevo': 'New',
     'Ahora en 3D: cinco distancias, de 300 m a la Gran Travesía 10K, y tabla de mejores tiempos.': 'Now in 3D: five distances, from 300 m to the 10K Great Crossing, plus a best-times board.',
