@@ -1555,7 +1555,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
 .podium-row,.leaderboard-row{font-size:16px!important;border-radius:10px!important}.podium-row.player{background:var(--ama)!important;color:#231a00!important;border:0!important}.podium-row.player *{color:#231a00!important}.finish-podium,.medals-section,.leaderboard-section{max-width:480px!important;width:100%!important}
 #carga3{position:fixed;inset:0;z-index:90;background:var(--marino);display:grid;place-content:center;justify-items:center;gap:14px;font-weight:700;text-align:center;padding:24px}#carga3 img{width:min(56vw,230px);background:#fff;border-radius:20px;padding:14px}#carga3 a{color:var(--ama)}
 .vieja{display:none!important}
-@media (orientation:landscape) and (max-height:560px),(min-width:900px){#lab{left:auto;right:12px;bottom:10px;width:min(44vw,440px);border-radius:18px;background:rgba(6,20,38,.78);padding:12px}.lf{grid-template-columns:1fr 190px 1fr;height:142px}.camera-preview{width:190px!important;left:auto!important;right:calc(12px + min(22vw,220px) - 95px)!important;transform:none;bottom:75px!important}#labMsg{font-size:22px;min-height:1.6em}#overlayStart .ab{width:460px}#finalTitle{margin-top:4vh!important}}
+@media (orientation:landscape) and (max-height:560px),(min-width:900px){#lab{left:auto;right:12px;bottom:10px;width:min(44vw,440px);border-radius:18px;background:rgba(6,20,38,.78);padding:12px}.lf{grid-template-columns:1fr 150px 1fr;height:113px}.gauge b{font-size:29px}.camera-preview{width:150px!important;left:auto!important;right:calc(12px + min(22vw,220px) - 75px)!important;transform:none;bottom:82px!important}.coach-shout{max-width:40vw!important}#labMsg{font-size:22px;min-height:1.6em}#overlayStart .ab{width:460px}#finalTitle{margin-top:4vh!important}}
 @media (prefers-reduced-motion:reduce){.countdown-num{animation:none!important}}
 </style>
 <!-- ============ NUEVO: Firebase + QR libs para modo duelo ============ -->
@@ -3182,7 +3182,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
       row.className = `podium-row ${medalClass[idx] || ''} ${r.isPlayer ? 'player' : ''}`;
       const medal = ['🥇','🥈','🥉','4°'][idx];
       const timeStr = (r.dist >= TOTAL_DISTANCE && r.time !== null) ? formatTime(r.time) : `${r.dist.toFixed(1)}m`;
-      row.innerHTML = `<div class="podium-pos">${medal}</div><div class="podium-name">${r.name}</div><div class="podium-time">${timeStr}</div>`;
+      row.innerHTML = `<div class="podium-pos">${medal}</div><div class="podium-name">${String(r.name).replace(/[<>&]/g, "")}</div><div class="podium-time">${timeStr}</div>`;
       podium.appendChild(row);
     });
 
@@ -3337,7 +3337,7 @@ html,body{height:100%;width:100%;background:#0a1c30;overscroll-behavior:none}
       }
       row.innerHTML = `
         <div class="lb-rank">${idx+1}°</div>
-        <div class="lb-name">${entry.nickname || 'ANÓNIMO'}</div>
+        <div class="lb-name">${String(entry.nickname || 'ANÓNIMO').replace(/[<>&]/g, '')}</div>
         <div class="lb-time">${formatTime(entry.time)}</div>
       `;
       list.appendChild(row);
