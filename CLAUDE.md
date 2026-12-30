@@ -7,7 +7,7 @@ Idioma del sitio y de las respuestas: español (México).
 - `index.html`: la app principal (~12k líneas, HTML + CSS + JS en un solo archivo).
   No reestructurar en varios archivos salvo que se pida.
 - Páginas sueltas: `aguas-abiertas.html`, `copa.html` / `copa-admin.html`, `entreno.html`,
-  `nazas.html`, `waterpolo-laguna.html`, `alvarez.html`, `patrocinadores.html`, landings SEO.
+  `nazas.html`, `waterpolo-laguna.html` (3D) / `waterpolo-clasico.html` (duelo en línea), `alvarez.html`, `patrocinadores.html`, landings SEO.
 - Datos en vivo: Firebase Realtime Database (compat 9.23 desde cdnjs) + Firebase Auth (Google).
 - Fotos: Cloudinary (`CONFIG.cloudName`, preset sin firma `CONFIG.uploadPreset`).
 - Coach/admin = `CONFIG.coach`; los botones de admin solo se muestran a esa cuenta.
