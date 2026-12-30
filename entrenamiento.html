@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<!--
+  LAGUNA SWIM · Entrenamiento en seco oficial
+  Un solo archivo: HTML + CSS + JavaScript, sin librerías.
+
+  CÓMO PONERLO EN LAGUNASWIM.NET
+  a) Como subpágina (recomendado): sube este archivo a la raíz del sitio con el nombre
+     entrenamiento.html. GitHub Pages lo abre solo en https://lagunaswim.net/entrenamiento
+  b) Dentro de una página que ya existe: pega esto donde quieras que aparezca.
+
+     <iframe id="ls-seco" src="/entrenamiento.html" title="Entrenamiento en seco"
+             style="width:100%;border:0;min-height:800px" scrolling="no"></iframe>
+     <script>
+       addEventListener('message', function (e) {
+         var f = document.getElementById('ls-seco');
+         if (e.source === f.contentWindow && e.data && e.data.height > 0) f.style.height = Math.ceil(e.data.height) + 'px';
+       });
+     </script>
+
+  CÓMO CAMBIAR PATROCINADORES: busca "SPONSORS" en este archivo y llena los datos entre comillas.
+-->
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrenamiento en seco Laguna Swim</title>
+<meta name="claude:search" content="Plan semanal de entrenamiento en seco (dryland) para nadadores de Laguna Swim. El nadador llena su perfil y recibe calentamiento, bloque principal y enfriamiento para cada día, marca sus ejercicios y ve su avance. Portada con un lago entre montañas en azul marino, estilo sobrio.">
+<meta name="description" content="Plan de fuerza, estabilidad y movilidad para nadadores de Laguna Swim: rutina diaria en tierra según edad, nivel y objetivo.">
+<link rel="canonical" href="https://lagunaswim.net/entrenamiento">
+<meta name="theme-color" content="#0b1d2e">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+:root{--marino:#0b1d2e;--tinta:#12283c;--gris:#566a7b;--linea:#dfe6ec;--hielo:#a9d3ee}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:var(--marino)}
+body{color-scheme:light;background:#fff;color:var(--tinta);font:16px/1.6 Inter,-apple-system,system-ui,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.b{padding:clamp(56px,9vw,96px) max(24px,calc(50vw - 340px))}
+h1,h2,h3{font-family:Marcellus,'Palatino Linotype',Palatino,Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(30px,6vw,40px)}h3{font-size:25px}
+a{color:inherit}[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid #2f7fb5;outline-offset:3px}
+.btn{min-height:54px;padding:0 34px;border:0;border-radius:2px;background:var(--marino);color:#fff;font-weight:500;cursor:pointer}
+.liga{min-height:44px;padding:0;border:0;background:none;color:var(--gris);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+/* Colores de los dibujos de ejercicios */
+.dib{--n:#12283c;--l:#9db3c4;--z:#3a94cf;--s:#d9e8f3;--p:#bfd3e2;--f:#fff;display:block;width:100%;height:auto;margin:4px 0 20px}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= CABECERA: una foto, la sesión de hoy y un botón ================= -->
+<style>
+header{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:120px;min-height:clamp(600px,150vw,720px);padding:28px max(24px,calc(50vw - 340px)) 34px;color:#fff;background:linear-gradient(rgba(11,29,46,.5),rgba(11,29,46,.04) 34%,rgba(11,29,46,.62) 66%,#0b1d2e 94%),url(data:image/webp;base64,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) 50% 0/cover #0b1d2e}
+.marca{text-decoration:none;display:flex;align-items:center;gap:16px}.marca img{width:58px;height:auto}
+h1{font-size:clamp(25px,6.6vw,34px);letter-spacing:.04em}.marca p{font-size:15px;margin-top:3px}
+#dt{font-size:clamp(40px,11vw,64px);line-height:1.04}#dc{margin-bottom:10px}#ds{margin-top:14px;color:#dbe8f2}
+header .btn{display:block;margin-top:28px;background:#fff;color:var(--marino)}header .sec{margin-top:12px;background:rgba(11,29,46,.35);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+#dias7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:44px}
+#dias7 button{display:grid;justify-items:center;gap:2px;padding:12px 0 14px;border:0;border-top:1px solid rgba(255,255,255,.28);background:none;color:#c3d3e0;cursor:pointer;font-size:14px}
+#dias7 b{font-weight:400;font-size:19px;color:#fff}#dias7 .off b{color:#8fa5b7}
+#dias7 [aria-pressed=true]{border-top:3px solid #fff;padding-top:10px;color:#fff}#dias7 [aria-pressed=true] b{font-weight:600}
+#dias7 i{width:7px;height:7px;margin-top:4px;border-radius:50%}#dias7 .plan i{border:1px solid var(--hielo)}#dias7 .hecho i{background:var(--hielo)}
+#dias7 :focus-visible{outline-color:#fff;outline-offset:-3px}
+</style>
+<header>
+  <a class="marca" href="https://lagunaswim.net/" target="_top" aria-label="Volver a lagunaswim.net"><img src="data:image/webp;base64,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" width="150" height="120" alt=""><div><h1>LAGUNA SWIM</h1><p>Entrenamiento en seco oficial</p></div></a>
+  <div>
+    <p id="dc"></p><h2 id="dt"></h2><p id="ds"></p>
+    <button type="button" class="btn" id="ir"></button>
+    <button type="button" class="btn sec" id="nadar">Antes de nadar: 10 minutos</button>
+    <div id="dias7" role="group" aria-label="Elige el día"></div>
+  </div>
+</header>
+
+<!-- ================= ANTES DE NADAR: calentamiento guiado de 10 minutos =================
+     Enlace directo para WhatsApp o un código QR en la alberca: entrenamiento#nadar -->
+<style>
+#nad{display:none;background:var(--marino);color:#fff;min-height:720px}.nad>*{display:none!important}.nad>#nad{display:block!important}
+#nad p{color:#c3d3e0}#nad .liga{color:#c3d3e0}#nad .btn{background:#fff;color:var(--marino)}#nad :focus-visible{outline-color:#fff}
+#nad ol{padding-left:22px;margin:22px 0 32px}#nad li{padding:3px 0 3px 6px}
+#nad .tr{margin:18px 0 28px}#seg7{font:400 clamp(84px,25vw,120px)/1 Marcellus,Georgia,serif;font-variant-numeric:tabular-nums;margin:14px 0 6px}
+#nad .dib{--n:#fff;--l:#6c8aa3;--z:#8cc8ee;--s:#1d3a55;--p:#3c5a75;--f:#0b1d2e;height:150px;width:auto;max-width:100%!important;margin-top:24px}
+#nad .fila{margin-top:24px;align-items:center}
+</style>
+<section id="nad" class="b" tabindex="-1" style="outline:0" aria-label="Calentamiento antes de nadar"></section>
+
+<!-- ================= PATROCINADOR 1: banner superior ================= -->
+<style>
+.sp{border-bottom:1px solid var(--linea)}
+.sp a{display:flex;align-items:center;justify-content:center;gap:4px 18px;flex-wrap:wrap;min-height:88px;padding:16px 24px;text-decoration:none;text-align:center;color:var(--gris)}
+.sp img{display:block;max-height:56px;max-width:min(240px,70vw);object-fit:contain}
+.sp small{font-size:14px}.sp.on a{flex-direction:column;gap:6px;padding-block:24px}.sp.on img{max-height:84px}.sp strong{font:400 22px Marcellus,Georgia,serif;color:var(--tinta)}
+.sp u{font-size:15px;text-decoration-thickness:1px;text-underline-offset:5px;color:var(--tinta)}
+#sponsor-4{border:0}
+</style>
+<aside id="sponsor-1" class="sp" aria-label="Patrocinador 1"></aside>
+
+<!-- ================= PERFIL ================= -->
+<style>
+#resumen{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px max(24px,calc(50vw - 340px));border-bottom:1px solid var(--linea)}
+#resumen p{color:var(--gris);font-size:15px}#resumen strong{font-weight:600;color:var(--tinta);font-size:17px}
+form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 24px;margin-top:36px}form>*{grid-column:span 6}form .m{grid-column:span 3}
+form label,legend{font-size:15px;color:var(--gris)}
+form input:not([type=checkbox]),select,#q{display:block;width:100%;height:46px;padding:0;border:0;border-bottom:1px solid #8a9aa8;border-radius:0;background:transparent;color:var(--tinta);font-size:18px}
+select{text-overflow:ellipsis}form :is(input,select):focus,#q:focus{outline:0;border-bottom:2px solid var(--marino)}
+fieldset{border:0;padding:0}legend{padding:0}.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.dias label{position:relative;display:grid;place-items:center;height:46px;border:1px solid #c3ced7;border-radius:2px;color:var(--tinta);cursor:pointer}
+.dias input{position:absolute;opacity:0;inset:0}.dias label:has(:checked){background:var(--marino);border-color:var(--marino);color:#fff}
+.dias label:has(:focus-visible){outline:2px solid #2f7fb5;outline-offset:2px}
+.chk{display:flex;gap:14px;align-items:center;min-height:44px;color:var(--tinta)!important;cursor:pointer}
+#err{color:#a3271c}.nota{font-size:14px;color:var(--gris)}.fila{display:flex;flex-wrap:wrap;gap:8px 26px}
+.chk input,.ej>input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:1px solid #7d8f9e;border-radius:50%;cursor:pointer;background:50%/16px no-repeat}
+.chk input:checked,.ej>input:checked{border-color:var(--marino);background-color:var(--marino);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='M3 8.5l3.2 3L13 4.8'/%3E%3C/svg%3E")}
+</style>
+<div id="resumen" hidden></div>
+<section id="alta" class="b" hidden>
+  <h2 id="ta"></h2>
+  <form id="f" novalidate>
+          <label >Nombre<input id="nombre" autocomplete="given-name" maxlength="40"></label>
+          <label class="m">Edad<input id="edad" type="number" inputmode="numeric" min="5" max="99"></label>
+          <label class="m">Peso (kg)<input id="peso" type="number" inputmode="decimal" min="15" max="200" step="0.5"></label>
+          <label>Objetivo principal<select id="objetivo"><option value="resistencia">Resistencia muscular</option><option value="fuerza">Fuerza general</option><option value="potencia">Potencia</option><option value="prevencion">Prevención de lesiones</option></select></label>
+          <label>Nivel<select id="nivel"><option value="1">Novato, voy empezando</option><option value="2">Intermedio, entreno cada semana</option><option value="3">Avanzado, más de un año constante</option></select></label>
+          <fieldset><legend>Días disponibles</legend><div class="dias" id="dias"></div></fieldset>
+          <label class="chk"><input type="checkbox" id="pesas">Tengo pesas en casa o gimnasio el fin de semana</label>
+          <label class="chk"><input type="checkbox" id="tapete">Tengo tapete y quiero incluir yoga</label>
+          <p id="err" role="alert" hidden></p>
+          <div class="fila"><button class="btn">Guardar y ver mi plan</button><button type="button" class="liga" id="cancelar" hidden>Cancelar</button></div>
+          <p class="nota">Tus datos se guardan solo en este dispositivo. Laguna Swim no los recibe.</p>
+        </form>
+</section>
+
+<!-- ================= PATROCINADOR 2: entre el perfil y el plan ================= -->
+<aside id="sponsor-2" class="sp" aria-label="Patrocinador 2"></aside>
+
+<!-- ================= SESIÓN DEL DÍA ================= -->
+<style>
+.bl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}.bl:not(:first-child){margin-top:60px}
+.bl span{color:var(--gris);font-size:15px}#nec{margin-bottom:44px;padding-bottom:24px;border-bottom:1px solid var(--linea)}#nec p{margin-top:8px}#kit::first-letter{text-transform:uppercase}#av{margin-bottom:44px;color:var(--gris)}
+.ej{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 18px;align-items:start;border-bottom:1px solid var(--linea)}.ej>input{margin-top:19px}
+.ej summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;line-height:1.35}
+.ej summary b{font-weight:500;font-size:17px}.ej summary span{flex:none;color:var(--gris);font-variant-numeric:tabular-nums}
+.ej.ok summary b{color:#8494a1}.ej details>div{padding-bottom:26px}
+.ej ol,#lista ol{padding-left:20px;margin:12px 0}.ej li,#lista li{padding-left:4px;margin-bottom:5px}.dat{color:var(--gris);font-size:15px}
+.ac{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:6px}.ac .on{color:var(--tinta);font-weight:600;text-decoration:none}
+#lf{display:block;width:100%;margin-top:0}#enf .btn{width:100%;margin-top:44px}#enf .btn.si{background:#fff;color:var(--marino);box-shadow:inset 0 0 0 1px var(--marino)}
+</style>
+<section id="sesion" class="b" tabindex="-1" style="outline:0"><div id="nec"><h3>Ten a la mano</h3><p id="kit"></p></div><p id="av"></p><div id="cuerpo"></div></section>
+
+<!-- ================= PATROCINADOR 3: entre el bloque principal y el enfriamiento ================= -->
+<aside id="sponsor-3" class="sp" style="border-top:1px solid var(--linea)" aria-label="Patrocinador 3"></aside>
+
+<section id="enf" class="b"><div id="cenf"></div><button type="button" class="btn" id="fin" aria-pressed="false"></button></section>
+
+<!-- ================= PROGRESO ================= -->
+<style>
+#prog{background:var(--marino);color:#fff}#prog p{color:#c3d3e0;margin-top:14px}
+.tr{display:flex;gap:6px;margin-top:30px}.tr i{flex:1;height:3px;background:rgba(255,255,255,.22)}.tr i.si{background:var(--hielo)}
+</style>
+<section id="prog" class="b"><h2 id="num"></h2><div class="tr" id="tr"></div><p id="ptxt"></p></section>
+
+<!-- ================= SEGURIDAD Y BIBLIOTECA ================= -->
+<style>
+.pl{border-bottom:1px solid var(--linea)}.pl>summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0}.pl>summary::after{content:'+';font:300 28px/1 Inter,sans-serif;color:var(--gris)}.pl[open]>summary::after{content:'\2212'}
+.pl>div{padding-bottom:34px}.pl ul{padding-left:20px}.pl li{margin-bottom:10px}
+.flt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:18px 0 10px}.flt :is(#q,select){font-size:16px}
+#lista details{border-bottom:1px solid var(--linea)}#lista summary{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:500}#lista summary span{flex:none;color:var(--gris);font-weight:400;font-size:15px}#lista details>div{padding-bottom:18px}
+footer{background:var(--marino);color:#a8bac9;font-size:14px;overflow-wrap:anywhere}footer p{margin-bottom:12px}footer .f{font:400 21px Marcellus,Georgia,serif;color:#fff}footer .liga{color:#a8bac9}
+</style>
+<section class="b">
+  <h2>Cuida tu cuerpo</h2>
+  <p style="margin:16px 0 34px">Calienta siempre, ten agua a la mano y adapta cada ejercicio a tu condición. Si algo duele, detente y avísale a tu coach.</p>
+  <details class="pl" style="border-top:1px solid var(--linea)"><summary><h3>Guía de seguridad</h3></summary><div><ul>
+    <li>La molestia del músculo que trabaja es normal; el dolor en una articulación no.</li>
+    <li>RPE es qué tan pesado lo sientes del 1 al 10. En RPE 7 terminas la serie y todavía podrías hacer unas tres repeticiones más.</li>
+    <li>Revisa la liga antes de usarla y fíjala en algo que no se mueva. Salta la cuerda en piso seco, lejos de la orilla de la alberca.</li>
+    <li>Haz el yoga sobre un tapete antiderrapante, descalzo y sin prisa. Sin tapete, mejor quédate con los estiramientos.</li>
+    <li>Menores de 16: primero la técnica, y las pesas siempre con un adulto o coach presente.</li>
+    <li>Este plan es una guía general. Si tienes una lesión, una enfermedad o estás embarazada, consulta a tu médico antes de empezar.</li></ul></div></details>
+  <details class="pl"><summary><h3>Todos los ejercicios</h3></summary><div>
+    <p class="nota">Pelota, barra, polea y máquina son de consulta para quien va a gimnasio; no salen en la rutina.</p>
+    <div class="flt"><input id="q" type="search" aria-label="Buscar ejercicio" placeholder="Buscar"><select id="eq" aria-label="Material"></select></div>
+    <div id="lista"></div><button id="mas" type="button" class="liga">Ver más</button></div></details>
+</section>
+
+<!-- ================= PATROCINADOR 4: banner inferior ================= -->
+<aside id="sponsor-4" class="sp" style="border-top:1px solid var(--linea)" aria-label="Patrocinador 4"></aside>
+
+<footer class="b">
+  <p class="f">Fuertes y Valientes · Josué 1:9</p>
+  <p>Laguna Swim International, Torreón, Coahuila</p>
+  <p><a href="https://lagunaswim.net/" target="_top">Volver a lagunaswim.net</a></p>
+  <p>Ejercicios basados en openGym (código abierto) - <a href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noopener">https://github.com/DuarteSantos8/openGym</a></p>
+  <button type="button" class="liga" id="borrar">Borrar mis datos de este dispositivo</button>
+</footer>
+
+<script>
+/* =====================================================================
+   PATROCINADORES: edita solo lo que va entre comillas.
+   nombre:  nombre de la marca (con eso basta para que salga)
+   detalle: una línea corta debajo del nombre (opcional)
+   imagen:  dirección del logo, por ejemplo 'https://lagunaswim.net/img/mi-marca.png' ('' si no hay)
+   url:     a dónde lleva el clic ('https://...')
+   alt:     descripción corta del logo
+   hasta:   último día que sale, 'aaaa-mm-dd' (opcional; después se quita solo)
+   Un espacio puede llevar uno solo, sponsor2: MARCA, o varios que se turnan cada día,
+   sponsor1: [MARCA, OTRA, LIBRE]. LIBRE muestra la invitación a patrocinar.
+   ===================================================================== */
+var LIBRE = { nombre: '', imagen: '', url: '', alt: '' };
+var COPA = {
+  nombre: '1ª Copa Laguna Swim de Aguas Abiertas',
+  detalle: '30 de mayo de 2027, Presa Francisco Zarco',
+  imagen: 'https://lagunaswim.net/img/copa-badge.webp',
+  url: 'https://lagunaswim.net/copa.html',
+  alt: 'Copa Laguna Swim de Aguas Abiertas',
+  hasta: '2027-05-30'
+};
+var SPONSORS = {
+  sponsor1: [COPA, LIBRE],  // banner superior: un día la Copa, al otro la invitación
+  sponsor2: LIBRE,          // junto al perfil
+  sponsor3: [LIBRE, COPA],  // antes del enfriamiento: al revés que el superior
+  sponsor4: LIBRE           // banner inferior
+};
+var CONTACTO_PATROCINIO = 'https://wa.me/528713164850?text=Hola%20Coach%20Checo%2C%20me%20interesa%20ser%20patrocinador%20de%20Laguna%20Swim';
+</script>
+
+<!-- Selección de ejercicios de openGym (id original del catálogo), con texto propio en español.
+     La primera fila son los nombres de los campos. Extra: g = grupo, nv = nivel mínimo, t = r (repeticiones) o s (segundos), l = lados,
+     p = dibujo, imp = tiene impacto, f = carga inicial por mancuerna o kettlebell como fracción del peso corporal -->
+<script type="application/json" id="datos">[
+["id","name","bodyPart","equipment","target","secondaryMuscles","category","description","instructions","g","nv","t","l","imp","f","p"],
+["2612","Saltar la cuerda","Cuerpo completo","Cuerda","Corazón y pulmones",["Pantorrillas","Cuádriceps","Isquiotibiales"],"Cardio","Sube el pulso y despierta tobillos para la patada y la salida.",["Codos pegados al cuerpo y gira la cuerda con las muñecas.","Salta bajito, cayendo en la punta de los pies.","Mantén un ritmo que te deje hablar."],"cardio",1,"s",1,1,0,"0,52,90 9,58 7,58 1,9 -3,9 R"],
+["3676","Cuerda alternando pies","Cuerpo completo","Cuerda","Corazón y pulmones",["Pantorrillas","Cuádriceps","Hombro anterior"],"Cardio","Ritmo y coordinación con menos impacto que el salto a dos pies.",["Gira la cuerda y pisa con un pie a la vez, como trotando en tu lugar.","Rodillas suaves y mirada al frente.","Conserva el mismo ritmo todo el tiempo."],"cardio",1,"s",1,1,0,"0,50,88 9,58 7,58 14,22 -2,4 R"],
+["3675","Cuerda de lado a lado","Cuerpo completo","Cuerda","Corazón y pulmones",["Pantorrillas","Hombro anterior","Cuádriceps"],"Cardio","Agilidad de tobillo y control del cuerpo al empujar.",["Salta con los pies juntos de un lado al otro de una línea.","Saltos cortos, sin separar las rodillas.","Cae suave y en silencio."],"cardio",2,"s",1,1,0,"-7,50,90 -27,56 13,56 -14,6 -8,6 f R/7,50,90 -13,56 27,56 8,6 14,6 f R"],
+["3094","Saltos de tijera","Cuerpo completo","Peso corporal","Corazón y pulmones",["Pantorrillas","Hombro anterior","Glúteos"],"Cardio","Calienta hombros y piernas al mismo tiempo, sin material.",["De pie, pies juntos y brazos a los lados.","Salta abriendo piernas y subiendo los brazos sobre la cabeza.","Regresa con otro salto, cayendo suave."],"cardio",1,"s",1,1,0,"0,46,90 -9,50 9,50 -4,2 4,2 f/0,47,90 -14,101 14,101 -20,7 20,7 f"],
+["6014","Marcha con elevación de brazos","Cuerpo completo","Peso corporal","Corazón y pulmones",["Hombro anterior","Cuádriceps","Pantorrillas"],"Cardio","Calentamiento sin saltos que ya abre los hombros.",["Marcha en tu lugar con pasos firmes.","Sube los brazos por encima de la cabeza a cada paso.","Respira parejo y ve subiendo el ritmo."],"cardio",1,"s",1,0,0,"0,46,90 2,49 -2,49 1,2 -1,2/0,46,90 5,103 1,103 15,23 0,2"],
+["3905","Círculos de brazos","Hombros","Peso corporal","Hombro",["Manguito rotador","Trapecio","Espalda alta"],"Movilidad","Prepara el hombro para la brazada.",["Brazos abiertos a la altura del hombro.","Haz círculos chicos y ve creciéndolos.","A la mitad cambia de dirección."],"mov",1,"s",1,0,0,"0,46,90 -33,76 33,76 -4,2 4,2 f a-33,76,9 a33,76,9"],
+["4580","Gato y vaca","Espalda","Peso corporal","Movilidad de columna",["Core","Hombro anterior"],"Yoga","Suelta la columna para la ondulación de mariposa y delfín.",["En cuatro apoyos, manos bajo hombros y rodillas bajo cadera.","Redondea la espalda al sacar el aire.","Arquéala suave al tomar aire."],"mov",1,"s",1,0,0,"0,24,10 30,2 28,2 -22,2 -22,2 q9 h-55/0,24,10 30,2 28,2 -22,2 -22,2 q-7 h55"],
+["8052","Rotación torácica de rodillas","Espalda","Peso corporal","Movilidad de columna",["Oblicuos","Espalda alta","Hombro anterior"],"Movilidad","Mejora el rolido en crol y dorso.",["En cuatro apoyos, pon una mano detrás de la cabeza.","Lleva el codo hacia el brazo de apoyo.","Ábrelo hacia el techo siguiéndolo con la mirada."],"mov",1,"s",2,0,0,"0,24,10 37,31 28,2 -22,2 -22,2/0,24,10 37,31 28,2 -22,2 -22,2 e h40"],
+["1471","Oruga","Core","Peso corporal","Abdomen",["Hombro anterior","Isquiotibiales"],"Calistenia","Activa core y hombros y estira la parte de atrás de las piernas.",["De pie, baja las manos al piso con las rodillas suaves.","Camina con las manos hasta quedar en plancha.","Camina de regreso y ponte de pie."],"mov",1,"s",1,0,0,"0,45,-60 24,2 22,2 0,2 -2,2 h-75/0,21,18 29,2 27,2 -42,7 -42,7"],
+["1368","Círculos de tobillo","Pantorrillas","Peso corporal","Pantorrillas",["Tobillos"],"Movilidad","Un tobillo flexible da mejor patada.",["Sentado, con las piernas estiradas al frente.","Dibuja círculos grandes y lentos con el pie.","Cambia de dirección a la mitad."],"mov",1,"s",2,0,0,"0,6,95 -13,3 -13,3 42,8 43,5 a46,13,10"],
+["2945","Deslizamiento de escápulas en pared","Espalda","Peso corporal","Serrato",["Trapecio","Romboides","Hombro anterior"],"Movilidad","Enseña al omóplato a moverse bien cuando estiras el brazo.",["Espalda pegada a la pared y codos doblados.","Desliza los brazos hacia arriba sin despegarlos.","Baja juntando los omóplatos."],"mov",1,"s",1,0,0,"0,46,90 -20,92 20,92 -4,2 4,2 f w/0,46,90 -14,102 14,102 -4,2 4,2 f w"],
+["1346","Estiramiento de dorsales de rodillas","Espalda","Peso corporal","Dorsales",["Hombro anterior","Tríceps"],"Estiramiento","Relaja el dorsal, el músculo que más jala en el agua.",["De rodillas, sube los brazos sobre la cabeza.","Inclínate hacia un lado hasta sentir el costado.","Respira lento y no rebotes."],"est",1,"s",2,0,0,"0,24,68 26,77 30,74 -6,2 6,2 f n"],
+["0945","Postura del niño","Espalda","Peso corporal","Dorsales",["Espalda baja","Glúteos","Hombro anterior"],"Estiramiento","Descansa espalda y hombros al terminar.",["Siéntate sobre los talones con las rodillas abiertas.","Estira los brazos al frente y baja el pecho.","Respira profundo por la nariz."],"est",1,"s",1,0,0,"-2,14,-10 54,3 52,3 -4,4 -5,4 h-14"],
+["1980","Hombro cruzado al pecho","Hombros","Peso corporal","Hombro anterior",["Hombro posterior","Espalda alta"],"Estiramiento","Suelta la parte posterior del hombro después de jalar.",["Cruza un brazo estirado frente al pecho.","Acércalo con el otro brazo, sin jalar el codo.","Hombro abajo, lejos de la oreja."],"est",1,"s",2,0,0,"0,46,90 21,73 3,80 -4,2 4,2 f"],
+["7553","Pecho en el marco de la puerta","Pecho","Peso corporal","Pecho",["Hombro anterior","Pecho alto","Bíceps"],"Estiramiento","Compensa los hombros echados al frente por tanta brazada.",["Apoya los antebrazos en el marco con codos a 90 grados.","Da un paso corto al frente.","Detente donde sientas estirar, nunca donde duela."],"est",1,"s",1,0,0,"0,45,84 15,88 15,88 12,2 -14,3 W18"],
+["1406","Isquiotibiales acostado","Piernas","Peso corporal","Isquiotibiales",["Pantorrillas","Glúteos","Espalda baja"],"Estiramiento","Libera la parte de atrás del muslo para salidas y vueltas.",["Boca arriba, sube una pierna estirada.","Tómala por detrás del muslo.","Acércala suave sin despegar la cadera."],"est",1,"s",2,0,0,"0,5,180 -4,18 -4,18 -12,47 44,5"],
+["1053","Flexor de cadera de rodillas","Piernas","Peso corporal","Flexores de cadera",["Cuádriceps","Glúteos","Core"],"Estiramiento","Afloja la cadera después de mucha patada.",["Una rodilla en el piso y el otro pie al frente.","Aprieta el glúteo de la pierna de atrás.","Lleva la cadera al frente sin arquear la espalda."],"est",1,"s",2,0,0,"0,24,92 14,30 12,30 22,2 -28,2"],
+["4510","Pantorrilla en la pared","Pantorrillas","Peso corporal","Pantorrillas",["Sóleo","Tobillos"],"Estiramiento","Ayuda a prevenir calambres.",["Manos en la pared y una pierna atrás.","Talón de atrás pegado al piso.","Inclínate al frente hasta sentir la pantorrilla."],"est",1,"s",2,0,0,"0,42,70 31,68 31,66 10,2 -22,4 W34"],
+["1246","Posición hueca","Core","Peso corporal","Abdomen",["Abdomen bajo","Flexores de cadera","Core"],"Isométrico","Es la línea de cuerpo que buscas al salir de la pared.",["Boca arriba, brazos sobre la cabeza y piernas estiradas.","Pega la espalda baja al piso.","Despega hombros y pies"," si se arquea la espalda, sube más las piernas."],"core1",2,"s",1,0,0,"0,5,165 -56,20 -55,18 43,15 43,13 p"],
+["0276","Bicho muerto","Core","Peso corporal","Abdomen",["Flexores de cadera","Espalda baja"],"Calistenia","Mantiene firme el centro mientras brazos y piernas se mueven, como al nadar.",["Boca arriba, brazos al techo y rodillas a 90 grados.","Baja brazo y pierna contrarios sin despegar la espalda baja.","Regresa y cambia de lado."],"core1",1,"r",2,0,0,"0,5,180 -30,33 -29,33 23,27 21,27/0,5,180 -30,33 -57,9 43,9 21,27"],
+["0463","Plancha frontal","Core","Peso corporal","Abdomen",["Core","Hombro anterior","Glúteos"],"Isométrico","Evita que la cadera se hunda en el agua.",["Antebrazos en el piso, codos bajo los hombros.","Línea recta de cabeza a talones.","Aprieta abdomen y glúteos, y respira."],"core1",1,"s",1,0,0,"0,12,7 43,3 42,3 -44,7 -44,7"],
+["0459","Patada de flecha boca arriba","Piernas","Peso corporal","Abdomen",["Glúteos","Flexores de cadera","Abdomen bajo"],"Calistenia","Lleva la patada de crol y dorso al piso.",["Boca arriba, piernas estiradas y puntas largas.","Patea corto y rápido desde la cadera.","Espalda baja siempre pegada al piso."],"core1",1,"s",1,0,0,"0,5,180 -2,3 -2,3 41,20 43,7 p"],
+["3699","Toque de hombros en plancha","Core","Peso corporal","Abdomen",["Hombro anterior","Tríceps"],"Calistenia","Enseña a jalar con un brazo sin que el cuerpo se tuerza.",["Plancha con manos bajo los hombros y pies abiertos.","Toca el hombro contrario con una mano.","La cadera no se balancea."],"core2",1,"r",2,0,0,"0,21,18 29,2 27,2 -42,7 -42,7/0,21,18 34,25 27,2 -42,7 -42,7"],
+["0687","Giro ruso","Core","Peso corporal","Oblicuos",["Abdomen"],"Fuerza","Fuerza de rotación para el rolido.",["Sentado, rodillas dobladas y tronco un poco atrás.","Gira el pecho de un lado al otro.","Espalda larga y movimiento controlado."],"core2",1,"r",2,0,0,"0,6,115 12,24 12,24 34,4 32,4/0,6,118 -20,14 -20,14 34,4 32,4"],
+["0715","Plancha lateral","Core","Peso corporal","Oblicuos",["Abdomen","Glúteos","Hombro anterior"],"Isométrico","Mantiene el cuerpo alineado cuando respiras de lado.",["De lado, codo bajo el hombro y piernas estiradas.","Sube la cadera hasta quedar en línea.","No dejes caer el hombro hacia la oreja."],"core2",2,"s",2,0,0,"0,13,12 29,3 29,48 -43,4 -43,4 s p"],
+["2899","Plancha lateral con rodillas","Core","Peso corporal","Oblicuos",["Abdomen","Hombro anterior","Glúteos"],"Isométrico","Versión para empezar a fortalecer el costado.",["De lado, rodillas dobladas y codo bajo el hombro.","Sube la cadera apoyado en la rodilla.","Mantén cuello y espalda en línea."],"core2",1,"s",2,0,0,"0,11,15 29,3 29,48 -20,3 -20,3 s n"],
+["0630","Escaladores","Cardio","Peso corporal","Corazón y pulmones",["Core","Hombro posterior","Tríceps"],"Calistenia","Core y pulso arriba, como el final de una serie.",["Plancha con manos bajo los hombros.","Lleva una rodilla al pecho y cambia.","Cadera baja y hombros firmes."],"core2",2,"s",1,0,0,"0,21,18 29,2 27,2 -42,7 -42,7/0,21,18 29,2 27,2 -7,9 -42,7"],
+["0979","Press Pallof con liga","Core","Liga","Abdomen",["Oblicuos","Glúteos"],"Isométrico","Entrena al tronco a no torcerse durante la jalada.",["Liga fija a la altura de la cintura"," párate de lado.","Lleva las manos del pecho al frente.","Resiste el giro un segundo y regresa."],"core2",1,"r",2,0,0,"0,46,90 8,66 8,66 6,2 -6,2 l-30,88/0,46,90 28,72 28,72 6,2 -6,2 l-30,88"],
+["1241","Pájaro y perro","Core","Peso corporal","Espalda baja",["Glúteos","Core","Hombro anterior"],"Calistenia","Coordina brazo y pierna contrarios, igual que en crol.",["En cuatro apoyos, espalda plana.","Estira brazo y pierna contrarios hasta quedar en línea.","Pausa de un segundo y cambia."],"lumbar",1,"r",2,0,0,"0,24,10 30,2 28,2 -22,2 -22,2/0,24,10 57,34 28,2 -22,2 -43,30"],
+["4702","Superman alterno","Espalda","Peso corporal","Espalda baja",["Glúteos","Hombro posterior","Isquiotibiales"],"Calistenia","Fortalece la espalda baja que sostiene tu posición en el agua.",["Boca abajo con brazos al frente.","Sube brazo y pierna contrarios unos centímetros.","Mira al piso y baja con control."],"lumbar",1,"r",2,0,0,"0,5,0 57,5 56,5 -44,5 -44,5 p/0,5,6 55,19 57,5 -44,5 -42,17 p"],
+["3227","Patada de nadador boca abajo","Espalda","Peso corporal","Espalda baja",["Glúteos","Isquiotibiales","Espalda alta"],"Calistenia","Patada de crol en tierra: glúteos y espalda baja.",["Boca abajo, muslos un poco despegados del piso.","Patea corto y rápido desde la cadera.","Cuello largo"," detente si molesta la espalda."],"lumbar",2,"s",1,0,0,"0,5,4 57,8 57,8 -41,18 -43,6 p"],
+["0662","Lagartija","Pecho","Peso corporal","Pecho",["Tríceps","Hombro anterior","Core"],"Calistenia","Fuerza de pecho y tríceps para terminar la brazada.",["Plancha con manos un poco más abiertas que los hombros.","Baja en bloque con los codos a 45 grados.","Empuja el piso hasta estirar los brazos."],"empuje",2,"r",1,0,0,"0,21,18 29,2 27,2 -42,7 -42,7/0,11,4 27,2 25,2 -42,7 -42,7"],
+["0493","Lagartija inclinada","Pecho","Peso corporal","Pecho",["Tríceps","Hombro anterior"],"Calistenia","El mismo empuje con menos carga; ideal para aprender.",["Manos en una banca o escalón firme.","Baja el pecho con el cuerpo recto.","Entre más alto el apoyo, más fácil."],"empuje",1,"r",1,0,0,"0,32,35 26,23 25,23 -36,7 -36,7 C20,44,21/5,23,21 26,23 25,23 -36,7 -36,7 C20,44,21"],
+["2921","Lagartija en pica","Hombros","Peso corporal","Hombro anterior",["Tríceps","Pecho alto","Core"],"Calistenia","Fuerza de hombro por encima de la cabeza.",["Desde plancha, sube la cadera formando una V invertida.","Baja la cabeza hacia el piso, entre las manos.","Empuja y mantén la cadera arriba."],"empuje",3,"r",1,0,0,"0,45,-46 34,2 32,2 -14,5 -16,5 h-60/3,43,-62 34,2 32,2 -14,5 -16,5 h-70"],
+["3780","Press de pecho con liga","Pecho","Liga","Pecho",["Tríceps","Hombro anterior","Pecho alto"],"Fuerza","Empuje de pie que además exige core.",["Liga fija detrás de ti a la altura del pecho.","Un pie adelante"," empuja al frente.","Regresa lento sin que la liga te jale."],"empuje",1,"r",1,0,0,"0,44,90 5,68 5,68 12,2 -12,3 l-44,72/0,44,88 28,74 28,74 12,2 -12,3 l-44,72"],
+["0930","Remo de pie con liga","Espalda","Liga","Espalda alta",["Dorsales","Romboides","Bíceps"],"Fuerza","Espalda fuerte para sostener el agarre.",["Liga fija a la altura del pecho.","Lleva los codos atrás, pegados al cuerpo.","Junta los omóplatos un segundo."],"jalon",1,"r",1,0,0,"0,45,90 28,73 28,73 6,2 -6,2 l62,72/0,45,92 6,62 6,62 6,2 -6,2 l62,72"],
+["4576","Jalón con brazos rectos","Espalda","Liga","Dorsales",["Tríceps","Core","Espalda alta"],"Fuerza","Es la fase de jalada de la brazada, en tierra.",["Liga fija arriba y brazos estirados al frente.","Baja las manos hasta los muslos sin doblar los codos.","Costillas abajo y regreso lento."],"jalon",1,"r",1,0,0,"0,45,80 24,92 24,92 6,2 -6,2 l58,104/0,45,80 10,48 10,48 6,2 -6,2 l58,104"],
+["0905","Jalón de rodillas con liga","Espalda","Liga","Dorsales",["Bíceps","Romboides","Core"],"Fuerza","Dorsales: el motor de los cuatro estilos.",["Liga fija arriba"," ponte de rodillas frente a ella.","Baja los codos hacia las costillas.","Pecho arriba, sin arquear la espalda."],"jalon",1,"r",1,0,0,"0,24,90 14,78 14,78 -22,2 -22,2 l34,100/0,24,92 10,60 10,60 -22,2 -22,2 l34,100"],
+["11648","Elevación en W boca abajo","Espalda","Peso corporal","Espalda alta",["Hombro posterior","Romboides","Trapecio"],"Calistenia","Espalda alta firme sin necesitar material.",["Boca abajo, codos doblados formando una W.","Despega brazos y manos juntando los omóplatos.","Pausa de un segundo y baja lento."],"jalon",1,"r",1,0,0,"0,46,90 -20,92 20,92 -5,3 5,3 f t/0,5,8 41,20 40,20 -44,5 -44,5 p"],
+["5822","Elevación en Y boca abajo","Espalda","Peso corporal","Espalda alta",["Hombro posterior","Trapecio","Espalda baja"],"Calistenia","Trapecio inferior: sostiene el hombro al entrar la mano al agua.",["Boca abajo, brazos arriba formando una Y.","Sube los brazos con los pulgares al techo.","Hombros lejos de las orejas."],"escapula",1,"r",1,0,0,"0,46,90 -17,101 17,101 -5,3 5,3 f t/0,5,6 55,20 54,19 -44,5 -44,5 p"],
+["1503","Separar la liga al frente","Espalda","Liga","Espalda alta",["Hombro posterior","Romboides","Trapecio"],"Fuerza","Corrige los hombros caídos al frente.",["Liga al frente, a la altura del hombro.","Ábrela con brazos estirados hasta el pecho.","Regresa despacio, sin encoger los hombros."],"escapula",1,"r",1,0,0,"0,46,90 -7,66 7,66 -4,2 4,2 f s H/0,46,90 -33,76 33,76 -4,2 4,2 f H"],
+["5607","Jalón a la cara con liga","Hombros","Liga","Hombro posterior",["Manguito rotador","Espalda alta"],"Fuerza","De lo mejor para cuidar el hombro del nadador.",["Liga fija a la altura de la cabeza.","Jala hacia la cara con los codos altos.","Termina con las manos junto a las orejas."],"escapula",1,"r",1,0,0,"0,45,90 28,80 28,80 6,2 -6,2 l62,86/0,45,92 9,86 9,86 6,2 -6,2 E l62,86"],
+["3021","Lagartija escapular","Pecho","Peso corporal","Serrato",["Tríceps","Hombro anterior"],"Calistenia","Activa el serrato, clave en la entrada y el estirón.",["Plancha con los brazos estirados.","Deja que se junten los omóplatos sin doblar los codos.","Empuja el piso para separarlos."],"escapula",1,"r",1,0,0,"0,21,18 29,2 27,2 -42,7 -42,7 q-6/0,21,18 29,2 27,2 -42,7 -42,7 q6"],
+["3145","Lagartija plus","Pecho","Peso corporal","Pecho",["Tríceps","Hombro anterior"],"Calistenia","Empuje completo con cierre del serrato.",["Haz una lagartija normal.","Arriba, empuja un poco más para separar los omóplatos.","Baja con control y repite."],"escapula",2,"r",1,0,0,"0,11,4 27,2 25,2 -42,7 -42,7/0,21,18 29,2 27,2 -42,7 -42,7 q6"],
+["0921","Rotación externa con liga","Hombros","Liga","Hombro posterior",["Manguito rotador"],"Fuerza","Manguito rotador: el seguro de vida del hombro.",["Liga a la altura del codo"," párate de lado.","Codo a 90 grados y pegado al cuerpo.","Gira el antebrazo hacia afuera y regresa lento."],"manguito",1,"r",2,0,0,"0,46,90 -9,50 -4,62 -4,2 4,2 f L-46,62/0,46,90 -9,50 24,64 -4,2 4,2 f L-46,62"],
+["0924","Rotación interna con liga","Hombros","Liga","Hombro anterior",["Manguito rotador"],"Fuerza","Completa el equilibrio del manguito rotador.",["Liga a la altura del codo"," párate de lado.","Codo pegado y a 90 grados.","Lleva la mano hacia el ombligo y regresa lento."],"manguito",1,"r",2,0,0,"0,46,90 -9,50 24,64 -4,2 4,2 f L48,62/0,46,90 -9,50 -4,62 -4,2 4,2 f L48,62"],
+["10933","Rotación externa acostado de lado","Hombros","Peso corporal","Hombro posterior",["Manguito rotador"],"Prevención","Fortalece el manguito sin necesitar material.",["De lado, codo de arriba pegado a las costillas a 90 grados.","Gira el antebrazo hacia el techo.","Baja en tres segundos."],"manguito",1,"r",2,0,0,"0,7,2 16,9 52,4 -44,5 -44,5 s p h25/0,7,2 16,24 52,4 -44,5 -44,5 e p h25"],
+["3948","Sentadilla","Piernas","Peso corporal","Cuádriceps",["Glúteos","Isquiotibiales","Core"],"Calistenia","Base de la salida del banco y del empuje en la pared.",["Pies al ancho de los hombros.","Baja la cadera atrás con el pecho arriba.","Rodillas en línea con los pies"," sube empujando el piso."],"sentadilla",1,"r",1,0,0,"0,46,90 2,49 -2,49 1,2 -1,2/-12,22,62 29,52 29,52 3,2 1,2"],
+["1004","Sentadilla con liga","Piernas","Liga","Cuádriceps",["Glúteos","Isquiotibiales","Pantorrillas"],"Fuerza","Activa el glúteo y enseña a no cerrar las rodillas.",["Liga arriba de las rodillas y pies al ancho de los hombros.","Baja abriendo las rodillas contra la liga.","Sube sin que se junten."],"sentadilla",1,"r",1,0,0,"0,46,90 2,49 -2,49 1,2 -1,2 k/-12,22,62 29,52 29,52 3,2 1,2 k"],
+["1581","Desplante hacia atrás","Piernas","Peso corporal","Glúteos",["Cuádriceps","Isquiotibiales","Pantorrillas"],"Calistenia","Fuerza a una pierna, amable con la rodilla.",["De pie, da un paso largo hacia atrás.","Baja la rodilla casi al piso con el tronco alto.","Empuja con el pie de adelante para volver."],"zancada",1,"r",2,0,0,"0,46,90 2,49 -2,49 1,2 -1,2/0,25,90 6,48 4,48 20,2 -26,6"],
+["3928","Peso muerto a una pierna","Piernas","Peso corporal","Isquiotibiales",["Glúteos","Espalda baja","Core"],"Calistenia","Equilibrio y cadena posterior para la salida.",["Párate en un pie con la rodilla suave.","Inclina el tronco mientras la otra pierna va atrás.","Cadera cuadrada y espalda recta."],"zancada",2,"r",2,0,0,"0,46,90 2,49 -2,49 1,2 -1,2/0,46,4 30,20 28,20 1,2 -44,50 p"],
+["2471","Puente de glúteo","Piernas","Peso corporal","Glúteos",["Isquiotibiales","Core","Espalda baja"],"Calistenia","Glúteo que sube la cadera en el agua.",["Boca arriba, rodillas dobladas y pies en el piso.","Sube la cadera apretando glúteos.","Pausa arriba y baja lento."],"gluteo",1,"r",1,0,0,"0,5,180 -2,3 -2,3 24,2 22,2/0,20,212 2,3 2,3 25,2 23,2 h180"],
+["3561","Puente con marcha","Piernas","Peso corporal","Glúteos",["Isquiotibiales","Cuádriceps"],"Calistenia","Glúteo y core trabajando juntos.",["Sube al puente y quédate arriba.","Despega un pie llevando la rodilla al pecho.","La cadera no se cae al cambiar."],"gluteo",2,"r",2,0,0,"0,20,212 2,3 2,3 25,2 23,2 h180/0,20,212 2,3 2,3 20,40 23,2 h180"],
+["6607","Pasos laterales con liga","Piernas","Liga","Abductores",["Glúteos","Flexores de cadera"],"Fuerza","Cadera estable; ayuda a la patada de pecho.",["Liga arriba de las rodillas y rodillas suaves.","Da pasos cortos de lado con la liga tensa.","Tronco quieto y pies al frente."],"gluteo",1,"r",2,0,0,"0,41,90 -4,60 4,60 -8,2 8,2 f k/0,40,90 -4,60 4,60 -20,2 8,2 f k"],
+["1373","Elevación de talones","Pantorrillas","Peso corporal","Pantorrillas",["Tobillos","Pies"],"Calistenia","Tobillo fuerte para el último empuje en la pared.",["De pie, pies al ancho de los hombros.","Sube a las puntas lo más alto posible.","Pausa y baja en dos segundos."],"pantorrilla",1,"r",1,0,0,"0,46,90 2,49 -2,49 1,2 -1,2/0,53,90 2,56 -2,56 1,9 -1,9 u"],
+["0514","Sentadilla con salto","Piernas","Peso corporal","Cuádriceps",["Glúteos","Isquiotibiales","Pantorrillas"],"Pliometría","Potencia directa para el banco de salida.",["Baja a media sentadilla.","Salta lo más alto que puedas con brazos en flecha.","Cae suave y acomódate antes de repetir."],"salto",2,"r",1,1,0,"-12,24,58 -14,32 -14,32 3,2 1,2/0,62,90 4,118 2,118 0,18 -3,18 p"],
+["3095","Salto lateral a una pierna","Piernas","Peso corporal","Glúteos",["Cuádriceps","Flexores de cadera","Pantorrillas"],"Pliometría","Potencia y control de rodilla y cadera.",["Parado en una pierna, impúlsate de lado.","Cae en la otra y sostén un segundo.","Rodilla alineada con el pie."],"salto",2,"r",2,1,0,"-14,37,84 -28,48 6,56 -18,2 0,14 f/14,37,96 -6,56 28,48 0,14 18,2 f"],
+["2296","Rodar la pelota al frente","Core","Pelota","Abdomen",["Abdomen bajo","Core","Hombro anterior"],"Fuerza","Estira la línea de cuerpo con el abdomen firme.",["De rodillas, antebrazos sobre la pelota.","Rueda al frente sin arquear la espalda.","Regresa jalando con el abdomen."],"core1",2,"r",1,0,0,"0,26,62 36,32 35,32 -22,2 -22,2 O31,16,14/8,22,24 60,31 59,31 -22,2 -22,2 O52,16,14"],
+["5036","Flexión de piernas en pelota","Piernas","Pelota","Isquiotibiales",["Glúteos","Pantorrillas","Core"],"Fuerza","Isquiotibiales para salidas y vueltas.",["Boca arriba, talones sobre la pelota y cadera arriba.","Acerca la pelota doblando las rodillas.","Estira lento sin bajar la cadera."],"gluteo",2,"r",1,0,0,"0,17,207 1,3 1,3 42,27 42,27 h180 O41,12,12/0,20,212 2,3 2,3 22,27 21,27 h180 O22,12,12"],
+["1760","Sentadilla copa con mancuerna","Piernas","Mancuerna","Cuádriceps",["Glúteos","Isquiotibiales","Pantorrillas"],"Fuerza","Pierna fuerte para salida y vueltas.",["Mancuerna vertical pegada al pecho.","Baja con el pecho arriba y codos entre las rodillas.","Sube empujando todo el pie."],"sentadilla",1,"r",1,0,0.15,"0,46,90 9,65 9,65 1,2 -1,2 D/-12,22,66 11,42 11,42 3,2 1,2 D"],
+["0293","Remo inclinado con mancuernas","Espalda","Mancuerna","Espalda alta",["Bíceps","Antebrazos"],"Fuerza","Espalda para jalar más agua.",["Tronco inclinado, espalda recta y rodillas suaves.","Lleva las mancuernas hacia las costillas.","Baja lento sin redondear la espalda."],"jalon",1,"r",1,0,0.09,"-6,44,35 19,32 17,32 2,2 0,2 D/-6,44,35 9,48 8,48 2,2 0,2 D"],
+["2393","Remo a una mano con mancuerna","Espalda","Mancuerna","Espalda alta",["Dorsales","Romboides","Bíceps"],"Fuerza","Corrige diferencias entre un brazo y otro.",["Apoya una mano en banca o silla firme.","Jala el codo hacia la cadera.","Hombros nivelados, sin girar el tronco."],"jalon",1,"r",2,0,0.13,"-6,41,25 19,26 34,31 4,2 -14,3 d C27,48,29/-6,41,25 9,43 34,31 4,2 -14,3 d C27,48,29"],
+["4318","Pullover en el piso","Espalda","Mancuerna","Dorsales",["Pecho","Tríceps","Core"],"Fuerza","Dorsal en posición larga, como en el agarre.",["Boca arriba, mancuerna con las dos manos sobre el pecho.","Llévala atrás de la cabeza con codos suaves.","Regresa sin arquear la espalda."],"jalon",2,"r",1,0,0.08,"0,5,180 -30,33 -29,33 24,2 22,2 D/0,5,180 -56,11 -55,11 24,2 22,2 D"],
+["1459","Peso muerto rumano con mancuernas","Piernas","Mancuerna","Isquiotibiales",["Glúteos","Espalda baja"],"Fuerza","Cadena posterior para una salida explosiva.",["Mancuernas frente a los muslos.","Lleva la cadera atrás con la espalda recta.","Sube apretando glúteos."],"gluteo",2,"r",1,0,0.12,"0,46,90 5,48 4,48 1,2 -1,2 D/-10,44,20 17,25 16,25 2,2 0,2 D"],
+["0381","Desplante atrás con mancuernas","Piernas","Mancuerna","Glúteos",["Cuádriceps","Isquiotibiales","Pantorrillas"],"Fuerza","Fuerza a una pierna con carga.",["Una mancuerna en cada mano.","Paso atrás y baja con el tronco alto.","Empuja con el pie de adelante."],"zancada",1,"r",2,0,0.07,"0,46,90 2,48 -2,48 1,2 -1,2 D/0,25,90 2,27 -2,27 20,2 -26,6 D"],
+["2982","Press en el piso alterno","Pecho","Mancuerna","Pecho",["Tríceps","Hombro anterior","Pecho alto"],"Fuerza","Pecho y tríceps cuidando el hombro.",["Acostado en el piso, rodillas dobladas.","Empuja una mancuerna a la vez.","Baja hasta que el codo toque suave el piso."],"empuje",1,"r",2,0,0.09,"0,5,180 -30,33 -22,16 24,2 22,2 D/0,5,180 -22,16 -30,33 24,2 22,2 D"],
+["2487","Aperturas para hombro posterior","Hombros","Mancuerna","Hombro posterior",["Romboides","Espalda alta"],"Fuerza","Balance del hombro frente a tanta brazada.",["Tronco inclinado y espalda plana.","Abre los brazos con los codos suaves.","Poco peso y sin impulso."],"escapula",1,"r",1,0,0.03,"0,45,90 -7,30 7,30 -6,2 6,2 f z D/0,45,90 -32,60 32,60 -6,2 6,2 f z D"],
+["0863","Rotación externa con mancuerna","Hombros","Mancuerna","Hombro posterior",["Manguito rotador","Tríceps"],"Prevención","Manguito rotador con carga muy ligera.",["De lado, codo pegado al cuerpo a 90 grados.","Gira el antebrazo hacia arriba.","Baja en tres segundos."],"manguito",1,"r",2,0,0.02,"0,7,2 16,9 52,4 -44,5 -44,5 s p h25 d/0,7,2 16,24 52,4 -44,5 -44,5 e p h25 d"],
+["2980","Remo en plancha","Espalda","Mancuerna","Espalda alta",["Dorsales","Romboides","Bíceps"],"Fuerza","Jalar sin que el cuerpo se tuerza.",["Plancha sobre dos mancuernas, pies abiertos.","Jala una hacia la cadera.","La cadera no gira."],"core2",3,"r",2,0,0.06,"0,22,18 29,5 27,5 -42,7 -42,7 D/0,22,18 14,20 27,5 -42,7 -42,7 D"],
+["2917","Caminata del granjero","Antebrazos","Mancuerna","Antebrazos",["Agarre","Trapecio","Core"],"Fuerza","Agarre, postura y core en un solo ejercicio.",["Una mancuerna en cada mano.","Camina alto con pasos cortos.","Hombros atrás y abajo."],"acarreo",1,"s",1,0,0.14,"0,45,90 2,47 -2,47 15,3 -14,5 D"],
+["1700","Press con impulso","Hombros","Mancuerna","Hombro anterior",["Tríceps","Core","Deltoides lateral"],"Fuerza","Potencia de todo el cuerpo hacia arriba.",["Mancuernas a la altura de los hombros.","Flexiona poco las rodillas y empuja.","Costillas abajo al estirar los brazos."],"empuje",3,"r",1,0,0.08,"-3,40,88 7,80 6,80 2,2 0,2 D/0,46,90 4,104 2,104 1,2 -1,2 D"],
+["0534","Sentadilla copa con kettlebell","Piernas","Kettlebell","Cuádriceps",["Glúteos","Isquiotibiales","Pantorrillas"],"Fuerza","Pierna y core en una sola sentadilla.",["Kettlebell pegada al pecho.","Baja entre las caderas con espalda recta.","Sube apretando glúteos."],"sentadilla",1,"r",1,0,0.16,"0,46,90 9,65 9,65 1,2 -1,2 K/-12,22,66 11,42 11,42 3,2 1,2 K"],
+["0549","Swing con kettlebell","Piernas","Kettlebell","Glúteos",["Isquiotibiales","Core"],"Fuerza","Potencia de cadera, la misma del banco de salida.",["Kettlebell entre las piernas y espalda recta.","Extiende la cadera de golpe hasta la altura del pecho.","Los brazos solo guían: no levantes con los hombros."],"salto",2,"r",1,0,0.16,"-12,40,28 -4,30 -4,30 2,2 0,2 K/0,46,90 28,78 28,78 1,2 -1,2 K"],
+["4861","Peso muerto rumano con kettlebell","Piernas","Kettlebell","Isquiotibiales",["Glúteos","Espalda baja","Agarre"],"Fuerza","Bisagra de cadera segura y con carga.",["Kettlebell frente a los muslos.","Cadera atrás y espalda recta.","Sube empujando la cadera al frente."],"gluteo",1,"r",1,0,0.18,"0,46,90 5,48 4,48 1,2 -1,2 K/-10,44,20 17,25 16,25 2,2 0,2 K"],
+["8331","Halo de medio arrodillado","Hombros","Kettlebell","Deltoides lateral",["Manguito rotador","Tríceps","Core"],"Movilidad","Movilidad y control del hombro.",["Una rodilla en el piso, kettlebell al pecho.","Rodea la cabeza despacio.","Costillas abajo y cuello quieto."],"escapula",2,"r",2,0,0.06,"0,24,90 13,68 12,68 22,2 -28,2 K a0,68,19"],
+["3323","Medio levantamiento turco","Cuerpo completo","Kettlebell","Abdomen",["Hombro anterior","Glúteos","Core"],"Fuerza","Hombro estable y core completo.",["Boca arriba, kettlebell arriba con brazo recto.","Sube a apoyarte en el codo y luego en la mano.","Mira la kettlebell y regresa por los mismos pasos."],"core2",3,"r",2,0,0.07,"0,5,180 -30,33 -2,3 20,2 43,5 m/0,6,125 -17,58 -36,5 20,2 43,5 m"],
+["0085","Peso muerto rumano con barra","Piernas","Barra","Isquiotibiales",["Glúteos","Espalda baja"],"Fuerza","Cadena posterior; solo con técnica revisada.",["Barra pegada a los muslos.","Cadera atrás con espalda recta.","Baja hasta sentir atrás del muslo y sube."],"gluteo",3,"r",1,0,0,"0,46,90 5,48 4,48 1,2 -1,2 B/-10,44,20 15,25 14,25 2,2 0,2 B"],
+["0198","Jalón al pecho en polea","Espalda","Polea","Dorsales",["Bíceps","Antebrazos"],"Fuerza","Dorsales con carga fácil de ajustar.",["Siéntate con los muslos fijos.","Lleva la barra a la parte alta del pecho.","Sube lento sin encoger los hombros."],"jalon",1,"r",1,0,0,"0,26,95 8,82 7,82 24,2 22,2 C-12,10,20 l14,106/0,26,97 12,62 11,62 24,2 22,2 C-12,10,20 l14,106"],
+["0235","Rotación externa en polea","Hombros","Polea","Hombro posterior",["Manguito rotador","Trapecio"],"Fuerza","Manguito rotador con tensión constante.",["Polea a la altura del codo.","Codo pegado y a 90 grados.","Gira hacia afuera y regresa lento."],"manguito",1,"r",2,0,0,"0,46,90 -9,50 -4,62 -4,2 4,2 f L-46,62/0,46,90 -9,50 24,64 -4,2 4,2 f L-46,62"],
+["2267","Prensa de piernas","Piernas","Máquina","Cuádriceps",["Glúteos","Isquiotibiales"],"Fuerza","Empuje de piernas con la espalda apoyada.",["Pies al ancho de la cadera.","Baja sin despegar la espalda baja.","Empuja sin bloquear las rodillas."],"sentadilla",1,"r",1,0,0,"0,14,120 2,12 2,12 23,24 22,20 C-16,7,8 W30/0,14,120 2,12 2,12 42,24 42,20 C-16,7,8 W50"],
+["3469","Perro boca abajo","Cuerpo completo","Tapete","Isquiotibiales",["Pantorrillas","Hombro anterior","Espalda alta"],"Yoga","Estira espalda, hombros y piernas en la línea de la flecha.",["Manos y pies en el tapete, cadera hacia el techo.","Empuja el piso y alarga la espalda.","Dobla un poco las rodillas si las piernas jalan."],"yact",1,"s",1,0,0,"0,46,-46 40,4 39,4 -18,6 -20,6 h-65"],
+["5897","Postura del cachorro","Espalda","Tapete","Dorsales",["Hombro anterior","Espalda alta","Tríceps"],"Yoga","Abre hombros y dorsales después de nadar.",["En cuatro apoyos, camina las manos al frente.","Baja el pecho con la cadera sobre las rodillas.","Respira hacia las costillas."],"yact",1,"s",1,0,0,"0,24,-25 54,3 53,3 -22,2 -22,2 h-12"],
+["5904","Hilo en la aguja","Espalda","Tapete","Espalda alta",["Romboides","Hombro anterior","Manguito rotador"],"Yoga","Suelta la espalda alta y mejora el giro.",["En cuatro apoyos, pasa un brazo por debajo del otro.","Apoya hombro y sien en el tapete.","Respira y regresa lento."],"yact",1,"s",2,0,0,"0,24,-27 6,3 52,3 -22,2 -22,2 h-15"],
+["1362","Esfinge","Espalda","Tapete","Espalda baja",["Glúteos","Isquiotibiales"],"Yoga","Extiende la espalda con suavidad para la ondulación.",["Boca abajo, antebrazos en el tapete.","Levanta el pecho con los hombros abajo.","Si molesta la espalda baja, baja el pecho."],"yact",1,"s",1,0,0,"0,5,28 39,3 38,3 -44,5 -44,5 h65 p"],
+["4410","Guerrero II","Piernas","Tapete","Cuádriceps",["Glúteos","Aductores","Hombro anterior"],"Yoga","Piernas firmes y cadera abierta.",["Pies muy separados, uno apuntando al frente.","Dobla esa rodilla sobre el tobillo.","Brazos abiertos y hombros relajados."],"yact",1,"s",2,0,0,"6,27,90 -28,57 40,57 -30,3 29,2 f"],
+["6618","Zancada baja","Piernas","Tapete","Glúteos",["Cuádriceps","Flexores de cadera","Ingle"],"Yoga","Libera la cadera para una patada más larga.",["Un pie al frente y la otra rodilla en el tapete.","Lleva la cadera hacia adelante.","Sube los brazos y alarga el tronco."],"yact",1,"s",2,0,0,"0,22,92 6,80 3,80 24,2 -30,2"],
+["0961","Postura del árbol","Piernas","Tapete","Glúteos",["Aductores","Core","Tobillos"],"Yoga","Equilibrio y tobillos estables.",["Párate en un pie, junto a una pared si hace falta.","Apoya el otro pie en la pantorrilla o el muslo, nunca en la rodilla.","Mira un punto fijo y respira."],"yact",1,"s",2,0,0,"0,46,90 -1,101 1,101 -2,2 0,24 f"],
+["4511","Postura del puente","Piernas","Tapete","Glúteos",["Isquiotibiales","Espalda baja","Core"],"Yoga","Activa glúteos y abre el pecho.",["Boca arriba, rodillas dobladas y pies en el tapete.","Sube la cadera apretando glúteos.","Cuello quieto, mirada al techo."],"yact",1,"s",1,0,0,"0,20,212 2,3 2,3 25,2 23,2 h180"],
+["1943","Paloma","Piernas","Tapete","Glúteos",["Flexores de cadera","Espalda baja"],"Yoga","Descansa glúteos y cadera.",["Una pierna doblada al frente y la otra estirada atrás.","Baja el tronco poco a poco.","Sal de la postura si sientes la rodilla."],"yact",2,"s",2,0,0,"0,9,38 34,3 32,3 -1,4 -43,4 p"],
+["1491","Torsión acostado","Core","Tapete","Espalda baja",["Oblicuos","Glúteos","Pecho"],"Yoga","Relaja la espalda después de tanto rolido.",["Boca arriba, lleva las rodillas a un lado.","Abre los brazos y mira al lado contrario.","Suelta el peso con cada exhalación."],"ycal",1,"s",2,0,0,"0,46,90 -33,76 33,76 25,24 28,18 f t"],
+["1494","Mariposa","Piernas","Tapete","Aductores",["Isquiotibiales","Ingle"],"Yoga","Abre la cadera para la patada de pecho.",["Sentado, junta las plantas de los pies.","Deja caer las rodillas sin empujarlas.","Espalda larga y hombros sueltos."],"ycal",1,"s",1,0,0,"0,8,90 -4,7 4,7 -2,3 2,3 f"],
+["5917","Bebé feliz","Piernas","Tapete","Aductores",["Isquiotibiales","Ingle","Espalda baja"],"Yoga","Descansa cadera y espalda baja.",["Boca arriba, toma tus pies por fuera.","Abre las rodillas hacia las axilas.","Espalda pegada al tapete."],"ycal",1,"s",1,0,0,"0,6,180 -19,31 -19,31 -18,35 -16,34"],
+["4381","Piernas en la pared","Piernas","Tapete","Isquiotibiales",["Espalda baja","Pantorrillas","Glúteos"],"Yoga","Descansa las piernas después de patear.",["Acuéstate con la cadera cerca de la pared.","Sube las piernas y déjalas apoyadas.","Cierra los ojos y respira lento."],"ycal",1,"s",1,0,0,"0,5,180 -2,3 -2,3 3,49 1,49 W10"],
+["5889","Postura de descanso","Cuerpo completo","Tapete","Espalda baja",[],"Yoga","El cierre: baja el pulso y descansa.",["Boca arriba, brazos y piernas sueltos.","Cierra los ojos y afloja la mandíbula.","Quédate quieto y respira natural."],"yfin",1,"s",1,0,0,"0,46,90 -18,54 18,54 -9,3 9,3 f t"]
+]</script>
+
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const EJ=JSON.parse($('datos').textContent).map((r,_,t)=>Object.fromEntries(t[0].map((k,i)=>[k,r[i]]))).slice(1), POR=Object.fromEntries(EJ.map(e=>[e.id,e]));
+const DIA=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const OBJ={resistencia:'Resistencia muscular',fuerza:'Fuerza general',potencia:'Potencia',prevencion:'Prevención de lesiones'};
+const NIV=['','Novato','Intermedio','Avanzado'];
+
+/* ---------- Patrocinadores ---------- */
+const hoyTxt=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
+const turno=x=>{const l=[].concat(x||{}).map(s=>s.hasta&&s.hasta<hoyTxt?{}:s);return l[Math.round(Date.parse(hoyTxt)/864e5)%l.length]};
+for(let n=1;n<=4;n++){
+  const s=turno(SPONSORS['sponsor'+n]), c=$('sponsor-'+n), a=document.createElement('a');
+  const lleno=s.nombre||s.imagen, url=lleno?s.url:CONTACTO_PATROCINIO;
+  if(/^(https?:\/\/|\/|[\w-]+\.html)/i.test(url||'')){a.href=url;a.target='_blank';a.rel=lleno?'sponsored noopener':'noopener'}
+  const pon=(t,x)=>{const e=document.createElement(t);e.textContent=x;a.append(e)};
+  if(lleno){
+    pon('small','Patrocinador');
+    if(s.imagen){const i=new Image();i.alt=s.alt||s.nombre;i.onerror=()=>{const b=document.createElement('strong');b.textContent=s.nombre||s.alt;i.remove();if(!s.nombre)a.append(b)};i.src=s.imagen;a.append(i)}
+    if(s.nombre)pon('strong',s.nombre);if(s.detalle)pon('small',s.detalle);c.classList.add('on');
+  }else{if(n==1||n==4)pon('strong','Espacio disponible');pon('u','Patrocina a Laguna Swim')}
+  c.append(a);
+}
+
+/* ---------- Memoria del dispositivo ---------- */
+const LL='lagunaswim_seco_v1';
+let S={perfil:null,ses:{},camb:{},borr:null};
+try{S={...S,...JSON.parse(localStorage.getItem(LL)||'{}')}}catch(e){}
+const guarda=()=>{try{localStorage.setItem(LL,JSON.stringify(S))}catch(e){}};
+const VACIO={nombre:'',edad:'',peso:'',objetivo:'resistencia',nivel:1,dias:[0,2,4],pesas:false,tapete:true};
+const P=()=>S.perfil, conTapete=p=>p.tapete!==false;
+
+/* ---------- Fechas (siempre hora local) ---------- */
+const clave=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const suma=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const lunes=d=>suma(d,-((d.getDay()+6)%7));
+const corta=d=>d.getDate()+' '+'ene feb mar abr may jun jul ago sep oct nov dic'.split(' ')[d.getMonth()];
+let hoy=new Date(), L=lunes(hoy), sel=(hoy.getDay()+6)%7;
+const nSem=()=>Math.round(Date.UTC(L.getFullYear(),L.getMonth(),L.getDate())/6048e5);
+
+/* ---------- Lógica del plan ---------- */
+const TEMA={
+  superior:['Hombros y espalda','jalon empuje jalon manguito escapula core1'],
+  piernas:['Piernas para salidas y vueltas','sentadilla gluteo zancada core2 pantorrilla salto'],
+  core:['Core y línea de cuerpo','core1 core2 lumbar gluteo escapula core1'],
+  hombros:['Cuidado del hombro','manguito escapula jalon manguito lumbar core2'],
+  total:['Cuerpo completo','sentadilla empuje jalon core1 zancada salto'],
+  fuerza:['Fuerza de fin de semana','sentadilla jalon gluteo empuje acarreo core1'],
+  ligera:['Fuerza ligera y estabilidad','gluteo jalon core2 escapula lumbar manguito']};
+const ORDEN={1:['total'],2:['superior','piernas'],3:['superior','piernas','total'],4:['superior','core','piernas','total'],5:['superior','core','piernas','hombros','total']};
+const RESPALDO={salto:'sentadilla',acarreo:'lumbar',jalon:'escapula',empuje:'escapula',manguito:'escapula',zancada:'gluteo',sentadilla:'zancada',gluteo:'zancada',pantorrilla:'gluteo',core1:'core2',core2:'core1',escapula:'jalon',lumbar:'core1'};
+const DOSIS={ // series, repeticiones, segundos, descanso, RPE
+  resistencia:[3,15,40,30,7],fuerza:[4,10,35,75,8],potencia:[4,6,25,90,7],prevencion:[3,12,30,45,6]};
+const conPesas=(p,d)=>d>4&&p.pesas&&p.edad>=13;
+const suave=p=>p.edad>=50||(p.edad>=18&&p.peso>=100);      // menos impacto
+
+function tema(p,d){
+  if(!p.dias.includes(d))return null;
+  if(d>4)return d==6&&p.dias.includes(5)?'ligera':'fuerza';
+  const e=p.dias.filter(x=>x<5).sort();return ORDEN[e.length][e.indexOf(d)];
+}
+function lista(p,d,g){ // ejercicios permitidos ese día para ese grupo
+  const mat=g[0]=='y'?['Tapete']:d<5?['Peso corporal','Cuerda','Liga']:['Peso corporal'];
+  let c=EJ.filter(e=>e.g==g&&e.nv<=p.nivel&&!(e.imp&&suave(p)));
+  if(conPesas(p,d)){const w=c.filter(e=>e.equipment=='Mancuerna'||e.equipment=='Kettlebell');if(w.length)return w}
+  c=c.filter(e=>mat.includes(e.equipment));
+  const n=c.filter(e=>e.nv>=p.nivel-1);return n.length?n:c;
+}
+function dosis(p,e){
+  let [s,r,t,de,rpe]=DOSIS[p.objetivo];const fino=['manguito','escapula'].includes(e.g), joven=p.edad<16, may=p.edad>=60;
+  if(p.nivel==1)s--; if(joven)s=Math.min(s,3)-(p.nivel>1&&s>2?1:0); s=Math.max(2,s);
+  if(fino){r=joven?12:15;rpe=Math.min(rpe,6);de=Math.min(de,45);s=Math.min(s,3)}
+  if(e.g=='pantorrilla'||e.g=='core1'||e.g=='core2')r=Math.max(r,10);
+  if(e.g=='salto'){r=e.imp?6:Math.max(r,8);rpe=7;de=Math.max(de,60);s=Math.min(s,3)}
+  if(joven){r=Math.min(r,12);t*=.75;rpe=Math.min(rpe,6);de+=15}
+  if(p.nivel==1){t*=.75;rpe=Math.min(rpe,7)} if(p.nivel==3)t*=1.25;
+  if(may){rpe=Math.min(rpe,7);de+=15}
+  if(p.edad>=18&&p.peso>=100&&e.equipment=='Peso corporal'){r=Math.max(5,Math.round(r*.8));t*=.8}
+  return {s,r,t:Math.round(t/5)*5,de,rpe};
+}
+const seg=(e,x)=>x.s*((e.t=='s'?x.t:x.r*(e.imp?2:3.5))*e.l+x.de)+45;
+function carga(p,e){
+  if(!e.f)return '';
+  const k=p.peso*e.f*[0,.7,1,1.25][p.nivel]*(p.edad<16?.5:p.edad>=60?.7:1), kb=e.equipment=='Kettlebell';
+  const v=Math.min(32,kb?Math.max(4,Math.round(k/2)*2):Math.max(1,Math.round(k)));
+  return 'Empieza con '+v+' kg'+(/mancuernas|granjero|alterno|Aperturas|plancha|impulso/.test(e.name)?' por mano':'');
+}
+function yoga(p,d){ // día de descanso: yoga suave y opcional, solo si hay tapete
+  if(!conTapete(p))return null;
+  const o=(e,t)=>({e,x:{s:1,t:t||(e.l==2?40:60),de:0}}), sem=nSem(), de=g=>EJ.filter(e=>e.g==g&&e.nv<=p.nivel), gira=(l,n)=>Array.from({length:n},(_,i)=>l[(sem+d+i)%l.length]);
+  const m=gira(de('yact'),6).map(e=>o(e)), enf=[...gira(de('ycal'),2).map(e=>o(e)),o(POR['5889'],120)], min=l=>Math.round(l.reduce((a,q)=>a+q.x.t*q.e.l+15,0)/60);
+  return {f:clave(suma(L,d)),tm:'yoga',yoga:true,cal:[],m,enf,mc:0,mm:min(m),me:min(enf),todos:[...m,...enf]};
+}
+function plan(d){
+  const p=P(), tm=tema(p,d); if(!tm)return yoga(p,d);
+  const f=clave(suma(L,d)), sem=nSem(), usados=new Set();
+  let g=TEMA[tm][1].split(' ');
+  if(p.objetivo=='prevencion')g=g.map(x=>x=='salto'?'gluteo':x=='empuje'?'escapula':x);
+  if(p.objetivo=='potencia'&&!g.includes('salto')&&tm!='hombros'&&tm!='ligera')g.splice(5,1,'salto');
+  if(p.objetivo=='potencia'&&g.includes('salto'))g=['salto',...g.filter(x=>x!='salto')]; // la potencia va primero, con piernas frescas
+  let m=[];
+  g.forEach((x,i)=>{
+    let c=lista(p,d,x).filter(e=>!usados.has(e.id));
+    for(let y=x,k=0;!c.length&&k<3;k++){y=RESPALDO[y];c=lista(p,d,y).filter(e=>!usados.has(e.id))}
+    if(!c.length)return;
+    const e=c[(sem+i+(S.camb[f+'|'+i]||0))%c.length];usados.add(e.id);
+    m.push({e,x:dosis(p,e),h:i,op:c.length});
+  });
+  // Ajusta a 20-30 minutos con 4 a 6 ejercicios
+  const tot=()=>m.reduce((a,o)=>a+seg(o.e,o.x),0), extra=m.splice(p.nivel+3), techo=(p.edad<16?25:30)*60;
+  while(tot()<1200&&extra.length)m.push(extra.shift());
+  while(tot()>techo&&m.length>4)m.pop();
+  for(let i=m.length-1,k=0;tot()>techo&&k<20;k++,i=(i||m.length)-1)if(m[i].x.s>2)m[i].x.s--;
+  for(let i=0,k=0;tot()<1200&&k<12;k++,i=(i+1)%m.length)if(m[i].x.s<(p.edad<16?3:4))m[i].x.s++;
+  const rota=(gr,n,o)=>{const c=lista({...p,nivel:3},d,gr);return Array.from({length:Math.min(n,c.length)},(_,i)=>c[(sem+d+i+(o||0))%c.length])};
+  const card=EJ.filter(e=>e.g=='cardio'&&e.nv<=p.nivel&&(suave(p)?!e.imp:e.imp)&&(suave(p)||(d<5?e.equipment=='Cuerda':e.equipment!='Cuerda')));
+  const cal=[{e:card[(sem+d)%card.length],x:{s:p.nivel==1?3:4,t:45,de:15}},...rota('mov',3).map(e=>({e,x:{s:1,t:e.l==2?30:45,de:0}}))];
+  const enf=(conTapete(p)?[...rota('est',2),...rota('yact',1),...rota('ycal',1)]:rota('est',4)).map(e=>({e,x:{s:1,t:e.l==2?35:60,de:0}}));
+  const min=l=>Math.max(5,Math.round(l.reduce((a,o)=>a+o.x.s*(o.x.t*o.e.l+o.x.de)+20,0)/60));
+  return {f,tm,cal,m,enf,mc:min(cal),mm:Math.round(tot()/60),me:min(enf),todos:[...cal,...m,...enf]};
+}
+
+/* ---------- Dibujos: figuras propias hechas con líneas (posición de inicio y final) ----------
+   Cada postura: cadera x,y,ángulo del tronco · mano · mano · pie · pie · detalles (liga, pesas, pared, pelota) */
+const LUZ=x=>x.map(n=>+n.toFixed(1)).join(' ');
+function figura(txt,tap){
+  const t=txt.split(' '),[H,A,B,F,G]=t.slice(0,5).map(s=>s.split(',').map(Number)),o=t.slice(5),si=k=>o.includes(k),val=k=>o.filter(s=>s[0]==k&&s.length>1).map(s=>s.slice(1).split(',').map(Number));
+  const rad=a=>a*Math.PI/180,f=si('f'),T=rad(H[2]),lt=si('z')?12:30,C=[H[0]+lt*Math.cos(T),H[1]+lt*Math.sin(T)],xs=[],cx=(H[0]+C[0])/2;
+  const lin=(p,c,w,x='')=>{p.forEach(q=>xs.push(q));return `<path d="M${p.map(q=>LUZ([q[0],-q[1]])).join('L')}" stroke="${c}" stroke-width="${w}"${x}/>`};
+  // Dobla codo o rodilla para que la mano o el pie llegue a su lugar
+  const dobla=(a,b,l,s,i)=>{let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;if(d>2*l){d=2*l;b=[a[0]+dx*d,a[1]+dy*d]}const h=Math.sqrt(l*l-d*d/4),m=k=>[a[0]+dx*d/2-dy*h*k,a[1]+dy*d/2+dx*h*k];
+    let q=m(s);if(f){const r=m(-s);const k=i?1:-1,[u,v]=q[0]*k>r[0]*k?[q,r]:[r,q];q=l<20?(b[1]<=a[1]&&u[1]>a[1]+1?v:u):(Math.abs(q[0]-cx)>Math.abs(r[0]-cx)?q:r)}return [a,q,b]};
+  const n='var(--n)',p=f?n:'var(--l)',z='var(--z)';
+  const br=(m,i,e)=>{const s=f?[C[0]+(i?5:-5),C[1]-1]:C;return si('s')?[s,m]:dobla(s,m,14,e?1:-1,i)};
+  const pi=(m,i)=>{const s=f?[H[0]+(i?3.5:-3.5),H[1]]:[H[0],H[1]];return si('n')?[s,m]:dobla(s,m,22,1)};
+  const a=br(A,0,si('e')||si('E')),b=br(B,1,si('E')),c=pi(F,0),g=pi(G,1),fin=q=>q[q.length-1];
+  const pie=q=>{if(f||si('n')||q.length<3)return q;const [k,e]=[q[1],q[2]],d=Math.hypot(e[0]-k[0],e[1]-k[1])||1,x=(e[0]-k[0])/d,y=(e[1]-k[1])/d;let w=si('p')?[x,y]:si('u')?[.6,-.8]:[-y,x];if(!si('p')&&!si('u')&&e[1]+w[1]*7<-1)w=Math.abs(y)>.5?[1,0]:[x,y];return [...q,[e[0]+w[0]*7,e[1]+w[1]*7]]};
+  const hd=val('h')[0],ha=hd?rad(hd[0]):T,cab=[C[0]+(si('z')?0:11.5*Math.cos(ha)),C[1]+(si('z')?3:11.5*Math.sin(ha))];
+  const q=val('q')[0]?.[0]||0,mm=[(H[0]+C[0])/2-Math.sin(T)*q*2,(H[1]+C[1])/2+Math.cos(T)*q*2];xs.push([cab[0]-7,cab[1]-7],[cab[0]+7,cab[1]+7],[H[0]-4,0]);
+  let s='',fr='';
+  for(const [x]of val('W')){s+=lin([[x,0],[x,Math.max(60,C[1]+20)]],'var(--p)',3)}
+  for(const [x,x2,h]of val('C')){xs.push([x,0],[x2,h]);s+=`<rect x="${x}" y="${-h}" width="${x2-x}" height="${h}" rx="2" fill="var(--s)" stroke="none"/>`}
+  for(const [x,y,r]of val('O')){xs.push([x-r,0],[x+r,y+r]);s+=`<circle cx="${x}" cy="${-y}" r="${r}" fill="var(--s)" stroke="${z}" stroke-width="1.5"/>`}
+  if(si('w'))s+=`<rect x="-32" y="-108" width="64" height="108" fill="var(--s)" stroke="none"/>`,xs.push([-32,0],[32,108]);
+  if(si('t'))s+=`<rect x="-24" y="-106" width="48" height="110" rx="3" fill="var(--s)" stroke="none"/>`,xs.push([-24,-4],[24,106]);
+  for(const v of val('l'))s+=lin([fin(a),v],z,2)+`<circle cx="${v[0]}" cy="${-v[1]}" r="2.6" fill="${z}" stroke="none"/>`;
+  for(const v of val('L'))s+=lin([fin(b),v],z,2)+`<circle cx="${v[0]}" cy="${-v[1]}" r="2.6" fill="${z}" stroke="none"/>`;
+  if(si('R')){const y=fin(a)[1],x=H[0],r=f?25:27;xs.push([x-r,-1],[x+r,100]);s+=`<ellipse cx="${x}" cy="-50" rx="${r}" ry="50" stroke="${z}" stroke-width="1.8"/>`}
+  if(si('H'))s+=lin([fin(a),fin(b)],z,2.4);
+  s+=lin(pie(g),p,6.5)+(f?'':lin(b,p,5));
+  s+=`<path d="M${LUZ([H[0],-H[1]])}Q${LUZ([mm[0],-mm[1],C[0],-C[1]])}" stroke="${n}" stroke-width="${f?13:10}"/>`+(si('z')?'':lin([C,cab],n,5));
+  s+=lin(pie(c),n,7)+`<circle cx="${LUZ([cab[0]])}" cy="${LUZ([-cab[1]])}" r="6.8" fill="${n}" stroke="none"/>`;
+  if(si('z'))s+=`<circle cx="${cab[0]}" cy="${-cab[1]}" r="6.8" fill="${n}" stroke="var(--f)" stroke-width="1.2"/>`;
+  s+=(f?lin(b,'var(--f)',7.4)+lin(b,n,5):'')+lin(a,'var(--f)',7.4)+lin(a,n,5);
+  if(si('k'))s+=lin([[c[1][0]-(f?3:4),c[1][1]+4],[(f?g:c)[1][0]+(f?3:4),g[1][1]+(f?4:4)]],z,3.4);
+  const pesa=e=>si('B')?`<circle cx="${e[0]}" cy="${-e[1]}" r="11" fill="var(--f)" fill-opacity=".6" stroke="${z}" stroke-width="3"/>`:si('K')||si('m')?`<path d="M${e[0]-3} ${-e[1]+4}v-4a3 3 0 0 1 6 0v4" stroke="${z}" stroke-width="2"/><circle cx="${e[0]}" cy="${-e[1]+(8)}" r="5.6" fill="${z}" stroke="none"/>`:`<path d="M${e[0]-5} ${-e[1]}h10" stroke="${z}" stroke-width="2.6"/><path d="M${e[0]-6} ${-e[1]-3.4}v6.8M${e[0]+6} ${-e[1]-3.4}v6.8" stroke="${z}" stroke-width="4"/>`;
+  if(si('D')||si('d')||si('K')||si('m')||si('B')){s+=pesa(fin(a));xs.push([fin(a)[0]-9,fin(a)[1]-9],[fin(a)[0]+9,fin(a)[1]+6]);if(si('D')&&Math.hypot(fin(a)[0]-fin(b)[0],fin(a)[1]-fin(b)[1])>3){fr=pesa(fin(b));xs.push([fin(b)[0]-9,0],[fin(b)[0]+9,0])}}
+  for(const [x,y,r]of val('a')){xs.push([x-r,y-r],[x+r,y+r]);s+=`<path d="M${x-r} ${-y}a${r} ${r} 0 1 1 ${r} ${r}" stroke="${z}" stroke-width="1.8"/><path d="M${x+4} ${-y+r-4}l-4 4 4 4" stroke="${z}" stroke-width="1.8"/>`}
+  const X=xs.map(v=>v[0]),Y=xs.map(v=>v[1]),x0=Math.min(...X)-7,x1=Math.max(...X)+7;
+  const piso=si('t')?'':tap?`<path d="M${x0+2} 4h${x1-x0-4}" stroke="var(--p)" stroke-width="4"/>`:`<path d="M${x0} 3h${x1-x0}" stroke="var(--p)" stroke-width="1.5"/>`;
+  return {s:piso+fr+s,x0,w:x1-x0,h:Math.max(...Y)+7};
+}
+function dibujo(e){
+  if(!e.p)return '';
+  const v=e.p.split('/').map(t=>figura(t,e.equipment=='Tapete')),h=Math.max(...v.map(q=>q.h)),gap=26;let x=0,s='';
+  v.forEach((q,i)=>{if(i){s+=`<path d="M${x+5} ${-h/2}h${gap-10}m-5 -4l5 4l-5 4" stroke="var(--z)" stroke-width="1.8"/>`;x+=gap}s+=`<g transform="translate(${LUZ([x-q.x0])})">${q.s}</g>`;x+=q.w});
+  return `<svg class="dib" role="img" aria-label="Dibujo de ${e.name}${v[1]?': inicio y final':''}" viewBox="0 ${LUZ([-h])} ${LUZ([x])} ${LUZ([h+8])}" style="max-width:${Math.round(x*1.55)}px" fill="none" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
+}
+
+/* ---------- Pintar ---------- */
+const MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+const natural=s=>s.trim().toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(_,a,b)=>a+b.toUpperCase());
+const sesion=f=>S.ses[f]||(S.ses[f]={c:[],ok:false});
+const material=(p,d)=>d<5?'con peso corporal, cuerda y ligas':conPesas(p,d)?'con mancuernas o kettlebell':'con peso corporal';
+
+function portada(){
+  const p=P(), d=suma(L,sel), pl=p&&plan(sel), esHoy=clave(d)==clave(hoy);
+  $('dias7').hidden=!p;$('ir').hidden=!!p&&!pl;
+  if(!p){$('dc').textContent='';$('dt').textContent='Tu plan de fuerza, a tu medida';$('ds').textContent='Dinos quién eres y prepara tu cuerpo para nadar mejor.';$('ir').textContent='Crear mi plan';return}
+  $('dc').textContent=(esHoy?'Hoy, '+DIA[sel].toLowerCase():DIA[sel])+' '+d.getDate()+' de '+MES[d.getMonth()];
+  $('dt').textContent=pl?.yoga?'Descanso con yoga':pl?TEMA[pl.tm][0]:'Descanso';
+  $('ds').textContent=pl?.yoga?`${pl.mm+pl.me} minutos, opcional. Necesitas un tapete`:pl?`${pl.mc+pl.mm+pl.me} minutos ${material(p,sel)}`:'Duerme bien y toma agua. El descanso también entrena.';
+  $('ir').textContent=S.ses[pl?.f]?.ok?'Ver la sesión':S.ses[pl?.f]?.c.length?'Continuar':'Comenzar';
+  $('dias7').innerHTML=DIA.map((n,i)=>{const f=suma(L,i),t=p.dias.includes(i),h=S.ses[clave(f)]?.ok;
+    return `<button type="button" id="ca${i}" data-d="${i}" class="${t?'plan':'off'}${h?' hecho':''}" aria-pressed="${i==sel}" aria-label="${n} ${f.getDate()}, ${h?'sesión hecha':t?'con sesión':'descanso'}">${['L','M','M','J','V','S','D'][i]}<b>${f.getDate()}</b><i></i></button>`}).join('');
+}
+function fila(o,pl,tipo){
+  const {e,x}=o, ok=sesion(pl.f).c.includes(e.id), m=tipo=='m', kg=m?carga(P(),e):'';
+  const q=e.t=='s'||!m?x.t+' s':x.r, d=(x.s>1||m?x.s+' × ':'')+q+(e.l==2?' por lado':'');
+  return `<div class="ej${ok?' ok':''}"><input type="checkbox" id="c${e.id}" data-id="${e.id}" aria-label="${e.name}, hecho" ${ok?'checked':''}>
+<details><summary><b>${e.name}</b><span>${d}</span></summary><div>${dibujo(e)}<p>${e.description}</p><ol>${e.instructions.map(i=>`<li>${i}</li>`).join('')}</ol>
+<p class="dat">${e.equipment}, ${e.target.toLowerCase()}${m?'. Esfuerzo RPE '+x.rpe:''}${kg?'. '+kg:''}</p><div class="ac">
+${e.t=='s'?`<button type="button" class="liga" data-t="${x.t}">Cronómetro ${x.t} s</button>`:''}${x.de?`<button type="button" class="liga" data-t="${x.de}">Descanso ${x.de} s</button>`:''}${m&&o.op>1?`<button type="button" class="liga" data-camb="${pl.f}|${o.h}">Cambiar ejercicio</button>`:''}</div></div></details></div>`;
+}
+const bloque=(t,m,l,pl,k)=>`<div class="bl"><h3>${t}</h3><span>${m} min</span></div>`+l.map(o=>fila(o,pl,k)).join('');
+function sesionDia(){
+  paraReloj();
+  const p=P(), pl=p&&plan(sel);
+  for(const i of['sesion','enf','sponsor-3'])$(i).hidden=!pl;
+  $('prog').hidden=!p;if(!pl)return;
+  const av=[];
+  if(p.edad<13&&p.pesas&&sel>4)av.push('Antes de los 13 años trabajamos solo con peso corporal, con un adulto presente.');
+  else if(p.edad<16)av.push('Volumen reducido por tu edad: primero la técnica.'+(conPesas(p,sel)?' Usa las pesas solo con un adulto o coach presente.':''));
+  if(pl.yoga)av.push('Entra despacio, sin rebotes, y respira por la nariz. Sal de la postura si algo duele.');
+  else{if(p.objetivo=='fuerza')av.push('Baja en tres segundos en cada repetición.');
+  if(p.objetivo=='potencia')av.push('Sube rápido y baja con control.');
+  if(suave(p))av.push('Sin saltos, para cuidar tus articulaciones.');}
+  const usa=new Set(pl.todos.map(o=>o.e.equipment)), nom={Tapete:'tapete de yoga',Cuerda:'cuerda de saltar',Liga:'ligas',Mancuerna:'mancuernas',Kettlebell:'kettlebell'}, m=Object.keys(nom).filter(k=>usa.has(k)).map(k=>nom[k]);
+  m.push('agua');$('kit').textContent=m.join(', ').replace(/, ([^,]*)$/,' y $1');
+  $('av').hidden=!av.length;$('av').textContent=av.join(' ');
+  $('cuerpo').innerHTML=pl.yoga?bloque('Yoga',pl.mm,pl.m,pl,'c'):bloque('Calentamiento',pl.mc,pl.cal,pl,'c')+bloque('Bloque principal',pl.mm,pl.m,pl,'m');
+  $('cenf').innerHTML=bloque(pl.yoga?'Relajación':'Enfriamiento',pl.me,pl.enf,pl,'e');pintaFin(pl);
+}
+function pintaFin(pl){const ok=sesion(pl.f).ok;$('fin').textContent=ok?'Sesión completada':'Completar sesión';$('fin').classList.toggle('si',ok);$('fin').setAttribute('aria-pressed',ok)}
+function progreso(){
+  if(!P())return;
+  const cuenta=l=>{let n=0;for(let i=0;i<7;i++){const s=S.ses[clave(suma(l,i))];if(s?.ok&&!s.y)n++}return n};
+  const n=cuenta(L), meta=P().dias.length, tot=Object.values(S.ses).filter(s=>s.ok&&!s.y).length, yo=Object.values(S.ses).filter(s=>s.ok&&s.y).length;
+  let r=0;for(let l=n?L:suma(L,-7);cuenta(l);l=suma(l,-7))r++;
+  $('num').textContent=n>=meta?'Semana completa':n?`${n} de ${meta} sesiones esta semana`:`Esta semana, ${meta} ${meta==1?'sesión':'sesiones'}`;
+  $('tr').innerHTML=Array.from({length:meta},(_,i)=>`<i class="${i<n?'si':''}"></i>`).join('');
+  $('ptxt').textContent=tot?`${tot} ${tot==1?'sesión':'sesiones'} en total${r>1?`, ${r} semanas seguidas`:''}`:yo?'':'Aquí verás tu avance.';if(yo)$('ptxt').textContent+=(tot?' y ':'')+yo+(yo==1?' práctica':' prácticas')+' de yoga';const nd=Object.keys(S.nad||{}).length;if(nd)$('ptxt').textContent=$('ptxt').textContent.replace('Aquí verás tu avance.','')+(tot||yo?'. ':'')+nd+(nd==1?' calentamiento':' calentamientos')+' antes de nadar';
+}
+function perfil(ed){
+  const p=S.perfil, v=!p||ed;$('alta').hidden=!v;$('resumen').hidden=v;$('cancelar').hidden=!p;$('ta').textContent=p?'Tu perfil':'Crea tu plan';
+  if(p)$('resumen').innerHTML=`<div><strong>${esc(natural(p.nombre))}</strong><p>${OBJ[p.objetivo]}, nivel ${NIV[p.nivel].toLowerCase()}</p></div><button type="button" class="liga" id="editar">Editar</button>`;
+}
+const pinta=()=>{portada();sesionDia();progreso()};
+const ve=i=>$(i).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+
+/* ---------- Antes de nadar ---------- */
+// Diez ejercicios de un minuto, sin material. Edita los números (id del ejercicio) para cambiar el orden.
+const PREV=['6014','3905','2945','1471','3021','8052','3948','1581','1373','3094'], MIN=60;
+let N=null, audio=null, pantalla=null;
+const pasos=()=>PREV.map(i=>POR[i=='3094'&&(!P()||suave(P()))?'6014':i]);
+const nadBtn=(id,t,c)=>`<button type="button" class="${c||'liga'}" id="${id}">${t}</button>`;
+function tono(f){try{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.45);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.5)}catch(e){}}
+function despierta(si){try{if(si)navigator.wakeLock?.request('screen').then(w=>{if(N&&N.fin)pantalla=w;else w.release()}).catch(()=>{});else{pantalla?.release();pantalla=null}}catch(e){}}
+function nadAbre(){
+  paraReloj();document.body.classList.add('nad');N={i:-1};
+  $('nad').innerHTML=`<h2>Antes de nadar</h2><p style="margin-top:14px">Diez ejercicios de un minuto para llegar a la alberca con hombros, espalda y piernas despiertos. No necesitas material.</p><ol>${pasos().map(e=>`<li>${e.name}</li>`).join('')}</ol><p>Hazlo en piso seco, lejos de la orilla, y sin forzar. Si algo duele, sáltalo y dile a tu coach.</p><div class="fila">${nadBtn('nini','Empezar','btn')}${nadBtn('nsal','Volver al plan')}</div>`;
+  $('nad').scrollIntoView({block:'start'});$('nad').focus({preventScroll:true});
+}
+function nadCierra(){nadPara();N=null;document.body.classList.remove('nad');if(location.hash=='#nadar')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}pinta();document.querySelector('header').scrollIntoView({block:'start'});$('nadar').focus({preventScroll:true})}
+function nadPara(){if(!N)return;if(N.fin)N.q=Math.max(0,N.fin-Date.now());clearInterval(N.r);N.fin=0;despierta(false)}
+function nadSigue(){N.fin=Date.now()+N.q;N.mit=N.q<=MIN*500;N.r=setInterval(nadTic,200);despierta(true)}
+function nadTic(){
+  const q=N.fin-Date.now(), e=pasos()[N.i];
+  if(q<=0){nadVa(N.i+1);return}
+  $('seg7').textContent=Math.ceil(q/1000);
+  if(!N.mit&&q<=MIN*500){N.mit=true;if(e.l==2){tono(660);$('lado').textContent='Cambia de lado'}}
+}
+function nadVa(i){
+  const corre=N.i<0||!!N.fin;nadPara();const l=pasos();
+  if(i>=l.length){
+    S.nad={...S.nad,[clave(new Date())]:1};guarda();tono(990);N.i=i;
+    $('nad').innerHTML=`<h2>Listo para nadar</h2><p style="margin-top:14px">Ya entraste en calor. Empieza tus primeros metros suaves y sube el ritmo poco a poco.</p><div class="fila" style="margin-top:34px">${nadBtn('nsal','Volver al plan','btn')}</div>`;$('nad').focus({preventScroll:true});return;
+  }
+  const e=l[i];N.i=i;N.q=MIN*1000;tono(880);try{navigator.vibrate?.(200)}catch(x){}
+  $('nad').innerHTML=`<p>${i+1} de ${l.length}</p><div class="tr">${l.map((_,k)=>`<i class="${k<=i?'si':''}"></i>`).join('')}</div><h2 aria-live="polite">${e.name}</h2>${dibujo(e)}<div id="seg7" role="timer">${MIN}</div>${e.l==2?'<p id="lado">Primer lado</p>':''}<ol>${e.instructions.map(x=>`<li>${x}</li>`).join('')}</ol><p>${l[i+1]?'Sigue: '+l[i+1].name:'Es el último'}</p><div class="fila">${nadBtn('npau',corre?'Pausar':'Continuar','btn')}${i?nadBtn('nant','Anterior'):''}${nadBtn('nsig',l[i+1]?'Siguiente':'Terminar')}${nadBtn('nsal','Salir')}</div>`;
+  if(corre)nadSigue();
+}
+function nadClic(id){
+  if(id=='nadar')nadAbre();else if(id=='nsal')nadCierra();
+  else if(id=='nini'){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}nadVa(0);$('nad').scrollIntoView({block:'start'})}
+  else if(id=='nsig')nadVa(N.i+1);else if(id=='nant')nadVa(N.i-1);
+  else if(id=='npau'){if(N.fin){nadPara();$('npau').textContent='Continuar'}else{nadSigue();$('npau').textContent='Pausar'}}
+}
+// Si se bloquea el celular o cambian de app, el calentamiento se pausa solo
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&N?.fin){nadPara();$('npau').textContent='Continuar'}});
+addEventListener('hashchange',()=>{if(location.hash=='#nadar'&&!N)nadAbre()});
+
+/* ---------- Formulario ---------- */
+$('dias').innerHTML=DIA.map((n,i)=>`<label title="${n}"><input type="checkbox" id="d${i}" aria-label="${n}">${['L','M','M','J','V','S','D'][i]}</label>`).join('');
+const lee=()=>({nombre:$('nombre').value.trim(),edad:+$('edad').value,peso:+$('peso').value,objetivo:$('objetivo').value,nivel:+$('nivel').value,dias:DIA.map((_,i)=>i).filter(i=>$('d'+i).checked),pesas:$('pesas').checked,tapete:$('tapete').checked});
+const llena=p=>{for(const k of['nombre','edad','peso','objetivo','nivel'])$(k).value=p[k]||'';DIA.forEach((_,i)=>$('d'+i).checked=p.dias.includes(i));$('pesas').checked=p.pesas;$('tapete').checked=conTapete(p)};
+$('f').addEventListener('input',()=>{S.borr=lee();guarda()});
+$('f').addEventListener('submit',ev=>{
+  ev.preventDefault();const p=lee();
+  const [m,i]=!p.nombre?['Escribe tu nombre.','nombre']:!(p.edad>=5&&p.edad<=99)?['Escribe tu edad, entre 5 y 99 años.','edad']:!(p.peso>=15&&p.peso<=200)?['Escribe tu peso en kilos, entre 15 y 200.','peso']:!p.dias.length?['Elige al menos un día para entrenar.','d0']:[];
+  $('err').hidden=!m;if(m){$('err').textContent=m;$(i).focus();return}
+  p.edad=Math.floor(p.edad);p.nombre=natural(p.nombre);S.perfil=p;S.borr=null;S.camb={};guarda();
+  sel=(hoy.getDay()+6)%7;perfil();pinta();scrollTo({top:0});document.querySelector('header').scrollIntoView({block:'start'});
+});
+$('cancelar').onclick=()=>{S.borr=null;guarda();$('err').hidden=true;perfil()};
+
+/* ---------- Clics ---------- */
+let reloj=null,rb=null;
+function paraReloj(){clearInterval(reloj);if(rb){rb.classList.remove('on');rb.textContent=rb.dataset.o}reloj=rb=null}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.d){sel=+b.dataset.d;portada();sesionDia();$('ca'+sel).focus({preventScroll:true})}
+  else if(/^n(adar|ini|sal|sig|ant|pau)$/.test(b.id))nadClic(b.id);
+  else if(b.id=='ir')ve(P()?'sesion':'alta');
+  else if(b.id=='editar'){llena(S.perfil);perfil(true);$('nombre').focus({preventScroll:true})}
+  else if(b.id=='fin'){const pl=plan(sel),s=sesion(pl.f);s.ok=!s.ok;s.y=!!pl.yoga;s.c=s.ok?pl.todos.map(o=>o.e.id):[];guarda();
+    document.querySelectorAll('.ej>input').forEach(c=>{c.checked=s.ok;c.parentNode.classList.toggle('ok',s.ok)});pintaFin(pl);portada();progreso()}
+  else if(b.dataset.camb){const k=b.dataset.camb;S.camb[k]=(S.camb[k]||0)+1;guarda();sesionDia();portada();const n=document.querySelector(`[data-camb="${k}"]`);if(n){n.closest('details').open=true;n.focus({preventScroll:true})}}
+  else if(b.dataset.t){
+    if(rb==b){paraReloj();return}
+    paraReloj();rb=b;b.dataset.o=b.textContent;b.classList.add('on');
+    const fin=Date.now()+b.dataset.t*1000, tic=()=>{const q=Math.ceil((fin-Date.now())/1000);
+      if(q>0)b.textContent=q+' s, toca para parar';else{clearInterval(reloj);b.textContent='¡Listo!';try{navigator.vibrate?.([200,100,200])}catch(e){}reloj=setTimeout(()=>{if(rb==b)paraReloj()},2500)}};
+    tic();reloj=setInterval(tic,250);
+  }
+  else if(b.id=='borrar'){
+    if(b.dataset.s){S={perfil:null,ses:{},camb:{},borr:null};try{localStorage.removeItem(LL)}catch(e){}llena(VACIO);delete b.dataset.s;b.textContent='Datos borrados';perfil();pinta()}
+    else{b.dataset.s=1;b.textContent='Toca otra vez para borrar perfil y progreso';setTimeout(()=>{if(b.dataset.s){delete b.dataset.s;b.textContent='Borrar mis datos de este dispositivo'}},5000)}
+  }
+  else if(b.id=='mas'){cuantos=999;biblio()}
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;if(!t.dataset.id)return;
+  const pl=plan(sel),s=sesion(pl.f),ids=pl.todos.map(o=>o.e.id);
+  s.c=s.c.filter(i=>i!=t.dataset.id&&ids.includes(i));if(t.checked)s.c.push(t.dataset.id);
+  s.ok=s.c.length==ids.length;s.y=!!pl.yoga;t.parentNode.classList.toggle('ok',t.checked);guarda();pintaFin(pl);portada();progreso();
+});
+
+/* ---------- Biblioteca ---------- */
+let cuantos=8;const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('eq').innerHTML='<option value="">Todo el material</option>'+[...new Set(EJ.map(e=>e.equipment))].map(x=>`<option>${x}</option>`).join('');
+function biblio(){
+  const q=plano($('q').value.trim()),m=$('eq').value;
+  const r=EJ.filter(e=>(!m||e.equipment==m)&&(!q||plano([e.name,e.bodyPart,e.target,e.equipment,e.category,...e.secondaryMuscles].join(' ')).includes(q)));
+  $('lista').innerHTML=r.slice(0,cuantos).map(e=>`<details><summary>${e.name}<span>${e.equipment}</span></summary><div>${dibujo(e)}<p>${e.description}</p><ol>${e.instructions.map(i=>`<li>${i}</li>`).join('')}</ol>${e.secondaryMuscles.length?`<p>También trabaja: ${e.secondaryMuscles.join(', ')}.</p>`:''}</div></details>`).join('')||'<p style="padding:20px 0">No hay ejercicios con esa búsqueda. Prueba con otra palabra o elige todo el material.</p>';
+  $('mas').hidden=r.length<=cuantos;$('mas').textContent=`Ver los ${r.length} ejercicios`;
+}
+$('q').oninput=$('eq').onchange=()=>{cuantos=8;biblio()};
+
+/* ---------- Arranque ---------- */
+llena(S.borr||S.perfil||VACIO);perfil();pinta();biblio();if(location.hash=='#nadar')nadAbre();
+// Si la página se queda abierta de un día para otro, se actualiza al volver
+document.addEventListener('visibilitychange',()=>{const n=new Date();if(!document.hidden&&clave(n)!=clave(hoy)){hoy=n;L=lunes(n);sel=(n.getDay()+6)%7;pinta()}});
+}
+</script>
+
+<!-- Contador de visitas del sitio: solo suma números por día, sin datos personales -->
+<script src="visitas.js" defer></script>
+
+<!-- Auto-altura: avisa a la página del club cuánto mide el contenido cuando va dentro de un iframe.
+     Solo se envía la altura; ningún dato del nadador sale de aquí. -->
+<script>
+(function(){
+  if(window.parent===window)return;
+  function avisa(){window.parent.postMessage({ height: document.body.scrollHeight }, '*')}
+  addEventListener('load',avisa);
+  if(window.ResizeObserver)new ResizeObserver(avisa).observe(document.body);
+  avisa();
+})();
+</script>
+</body>
+</html>
