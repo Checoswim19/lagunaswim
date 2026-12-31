@@ -9,6 +9,8 @@
     // ---- Barra inferior ----
     'Inicio': 'Home', 'Competir': 'Compete', 'Tienda': 'Store',
 
+    'Juego gratis': 'Free game', 'Acepto el reto': 'I accept the challenge', 'Ver la tabla': 'See the leaderboard',
+
     // ---- Portada ----
     'Nuestro primer año.': 'Our first year.', 'Míralo en video.': 'Watch the video.', 'Abrir en TikTok': 'Open in TikTok',
     'Escuela de natación · Torreón': 'Swim school · Torreón',

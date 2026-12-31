@@ -13,6 +13,8 @@
   }
   window.LSVisitas = {
     clave: clave,
+    // Partidas de los juegos: se guardan como página (p_...) para no contarlas como toques a marcas
+    suma: function (nombre) { var c = clave(nombre); if (c) sumar(['p_' + c]); },
     marca: function (nombre) { var c = clave(nombre); if (c) sumar(['m_' + c]); }
   };
   var pag = clave(location.pathname.replace(/\.html$/, '').replace(/^\/|\/$/g, '')) || 'inicio';

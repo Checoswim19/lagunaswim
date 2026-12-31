@@ -100,6 +100,25 @@
     });
   }
 
+  // Reto del mes en Aguas Abiertas 3D. Un renglon por mes, igual que RETOS en aguas-abiertas.html
+  (function(){
+    var RETOS = {'2027-01': {nombre: 'Reto de Enero', nivel: 3, dist: 1500}};
+    var sec = document.getElementById('reto-juego'); if(!sec) return;
+    var h = new Date(Date.now() - 6 * 3600e3), a = h.getUTCFullYear(), m = h.getUTCMonth(), sig = new Date(Date.UTC(a, m + 1, 1));
+    var ya = RETOS[h.toISOString().slice(0, 7)], R = ya || RETOS[sig.toISOString().slice(0, 7)]; if(!R) return;
+    var dias = Math.ceil((sig - h) / 864e5), txt = document.getElementById('reto-juego-txt');
+    document.getElementById('ls-t-retojuego').textContent = R.nombre + ': ' + R.dist + ' m en Aguas Abiertas 3D';
+    var base = '¿Quién es el más rápido? Papás, mamás e hijos pueden entrar. ';
+    var plazo = ya ? (dias <= 1 ? 'Hoy es el último día.' : 'Quedan ' + dias + ' días.') : (dias <= 1 ? 'Empieza mañana.' : 'Empieza en ' + dias + ' días: ve practicando.');
+    txt.textContent = base + plazo; sec.hidden = false;
+    if(!ya || !window.fetch) return;
+    fetch('https://laguna-swim-chrono-default-rtdb.firebaseio.com/races_leaderboard.json?orderBy="timestamp"&startAt=' + Date.UTC(a, m, 1, 6)).then(function(r){ return r.json(); }).then(function(d){
+      var g = null; Object.keys(d || {}).forEach(function(k){ var v = d[k]; if(v && v.swimStyle === 'aguas-n' + R.nivel && v.time >= 50 && v.nickname && (!g || v.time < g.time)) g = v; });
+      if(!g) return; var s = Math.floor(g.time / 100 * R.dist), nom = String(g.nickname).toUpperCase().replace(/[^A-ZÁÉÍÓÚÑ0-9 _-]/g, '').slice(0, 14);
+      txt.textContent = 'Va ganando ' + nom + ' con ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + '. ' + plazo + ' ¿Quién le gana?';
+    }).catch(function(){});
+  })();
+
   // Boton fijo "Inscríbete ahora": aparece al salir de la portada
   var flota = document.getElementById('ls-flota'), hero = raiz.querySelector('.ls-hero');
   if(flota && hero && 'IntersectionObserver' in window){
