@@ -1033,8 +1033,11 @@ async function arranca() {
 
 // ═══════════ PÓDIUM Y MURO DE PATROCINADORES ═══════════
 // Marcas del muro (hasta 6). Se alternan con el logo de Laguna Swim; los lugares libres dicen "Tu marca aquí".
-//   { nombre: 'Nombre de la marca', logo: 'img/marca.png' }   · logo es opcional y debe estar en img/ de esta página
-const PARED = [];
+//   { nombre: 'Nombre de la marca', logo: 'img/marca.png', hasta: '2027-12' }   · logo debe estar en img/ de esta página; hasta = último mes que aparece
+const PARED = [
+  { nombre: 'Mendoza Abogados', logo: 'img/muro-mendoza.png', hasta: '2027-01' }, // cortesía de enero
+  { nombre: 'Álvarez Impresores', logo: 'img/muro-alvarez.png', hasta: '2027-01' }, // cortesía de enero
+].filter(p => !p.hasta || new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 7) <= p.hasta);
 const PARED_LUGARES = 6;
 const PARED_IMG = PARED.slice(0, PARED_LUGARES).map(p => { const i = new Image(); if (p.logo && /^img\/[\w.-]+$/.test(p.logo)) i.src = p.logo; return i; });
 const PO = { on: false, x: 19.5, z: 11.6, y: 0, t: 0, quien: [], foto: null, gente: [] };
@@ -1046,8 +1049,8 @@ const paredTex = () => canvasTex(2048, 1216, (g, w, h) => {
   for (let j = 0; j < Y; j++) for (let i = 0; i < X; i++) {
     const x = (i + .5) * a, y = 164 + (j + .5) * b;
     if ((i + j) % 2 === 0) { if (logoListo) { const s = Math.min(a * .8 / logo.naturalWidth, b * .8 / logo.naturalHeight), lw = logo.naturalWidth * s, lh = logo.naturalHeight * s; g.drawImage(logo, x - lw / 2, y - lh / 2, lw, lh); } continue; }
-    const n = k++ % PARED_LUGARES, p = PARED[n], im = PARED_IMG[n];
-    if (p && im.complete && im.naturalWidth) { const s = Math.min(a * .82 / im.naturalWidth, b * .66 / im.naturalHeight), lw = im.naturalWidth * s, lh = im.naturalHeight * s; g.drawImage(im, x - lw / 2, y - lh / 2, lw, lh); }
+    const n = [0, 4, 3, 1, 2, 5][k++ % 6], p = PARED[n], im = PARED_IMG[n];
+    if (p && im.complete && im.naturalWidth) { const s = Math.min(a * .86 / im.naturalWidth, b * .8 / im.naturalHeight), lw = im.naturalWidth * s, lh = im.naturalHeight * s; g.globalCompositeOperation = 'multiply'; for (let q = 0; q < 2; q++) g.drawImage(im, x - lw / 2, y - lh / 2, lw, lh); g.globalCompositeOperation = 'source-over'; }
     else if (p) { g.fillStyle = '#0b2440'; g.font = '900 78px Archivo,Arial,sans-serif'; g.fillText(p.nombre, x, y, a * .86); }
     else { g.fillStyle = '#ffc62e'; g.beginPath(); g.roundRect(x - a * .42, y - b * .3, a * .84, b * .6, 26); g.fill(); g.fillStyle = '#0b2440'; g.font = '900 82px Archivo,Arial,sans-serif'; g.fillText('TU MARCA', x, y - 38, a * .74); g.fillText('AQUÍ', x, y + 48, a * .74); }
   }
