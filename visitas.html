@@ -22,6 +22,7 @@ button,select{font:700 16px Barlow,sans-serif;border-radius:10px;padding:10px 14
   <div class="fila"><select id="mes" aria-label="Mes"></select><button class="pri" id="copiar">Copiar reporte</button><button id="salir">Salir</button></div>
   <div class="kpis"><div class="card"><b id="kV">0</b><span>visitas en el mes</span></div><div class="card"><b id="kP">0</b><span>dispositivos por día, en promedio</span></div><div class="card"><b id="kM">0</b><span>toques a marcas</span></div></div>
   <div class="card"><h2>Visitas por día</h2><div class="dias" id="dias"></div><div class="eje"><span>1</span><span id="ult"></span></div></div>
+  <div class="card"><h2>Juego Aguas Abiertas</h2><table id="tJ"></table></div>
   <div class="card"><h2>Toques por marca</h2><table id="tM"></table></div>
   <div class="card"><h2>Páginas más vistas</h2><table id="tP"></table></div>
   <p class="nota" id="nota">Tus visitas desde este dispositivo no se cuentan.</p>
@@ -43,15 +44,20 @@ function resumen(ym){var r={v:0,p:0,n:0,m:{},g:{},d:[]},tot=new Date(+ym.slice(0
 function tabla(el,o,vacio){el.textContent='';var ks=Object.keys(o).sort(function(a,b){return o[b]-o[a]}).slice(0,10);
   if(!ks.length){el.insertRow().insertCell().textContent=vacio;return}
   ks.forEach(function(k){var f=el.insertRow();f.insertCell().textContent=bonito(k);f.insertCell().textContent=num(o[k])})}
+var JUEGO=[['p_aguas-jugador','Jugadores del mes (dispositivos)'],['p_aguas-partida','Partidas empezadas'],['p_aguas-llegada','Llegadas a la meta'],['p_aguas-foto','Fotos del pódium'],['p_aguas-reta','Retos a un amigo']];
+function esJuego(k){return k.slice(0,8)==='p_aguas-'&&k!=='p_aguas-abiertas'}
+function juego(r){var t=$('tJ');t.textContent='';JUEGO.forEach(function(j){var f=t.insertRow();f.insertCell().textContent=j[1];f.insertCell().textContent=num(r.g[j[0]]||0)})}
 function pintar(){var ym=$('mes').value,r=resumen(ym),mx=Math.max.apply(null,r.d.concat(1));
   $('kV').textContent=num(r.v);$('kP').textContent=num(r.prom);$('kM').textContent=num(Object.values(r.m).reduce(function(a,b){return a+b},0));
   $('dias').textContent='';r.d.forEach(function(v,i){var b=document.createElement('i');b.style.height=(v/mx*100)+'%';b.title='Día '+(i+1)+': '+v;$('dias').appendChild(b)});$('ult').textContent=r.d.length;
-  tabla($('tM'),r.m,'Sin toques este mes');tabla($('tP'),r.g,'Sin visitas este mes')}
+  juego(r);var pg={};Object.keys(r.g).forEach(function(k){if(!esJuego(k))pg[k]=r.g[k]});
+  tabla($('tM'),r.m,'Sin toques este mes');tabla($('tP'),pg,'Sin visitas este mes')}
 function llenar(){var s={};s[hoy().slice(0,7)]=1;Object.keys(D).forEach(function(k){s[k.slice(0,7)]=1});var a=$('mes').value;
   $('mes').textContent='';Object.keys(s).filter(function(k){return /^20\d\d-\d\d$/.test(k)}).sort().reverse().forEach(function(k){$('mes').add(new Option(nom(k),k))});if(a&&s[a])$('mes').value=a;pintar()}
 $('mes').onchange=pintar;
 $('copiar').onclick=function(){var ym=$('mes').value,r=resumen(ym),t='lagunaswim.net · '+nom(ym)+'\nVisitas: '+num(r.v)+'\nDispositivos por día, en promedio: '+num(r.prom);
   Object.keys(r.m).sort(function(a,b){return r.m[b]-r.m[a]}).forEach(function(k){t+='\n'+bonito(k)+': '+num(r.m[k])+' toques'});
+  t+='\n\nJuego Aguas Abiertas';JUEGO.forEach(function(j){t+='\n'+j[1]+': '+num(r.g[j[0]]||0)});
   navigator.clipboard.writeText(t).then(function(){$('copiar').textContent='Copiado ✓';setTimeout(function(){$('copiar').textContent='Copiar reporte'},1800)})};
 function mostrar(datos){D=datos||{};$('gate').classList.add('hidden');$('app').classList.remove('hidden');llenar()}
 if(window.firebase){
