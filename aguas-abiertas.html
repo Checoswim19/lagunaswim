@@ -685,6 +685,7 @@ const letrero = (w, h, txt, sub, fondo = '#f7f9fb', tinta = '#12306e', acento = 
   g.fillStyle = tinta; g.font = `900 ${h * .5}px Archivo,Arial,sans-serif`; g.fillText(txt, x, h * (sub ? .4 : .53)); if (sub) { g.fillStyle = acento; g.font = `800 ${h * .17}px Archivo,Arial,sans-serif`; g.fillText(sub, x, h * .77, w - h * 2.1); } });
 
 function recorrido(g, n, mar, sd, alt) {
+  for (const t of PO.tx) t.dispose(); PO.tx = [];
   // puntos del circuito
   const P = W.P = [n.ini, ...n.b, n.fin], L = W.L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); W.largo = L[L.length - 1];
   const norm = (x, z) => { const l = Math.hypot(x, z) || 1; return [x / l, z / l]; };
@@ -713,6 +714,8 @@ function recorrido(g, n, mar, sd, alt) {
     const t = new THREE.Mesh(new THREE.TubeGeometry(c, 60, .62, 18), std({ map: tb, roughness: .38 })); t.castShadow = true; G.add(t);
     const mk = (x, s, z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(5.9, 1.42), std({ map: letrero(1024, 246, x, s), roughness: .5, side: THREE.DoubleSide })); m.position.set(0, H - 1.9, z); m.rotation.y = ry; G.add(m); };
     mk('META', 'LAGUNA SWIM · AGUAS ABIERTAS', -.66, Math.PI); mk('META', 'FUERTES Y VALIENTES · JOSUÉ 1:9', .66, 0);
+    // manta de marcas colgada del arco, por los dos lados
+    if (PARED.length) { const t = mantaTex(1536, 324), mm = std({ map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .12, roughness: .55 }); for (const k of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 1.6), mm); m.position.set(0, 2.36, k * .6); m.rotation.y = k < 0 ? Math.PI : 0; G.add(m); } }
     const q = punto(W.largo - 1), nd = norm(q.dx, q.dz + 1); G.position.set(ax, 0, az); G.rotation.y = Math.atan2(nd[0], nd[1]); g.add(G); W.arco = { x: ax, z: az, hw, d: nd }; }
   // playa: público, sombrillas, banderas, Checo
   const L1 = [], L2 = [], col = ['#e9b83a', '#1e6fb8', '#f2f2ee', '#c93a2c', '#16181d', '#3aa39a', '#e9e2cf'];
@@ -723,12 +726,12 @@ function recorrido(g, n, mar, sd, alt) {
   for (let i = 0; i < 9; i++) { const x = i < 5 ? -3 - i * 4.2 : 25.5 + (i - 5) * 3.6, z = 11 + (i % 2), y = alt(x, z); som.push([new THREE.CylinderGeometry(.03, .04, 4.4, 6), '#ddd', M4(x, y + 2.1, z)]); const f = new THREE.PlaneGeometry(.95, 2.9, 3, 8), p = f.attributes.position; for (let k = 0; k < p.count; k++) { const v = p.getY(k) / 2.9 + .5; p.setX(k, (p.getX(k) + .475) * (.55 + .45 * Math.sin(v * 2.6 + .3))); p.setZ(k, Math.sin(p.getX(k) * 3 + v * 2) * .1); } f.computeVertexNormals(); som.push([f, ['#d9b24c', '#0f2f55', '#16181d'][i % 3], M4(x + .04, y + 2.8, z)]); }
   const sm = new THREE.Mesh(fusionar(som), std({ vertexColors: true, roughness: .75, side: THREE.DoubleSide })); sm.castShadow = true; sm.receiveShadow = true; g.add(sm);
   crearPodio(g, alt);
-  // vallas del patrocinador: dos inflables en el agua y dos en la playa
+  // vallas: un inflable por marca a lo largo del circuito, y dos en la playa (todas las marcas y la invitación)
   { const vm = std({ map: vallaTex(), roughness: .5 }), neg = std({ color: '#0b2440', roughness: .45 });
-    const pone = (x, z, mira, flota, k, alza = 0) => { const G = new THREE.Group(), y = flota ? 1.35 : 1.2; const c = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.15, .5), neg); c.position.y = y; c.castShadow = true; G.add(c); for (const s of [1, -1]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(5, 1.875), vm); q.position.set(0, y, s * .262); if (s < 0) q.rotation.y = Math.PI; G.add(q); } if (flota) { const t = new THREE.Mesh(new THREE.CapsuleGeometry(.42, 4.9, 6, 16), neg); t.rotation.z = Math.PI / 2; t.position.y = .1; G.add(t); } G.scale.setScalar(k); g.add(G); const a = Math.atan2(mira[0] - x, mira[1] - z); if (flota) W.flota.push({ g: G, x, z, b: 0, h: -a }); else { G.position.set(x, alt(x, z) + alza, z); G.rotation.y = a; } };
-    const u = punto(Math.min(24, W.largo * .16)); pone(u.x - u.dz * 4.7, u.z + u.dx * 4.7, [n.ini[0], n.ini[1]], true, 1);
-    const v = punto(W.largo * .62), v0 = punto(W.largo * .62 - 22); pone(v.x - v.dz * 7, v.z + v.dx * 7, [v0.x, v0.z], true, 1.15);
-    pone(9, 18.2, [9, -12], false, 1.15, 2.1); pone(-4, 10.2, [2, -14], false, .85, 0); for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, 5.4, 10), neg); p.position.set(9 + s * 2.4, alt(9, 18.2) + 2.2, 18.4); p.castShadow = true; g.add(p); } }
+    const pone = (x, z, mira, flota, k, alza = 0, m2 = vm) => { const G = new THREE.Group(), y = flota ? 1.35 : 1.2; const c = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.15, .5), neg); c.position.y = y; c.castShadow = true; G.add(c); for (const s of [1, -1]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(5, 1.875), m2); q.position.set(0, y, s * .262); if (s < 0) q.rotation.y = Math.PI; G.add(q); } if (flota) { const t = new THREE.Mesh(new THREE.CapsuleGeometry(.42, 4.9, 6, 16), neg); t.rotation.z = Math.PI / 2; t.position.y = .1; G.add(t); } G.scale.setScalar(k); g.add(G); const a = Math.atan2(mira[0] - x, mira[1] - z); if (flota) W.flota.push({ g: G, x, z, b: 0, valla: true, h: -a }); else { G.position.set(x, alt(x, z) + alza, z); G.rotation.y = a; } };
+    const N = Math.min(PARED.length, PARED_LUGARES), V = N || 2, tm = (t) => std({ map: t, roughness: .5 }), estorba = (x, z) => n.b.some(b => Math.hypot(b[0] - x, b[1] - z) < 7) || [.36, .47, .7].some(k => { const q = punto(W.largo * k); return n.hid && Math.hypot(q.x - q.dz * 5 - x, q.z + q.dx * 5 - z) < 8; }) || Math.hypot(W.arco.x - x, W.arco.z - z) < 11 || W.flota.some(o => o.valla && Math.hypot(o.x - x, o.z - z) < 13) || alt(x, z) > -.7;
+    for (let i = 0; i < V; i++) { const d0 = lerp(Math.min(20, W.largo * .12), W.largo * .9, V > 1 ? i / (V - 1) : 0); let p = null; for (let k = 0; k < 24 && !p; k++) { const q = punto(d0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 2.5), x = q.x - q.dz * 4.8, z = q.z + q.dx * 4.8; if (!estorba(x, z)) p = { x, z, q }; } if (p) pone(p.x, p.z, [p.x - p.q.dx * 20 - p.q.dz * -5, p.z - p.q.dz * 20 - p.q.dx * 5], true, 1, 0, N ? tm(inflableTex(i)) : vm); }
+    pone(9, 18.2, [9, -12], false, 1.15, 2.1, N && !PATROCINADOR.nombre ? tm(mantaTex(1024, 384)) : vm); pone(-4, 10.2, [2, -14], false, .85, 0); for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, 5.4, 10), neg); p.position.set(9 + s * 2.4, alt(9, 18.2) + 2.2, 18.4); p.castShadow = true; g.add(p); } }
   // kayaks y lanchas de seguridad
   const casco = (Lg, An, Al, punta, pr) => { const N = 22, M = 12, p = [], I = []; for (let i = 0; i <= N; i++) { const t = i / N * 2 - 1, w = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(t), punta)), .6) * An / 2, al = Al * (1 + .35 * t * t); for (let j = 0; j <= M; j++) { const a = Math.PI * j / M; p.push(-Math.cos(a) * w, -Math.pow(Math.sin(a), .7) * pr * (1 - .6 * t * t) + (al - Al) + Al * .5, t * Lg / 2); } } for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j; I.push(a, a + 1, a + M + 1, a + 1, a + M + 2, a + M + 1); } const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); G.setIndex(I); G.computeVertexNormals(); return G; };
   const persona = (x, y, z, ry, s = .82) => [GEO.parado.clone(), '#fff', M4(x, y, z, 0, ry, 0, s)];
@@ -1036,11 +1039,11 @@ async function arranca() {
 
 // ═══════════ PÓDIUM Y MURO DE PATROCINADORES ═══════════
 // Marcas del muro (hasta 6). Se alternan con el logo de Laguna Swim; los lugares libres dicen "Tu marca aquí".
-//   { nombre: 'Nombre de la marca', logo: 'img/marca.png', hasta: '2027-12' }   · logo debe estar en img/ de esta página; hasta = último mes que aparece
+//   { nombre: 'Nombre de la marca', logo: 'img/marca.png', hasta: '2027-12' }   · logo debe estar en img/ de esta página; fondo: true si el logo trae su propio color de fondo; hasta = último mes que aparece
 const PARED = [
   { nombre: 'Mendoza Abogados', logo: 'img/muro-mendoza.png', hasta: '2027-01' }, // cortesía de enero
   { nombre: 'Álvarez Impresores', logo: 'img/muro-alvarez.png', hasta: '2027-01' }, // cortesía de enero
-  { nombre: 'Súper Chikis', logo: '', hasta: '2027-01' }, // cortesía de enero · falta su logo: mientras, sale el nombre
+  { nombre: 'Super Chiquis', logo: 'img/muro-chiquis.png', hasta: '2027-01', fondo: true }, // cortesía de enero
   { nombre: 'Margo', logo: 'img/muro-margo.png', hasta: '2027-01' }, // cortesía de enero
   { nombre: 'Lagunero Primero', logo: 'img/muro-lagunero.png', hasta: '2027-01' }, // cortesía de enero
   { nombre: 'El Rincón de la Noa', logo: 'img/muro-rincon.png', hasta: '2027-01' }, // cortesía de enero
@@ -1048,8 +1051,18 @@ const PARED = [
 const PARED_LUGARES = 6;
 const PARED_IMG = PARED.slice(0, PARED_LUGARES).map(p => { const i = new Image(); if (p.logo && /^img\/[\w.-]+$/.test(p.logo)) { i.onload = repintaPared; i.src = p.logo; } return i; });
 // Si un logo llega tarde (internet lento), el muro se vuelve a pintar
-function repintaPared() { const m = PO.mt; if (!m) return; pintaPared(m.image.getContext('2d'), m.image.width, m.image.height); m.needsUpdate = true; }
-const PO = { on: false, x: 19.5, z: 11.6, y: 0, t: 0, quien: [], foto: null, gente: [] };
+function repintaPared() { for (const m of PO.tx) { m.pinta(m.image.getContext('2d'), m.image.width, m.image.height); m.needsUpdate = true; } }
+const texMarcas = (w, h, fn) => { const t = canvasTex(w, h, fn); t.pinta = fn; PO.tx.push(t); return t; };
+// Pinta la marca n centrada en (x, y), dentro de a × b
+function pintaMarca(g, n, x, y, a, b) {
+  const p = PARED[n], im = PARED_IMG[n]; if (!p) return; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (im.complete && im.naturalWidth) { const s = Math.min(a / im.naturalWidth, b / im.naturalHeight), lw = im.naturalWidth * s, lh = im.naturalHeight * s; if (!p.fondo) g.globalCompositeOperation = 'multiply'; g.drawImage(im, x - lw / 2, y - lh / 2, lw, lh); g.globalCompositeOperation = 'source-over'; }
+  else { const q = p.nombre.split(' '), t = q.length > 1 ? [q.slice(0, Math.ceil(q.length / 2)).join(' '), q.slice(Math.ceil(q.length / 2)).join(' ')] : q, k = Math.min(b * .42, a * .2); g.fillStyle = '#0b2440'; g.font = `900 ${k}px Archivo,Arial,sans-serif`; t.forEach((v, l) => g.fillText(v, x, y + (l - (t.length - 1) / 2) * k, a)); }
+}
+// Inflable del agua: una marca. Manta: todas las marcas en 3 × 2 (arco de meta y valla grande de la playa)
+const inflableTex = (n) => texMarcas(768, 288, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#0b2440'; g.fillRect(0, h * .83, w, h * .17); pintaMarca(g, n, w / 2, h * .415, w * .9, h * .73); g.fillStyle = '#fff'; g.font = '800 34px Archivo,Arial,sans-serif'; g.fillText('APOYA A LAGUNA SWIM', w / 2, h * .92); });
+const mantaTex = (w, h) => texMarcas(w, h, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffc62e'; g.fillRect(0, 0, w, h * .03); g.fillRect(0, h * .97, w, h * .03); const N = Math.min(PARED.length, PARED_LUGARES), c = Math.min(3, N), f = Math.ceil(N / c); for (let i = 0; i < N; i++) pintaMarca(g, i, w * ((i % c) + .5) / c, h * (.04 + .92 * ((i / c | 0) + .5) / f), w / c * .9, h * .92 / f * .92); });
+const PO = { tx: [], on: false, x: 19.5, z: 11.6, y: 0, t: 0, quien: [], foto: null, gente: [] };
 const POSES = { 1: 'gana', 2: 'saluda', 3: 'saluda', 4: 'gana' };
 function pintaPared(g, w, h) {
   g.fillStyle = '#e4e9ed'; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -1059,13 +1072,12 @@ function pintaPared(g, w, h) {
   for (let j = 0; j < Y; j++) for (let i = 0; i < X; i++) {
     const x = (i + .5) * a, y = 164 + (j + .5) * b;
     const n = ORDEN[j][i]; if (n < 0) { if (logoListo) { const s = Math.min(a * .8 / logo.naturalWidth, b * .8 / logo.naturalHeight), lw = logo.naturalWidth * s, lh = logo.naturalHeight * s; g.drawImage(logo, x - lw / 2, y - lh / 2, lw, lh); } continue; }
-    const p = PARED[n], im = PARED_IMG[n];
-    if (p && im.complete && im.naturalWidth) { const s = Math.min(a * .86 / im.naturalWidth, b * .8 / im.naturalHeight), lw = im.naturalWidth * s, lh = im.naturalHeight * s; g.globalCompositeOperation = 'multiply'; for (let q = 0; q < 2; q++) g.drawImage(im, x - lw / 2, y - lh / 2, lw, lh); g.globalCompositeOperation = 'source-over'; }
-    else if (p) { g.fillStyle = '#0b2440'; g.font = '900 88px Archivo,Arial,sans-serif'; const q = p.nombre.split(' '), t = q.length > 1 ? [q.slice(0, Math.ceil(q.length / 2)).join(' '), q.slice(Math.ceil(q.length / 2)).join(' ')] : q; t.forEach((v, l) => g.fillText(v, x, y + (l - (t.length - 1) / 2) * 88, a * .86)); }
+    const p = PARED[n];
+    if (p) pintaMarca(g, n, x, y, a * .86, b * .8);
     else { g.fillStyle = '#ffc62e'; g.beginPath(); g.roundRect(x - a * .4, y - b * .36, a * .8, b * .72, 26); g.fill(); g.fillStyle = '#0b2440'; g.font = '900 72px Archivo,Arial,sans-serif'; g.fillText('TU MARCA', x, y - 34, a * .7); g.fillText('AQUÍ', x, y + 40, a * .7); }
   }
 }
-const paredTex = () => PO.mt = canvasTex(2048, 1216, pintaPared);
+const paredTex = () => PO.mt = texMarcas(2048, 1216, pintaPared);
 // Las mismas marcas, en el menú y al terminar
 for (const e of document.querySelectorAll('.gracias')) { if (!PARED.length) continue; e.hidden = false; const u = e.querySelector('ul'); for (const p of PARED.slice(0, PARED_LUGARES)) { const l = document.createElement('li'); if (p.logo) { const i = new Image(); i.alt = p.nombre; i.onerror = () => { l.textContent = p.nombre; }; i.src = p.logo; l.append(i); } else l.textContent = p.nombre; u.append(l); } }
 // lugar: [desplazamiento, altura]. Visto de frente: 2.º a la izquierda y 3.º a la derecha
