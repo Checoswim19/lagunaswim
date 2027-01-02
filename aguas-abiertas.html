@@ -43,6 +43,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--boya);outline-offse
 .acc{position:absolute;right:calc(var(--sr) + 16px);bottom:calc(var(--sb) + 22px);width:182px;height:140px}
 .acc button{pointer-events:auto;touch-action:none;position:absolute;border-radius:50%;font-weight:800;transition:transform .12s,opacity .2s;box-shadow:0 4px 18px rgba(4,16,32,.45)}
 #bResp{right:0;bottom:0;width:106px;height:106px;background:#fff;color:var(--marino);font-size:17px}#bVer{left:0;bottom:44px;width:78px;height:78px;background:var(--boya);color:#231a00;font-size:19px}.acc .usa{transform:scale(.9);opacity:.6}
+#vMov{grid-column:1/3}#vMov small{display:block;font-size:13px;font-weight:600;opacity:.85}#movM{max-width:470px;font-size:15px;font-weight:650;color:var(--boya)}#movM:empty{display:none}
+#guiaM{display:none;position:absolute;left:50%;bottom:calc(var(--sb) + 20px);transform:translateX(-50%);width:min(88vw,400px)}.mov #guiaM{display:block}.mov #palanca,.mov .acc,.mov #bCam{display:none}.mov .num{bottom:calc(var(--sb) + 74px)}
+#riel{position:relative;height:38px;border-radius:19px;background:rgba(6,24,46,.55);display:flex;justify-content:space-between;overflow:hidden;font-size:14px;font-weight:750}#riel span{width:27%;display:grid;place-items:center;background:rgba(255,255,255,.14);transition:background .15s,color .15s}#riel.i span:first-child,#riel.d span:last-of-type{background:#fff;color:var(--marino);text-shadow:none}
+#puntoM{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(4,16,32,.6)}#riel.v #puntoM{background:var(--boya)}
 #aviso{position:fixed;left:16px;right:16px;top:33%;text-align:center;font:900 clamp(26px,7.4vw,46px)/1.08  Archivo,system-ui,sans-serif;font-stretch:110%;text-shadow:0 2px 16px rgba(4,16,32,.75);opacity:0;pointer-events:none;text-wrap:balance}#aviso.on{opacity:1;animation:entra .28s cubic-bezier(.2,1.5,.4,1)}@keyframes entra{from{transform:scale(.8);opacity:0}}
 #coach{position:fixed;left:50%;top:calc(var(--st) + 206px);transform:translate(-50%,-8px);opacity:0;transition:.25s;pointer-events:none;width:max-content;max-width:84vw;background:#fff;color:var(--marino);font-weight:650;border-radius:16px;padding:8px 15px}#coach.on{opacity:1;transform:translate(-50%,0)}#coach b{color:#0f6fb0}
 .panel{position:fixed;inset:0;display:none;flex-direction:column;padding:calc(var(--st) + 22px) calc(var(--sr) + 20px) calc(var(--sb) + 18px) calc(var(--sl) + 20px);overflow-y:auto}.panel.on{display:flex}
@@ -74,7 +78,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--boya);outline-offse
 @media (min-width:800px){#fin.conPodio{background:linear-gradient(90deg,rgba(6,22,42,.95),rgba(6,22,42,.8) 34%,rgba(6,22,42,0) 56%)}#podio{bottom:3vh}}
 @media (hover:hover) and (pointer:fine){.tec{display:block}}
 @media (min-width:800px){#niveles{width:470px}#menu{background:linear-gradient(90deg,rgba(6,22,42,.85),rgba(6,22,42,0) 62%)}}
-@media (max-height:520px){#niveles{grid-template-columns:repeat(2,minmax(0,1fr));width:auto;max-width:760px}.num{bottom:auto;font-size:30px}#hR{left:50%;top:14px;transform:translateX(-110%)}#hM{right:auto;left:50%;top:14px;transform:translateX(15%)}#coach{top:64px}#aviso{top:22%}#menu h1{font-size:44px}}
+@media (max-height:520px){.mov .num{bottom:auto}#niveles{grid-template-columns:repeat(2,minmax(0,1fr));width:auto;max-width:760px}.num{bottom:auto;font-size:30px}#hR{left:50%;top:14px;transform:translateX(-110%)}#hM{right:auto;left:50%;top:14px;transform:translateX(15%)}#coach{top:64px}#aviso{top:22%}#menu h1{font-size:44px}}
 @media (prefers-reduced-motion:reduce){#aviso.on,#carga i{animation:none}}
 </style>
 </head>
@@ -86,6 +90,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--boya);outline-offse
   <div class="num" id="hR"></div><div class="num" id="hM"></div>
   <div id="palanca" aria-label="Palanca de dirección"><div id="perilla"></div></div>
   <div class="acc"><button id="bVer">Ver</button><button id="bResp">Respirar</button></div>
+  <div id="guiaM"><div id="riel" aria-hidden="true"><span>Respira</span><span>Respira</span><i id="puntoM"></i></div></div>
 </div>
 <div id="aviso" role="status"></div>
 <div id="coach"><b>Checo:</b> <span></span></div>
@@ -94,12 +99,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--boya);outline-offse
   <button id="duelo" class="av" hidden><b></b><span></span></button><button id="retoMes" class="av" hidden><b></b><span></span></button>
   <div class="arr"><button id="bTabla">Tabla de mejores tiempos</button><label for="apodoM">Tu nombre para la tabla</label><input id="apodoM" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"></div>
   <div id="quien" class="par" role="group" aria-label="Quién nada"><button id="qH">Nadador</button><button id="qM">Nadadora</button></div>
-  <div id="vistas" class="par" role="group" aria-label="Vista del juego"><button id="vAtras">Desde atrás</button><button id="vOjos">En tus ojos</button></div>
+  <div id="vistas" class="par" role="group" aria-label="Vista del juego"><button id="vAtras">Desde atrás</button><button id="vOjos">En tus ojos</button><button id="vMov" hidden>Mueve tu celular<small>Se juega sin tocar la pantalla</small></button></div><p id="movM" role="status"></p>
   <div id="niveles"></div>
   <p class="tec">Teclado: flechas o WASD para nadar, R respirar, F ver al frente, C cambiar de vista, P pausa.</p>
   <div class="gracias" hidden><p>Gracias a quienes nos apoyan</p><ul></ul></div>
   <div class="pie"><a class="patL" style="min-height:44px;padding:0 14px;border-radius:22px;background:var(--boya);color:#231a00;font-size:15px;font-weight:700;display:grid;place-items:center" target="_blank" rel="noopener">¿Quieres aparecer en el juego?</a><button id="bSon"></button><button id="bCal"></button><button id="bCasa">Volver a Laguna Swim</button></div></div>
-<div id="pausa" class="panel"><h2>En pausa</h2><p>Palanca a los lados para girar, arriba para apretar el ritmo. <b>Ver</b> te apunta a la boya. Rodéala por fuera, siguiendo la flecha. El botón <b>Vista</b> cambia entre verte desde atrás y nadar con tus propios ojos.</p><button class="bt p" id="bSeguir">Seguir nadando</button><button class="bt" id="bReini">Empezar de nuevo</button><button class="bt" id="bSalir">Salir al menú</button></div>
+<div id="pausa" class="panel"><h2>En pausa</h2><p>Palanca a los lados para girar, arriba para apretar el ritmo. <b>Ver</b> te apunta a la boya. Rodéala por fuera, siguiendo la flecha. El botón <b>Vista</b> cambia entre verte desde atrás y nadar con tus propios ojos.</p><p id="pausaMov" hidden><b>Mueve tu celular:</b> gíralo a un lado para respirar, súbelo para ver la boya e inclínalo como volante para dar vuelta. No tocas la pantalla al nadar. Si te cambias de posición, espera unos segundos y la vista se centra sola.</p><button class="bt p" id="bSeguir">Seguir nadando</button><button class="bt" id="bReini">Empezar de nuevo</button><button class="bt" id="bSalir">Salir al menú</button></div>
 <div id="fin" class="panel"><p id="finR">Nuevo récord personal</p><h2 id="finT"></h2><p id="finS"></p><div id="finD"></div><p id="finDuelo" hidden></p><form id="guarda" autocomplete="off"><label for="apodo">Tu tiempo aún no está en la tabla. Escribe tu nombre:</label><input id="apodo" maxlength="14" autocapitalize="characters" spellcheck="false" enterkeyhint="done"><button type="submit">Guardar</button><p id="guardaM" role="status"></p></form><button class="bt p" id="bFoto" hidden>Compartir mi foto del pódium</button><a class="bt" id="bWa" target="_blank" rel="noopener" style="background:#25d366;color:#06240f">Reta a un amigo por WhatsApp</a><div id="lugar" hidden><p id="lugarT" role="status"></p><button class="bt" id="bLugar" style="background:#fff;color:var(--marino)">Ver la tabla</button></div><button class="bt" id="bSig">Siguiente distancia</button><button class="bt" id="bOtra">Nadar otra vez</button><button class="bt" id="bMenu">Elegir distancia</button><div class="gracias" hidden><p>Gracias a quienes nos apoyan</p><ul></ul></div></div>
 <form id="nombre" class="panel" autocomplete="off"><h2>¿Cómo te<br>llamas?</h2><p>Así tu tiempo aparece en la tabla del mes. Usa tu nombre o un apodo; lo puede ver cualquiera.</p><input id="apodoN" maxlength="14" aria-label="Tu nombre o apodo" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><p id="nombreM" role="status"></p><button class="bt p" type="submit">Guardar y nadar</button><button class="bt" type="button" id="bSinNom">Nadar sin nombre</button></form>
 <div id="tabla" class="panel"><h2>Mejores<br>tiempos</h2><p id="tablaS"></p><div id="tabs"></div><ul id="filas"></ul><div id="patro"></div><button class="bt" id="bMes"></button><button class="bt" id="bTablaX">Volver</button></div>
@@ -849,7 +854,7 @@ const mueve = (e) => { const r = zona.getBoundingClientRect(), R = r.width / 2; 
 zona.addEventListener('pointerdown', e => { pal.on = true; pal.id = e.pointerId; try { zona.setPointerCapture(e.pointerId); } catch (x) {} mueve(e); e.preventDefault(); }); zona.addEventListener('pointermove', e => { if (pal.on && e.pointerId === pal.id) mueve(e); });
 const suelta = () => { pal.on = false; pal.x = pal.y = 0; perilla.style.transform = ''; }; for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) zona.addEventListener(k, suelta);
 $('bResp').addEventListener('pointerdown', e => { e.preventDefault(); respirar(); }); $('bVer').addEventListener('pointerdown', e => { e.preventDefault(); mirar(); });
-function respirar() { const t = U.uTime.value; if (J.modo !== 'nado' || J.pausa || t - J.tResp < .8) return; J.tResp = t; J.o2 = Math.min(100, J.o2 + 35); if (OJ.on) respiraOjos(); son.aire(); $('bResp').classList.add('usa'); setTimeout(() => $('bResp').classList.remove('usa'), 700); }
+function respirar() { const t = U.uTime.value; if (J.modo !== 'nado' || J.pausa || t - J.tResp < .8) return; J.tResp = t; J.o2 = Math.min(100, J.o2 + 35); if (enMov()) J.deriva *= .5; else if (OJ.on) respiraOjos(); son.aire(); $('bResp').classList.add('usa'); setTimeout(() => $('bResp').classList.remove('usa'), 700); }
 function objetivo() { const b = W.boyas[J.boya]; return b ? { x: b.x + b.o[0] * 3.4, z: b.z + b.o[1] * 3.4 } : { x: W.arco.x, z: W.arco.z + 1 }; }
 function mirar() { const t = U.uTime.value; if (J.modo !== 'nado' || J.pausa || t - J.tMira < .9) return; J.tMira = t; J.deriva = 0; J.lado = Math.random() < .5 ? -1 : 1; $('bVer').classList.add('usa'); setTimeout(() => $('bVer').classList.remove('usa'), 700); }
 function golpe(t) { if (U.uTime.value < J.inv) return; J.vidas--; J.inv = U.uTime.value + 2.5; J.freno = 1.4; son.golpe(); coach(elige(COACH.golpe), true); aviso(t); if (J.vidas <= 0) terminar(false); }
@@ -871,22 +876,22 @@ function pasoPodio(dt) {
 }
 function brincaPublico(t) { if (W.publico[0] && cuadro % 2 === 0) { const im = W.publico[0]; W.pubM.forEach((m, i) => { _m.copy(m); _m.elements[13] += Math.abs(Math.sin(t * 5.2 + i * 1.7)) * .16; im.setMatrixAt(i, _m); }); im.instanceMatrix.needsUpdate = true; W.checo.position.y = W.alt(W.checo.position.x, W.checo.position.z) + Math.abs(Math.sin(t * 5)) * .14; } }
 function paso(dt) {
-  const n = W.n, t = U.uTime.value, nad = J.modo === 'nado';
+  const n = W.n, t = U.uTime.value, nad = J.modo === 'nado', mv = enMov(); if (mv) pasoMov(dt);
   if (J.modo === 'cuenta') { const a = Math.ceil(J.cd); J.cd -= dt; const b = Math.ceil(J.cd); if (b !== a && b <= 3) { if (b > 0) { aviso(String(b), 900); son.pip(440); } else { aviso('¡A nadar!', 1100); son.bocina(); J.modo = 'nado'; J.tMira = t; if (OJ.on) tipsOjos(); else setTimeout(() => coach(elige(COACH.sale), true), 900); } } }
   if (PO.on) return pasoPodio(dt);
   // jugador
   let vel = 0, cad = .55;
   if (nad) {
-    let ix = pal.x + ((T.arrowright || T.d) ? 1 : 0) - ((T.arrowleft || T.a) ? 1 : 0), iy = pal.y + ((T.arrowdown || T.s) ? 1 : 0) - ((T.arrowup || T.w) ? 1 : 0); ix = clamp(ix, -1, 1); iy = clamp(iy, -1, 1);
+    let ix = pal.x + ((T.arrowright || T.d) ? 1 : 0) - ((T.arrowleft || T.a) ? 1 : 0), iy = pal.y + ((T.arrowdown || T.s) ? 1 : 0) - ((T.arrowup || T.w) ? 1 : 0); if (mv) ix += MOV.vol; ix = clamp(ix, -1, 1); iy = clamp(iy, -1, 1);
     const esfObj = iy < 0 ? .85 - iy * .15 : .85 - iy * .5; J.esf += (esfObj - J.esf) * Math.min(1, dt * 2.5); J.freno = Math.max(0, J.freno - dt);
     yo.h += ix * Math.abs(ix) * 1.25 * dt;
     if (t - J.tMira > 3.4) J.deriva = Math.min(.17, J.deriva + dt * .035); yo.h += J.deriva * J.lado * dt * (Math.abs(ix) > .15 ? .45 : 1);
     if (t - J.tMira < .95) { const o = objetivo(); yo.h += clamp(difA(Math.atan2(o.x - yo.x, -(o.z - yo.z)), yo.h), -1.2, 1.2) * dt * 1.7; }
-    vel = V0 * J.esf / .85 * (t - J.tResp < .5 ? .9 : 1) * (t - J.tMira < .5 ? .84 : 1) * (J.freno > 0 ? .5 : 1); cad = .32 + J.esf * .52;
+    vel = V0 * J.esf / .85 * (t - J.tResp < .5 ? .9 : 1) * (t - J.tMira < .5 ? .84 : 1) * (J.freno > 0 ? .5 : 1) * (mv && MOV.fuera > 1.2 ? .7 : 1); cad = .32 + J.esf * .52;
     yo.v += (vel - yo.v) * Math.min(1, dt * 3);
     if (n.corr) { J.tCorr -= dt; if (J.tCorr <= 0) { J.tCorr = 9 + Math.random() * 6; const a = Math.random() * 6.28; J.corrObj.set(Math.cos(a), Math.sin(a)).multiplyScalar(n.corr * (.55 + Math.random() * .6)); } J.corr.lerp(J.corrObj, dt * .35); }
     yo.x += (Math.sin(yo.h) * yo.v + J.corr.x) * dt; yo.z += (-Math.cos(yo.h) * yo.v + J.corr.y) * dt;
-    J.o2 -= n.o2 * (.35 + .65 * Math.pow(J.esf / .85, 2)) * dt; if (J.o2 < 26 && t - coachT > 3.5) coach(elige(COACH.aire), true); if (J.o2 <= 0) { J.o2 = 45; golpe('¡Te faltó aire!'); }
+    if (!mv || MOV.r < .6) J.o2 -= n.o2 * (.35 + .65 * Math.pow(J.esf / .85, 2)) * dt; if (J.o2 < 26 && t - coachT > 3.5) coach(elige(COACH.aire), true); if (J.o2 <= 0) { J.o2 = 45; golpe('¡Te faltó aire!'); }
     if (J.deriva > .12 && t - J.tAvisa > 8) { J.tAvisa = t; coach(elige(COACH.chueco), true); } if (t - coachT > 14) coach(elige(COACH.animo));
     // orilla
     if (W.sd(yo.x, yo.z) > -3) { const e = 1, s = W.sd(yo.x, yo.z), gx = W.sd(yo.x + e, yo.z) - s, gz = W.sd(yo.x, yo.z + e) - s, l = Math.hypot(gx, gz) || 1; yo.x -= gx / l * (s + 3); yo.z -= gz / l * (s + 3); }
@@ -904,7 +909,7 @@ function paso(dt) {
     const o = objetivo(); J.prog = Math.max(J.prog, clamp(W.L[Math.min(J.boya + 1, W.L.length - 1)] - Math.hypot(o.x - yo.x, o.z - yo.z), 0, W.largo));
   } else { yo.v *= Math.exp(-dt * 1.6); if (J.modo === 'cuenta') { yo.vert = 1; } }
   if (J.modo === 'nado') yo.vert += (0 - yo.vert) * Math.min(1, dt * 2.6); if (J.modo === 'llegada') { yo.vert += (1 - yo.vert) * Math.min(1, dt * 2); cad = .25; const px = W.arco.x, pz = W.arco.z + 2.6; yo.x += (px - yo.x) * dt * .8; yo.z += (pz - yo.z) * dt * .8; yo.h += difA(Math.PI, yo.h) * dt * 2; }
-  yo.resp += ((t - J.tResp < .5 && nad ? 1 : 0) - yo.resp) * Math.min(1, dt * 9); yo.mira += ((t - J.tMira < .75 && nad ? 1 : 0) - yo.mira) * Math.min(1, dt * 7);
+  yo.resp += ((nad && (mv ? MOV.r > .5 : t - J.tResp < .5) ? 1 : 0) - yo.resp) * Math.min(1, dt * 9); yo.mira += ((nad && (mv ? MOV.m > .5 : t - J.tMira < .75) ? 1 : 0) - yo.mira) * Math.min(1, dt * 7);
   // rivales
   let del = 0; const corren = J.modo !== 'cuenta';
   for (const r of W.riv) {
@@ -958,9 +963,9 @@ function terminar(ok) {
 }
 function ver(p) { for (const k of ['menu', 'fin', 'pausa', 'carga', 'tabla', 'nombre']) $(k).classList.toggle('on', k === p); $('hud').classList.toggle('fuera', !!p); }
 const espera = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
-async function jugar(i) { if (pideNombre(i)) return; saleOjos(); son.inicia(); ver('carga'); $('cargaT').textContent = NIVELES[i].nombre; await espera(); if (conf) { scene.remove(conf.m); conf = null; } cargar(i); cuenta('aguas-partida'); cuentaJugador(); J.modo = 'cuenta'; J.cd = 4.3; J.pausa = false; T.ult = 0; ver(null); medidor.length = 0; }
+async function jugar(i) { if (MOV.pide) return; if (MOV.on) { son.inicia(); await listoMov(); } if (pideNombre(i)) return; saleOjos(); son.inicia(); if (enMov(true)) { MOV.cal = 0; despierta(); } ver('carga'); $('cargaT').textContent = NIVELES[i].nombre; await espera(); if (conf) { scene.remove(conf.m); conf = null; } cargar(i); cuenta('aguas-partida'); cuentaJugador(); J.modo = 'cuenta'; J.cd = 4.3; J.pausa = false; T.ult = 0; ver(null); medidor.length = 0; }
 async function menu() { saleOjos(); ver('carga'); $('cargaT').textContent = ''; await espera(); if (conf) { scene.remove(conf.m); conf = null; } J.pausa = false; if (J.nivel !== 2 || J.modo !== 'menu') { J.modo = 'menu'; cargar(2); } J.modo = 'menu'; lista(); ver('menu'); }
-function pausar(v) { if (J.modo !== 'nado' && J.modo !== 'cuenta') return; J.pausa = v; ver(v ? 'pausa' : null); }
+function pausar(v) { if (J.modo !== 'nado' && J.modo !== 'cuenta') return; J.pausa = v; if (!v) { MOV.cal = 0; if (enMov()) despierta(); } ver(v ? 'pausa' : null); }
 function lista() { $('niveles').innerHTML = NIVELES.map((n, i) => `<button data-i="${i}" class="nv n${n.id}"><b>${n.dist >= 5000 ? n.dist / 1000 + 'K' : n.dist + ' m'}</b><span><strong>${n.nombre}</strong><small>${n.desc}</small></span><em>${marcas['n' + n.id] ? reloj(marcas['n' + n.id]) : ''}</em></button>`).join(''); }
 $('niveles').addEventListener('click', e => { const b = e.target.closest('button'); if (b) jugar(+b.dataset.i); });
 $('bPausa').onclick = () => pausar(true); $('bSeguir').onclick = () => pausar(false); $('bReini').onclick = $('bOtra').onclick = () => jugar(J.nivel); $('bSalir').onclick = $('bMenu').onclick = menu; $('bSig').onclick = () => jugar(Math.min(4, J.nivel + 1));
@@ -1170,6 +1175,8 @@ retoMes();
 // ═══════════ VISTA "EN TUS OJOS" ═══════════
 // Todo lo que solo se ve bajo el agua vive en W.sub y se enciende cuando la cámara se sumerge.
 const OJ = { on: false, dentro: false, resp: 0, mira: 0, lado: 1, giro: 1.2, salp: 0, gotas: 0, sem: 0, tBurb: 0, tSon: 0, hudOn: null };
+const MOV = { on: false, oye: false, dato: false, pide: null, cal: 0, vuelta: 0, y: 0, p: 0, i: 0, uz: 1, y0: 0, p0: 0, i0: 0, dy: 0, dp: 0, dr: 0, r: 0, m: 0, cab: 0, vol: 0, fuera: 0, gir: false, sub: false, hizo: 0 };
+const enMov = (ya) => MOV.on && MOV.oye && OJ.on && (ya || J.modo === 'nado' || J.modo === 'cuenta');
 const enOjos = () => OJ.on && (J.modo === 'nado' || J.modo === 'cuenta');
 // Partículas suspendidas: la caja siempre rodea a la cámara
 const polvo = (() => { const N = 420, p = new Float32Array(N * 3); for (let i = 0; i < N * 3; i++) p[i] = Math.random() * 14; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
@@ -1234,11 +1241,11 @@ function ponManos(e) {
 const pulso = (x, a, b, c) => x < 0 ? 0 : smooth(0, a, x) * (1 - smooth(b, c, x));
 function respiraOjos() { const f = W.faro, r = difA(Math.atan2(f.x - yo.x, -(f.z - yo.z)), yo.h); OJ.lado = r < 0 ? -1 : 1; OJ.giro = clamp(Math.abs(r), .55, 1.75); J.deriva *= .5; }
 function camaraOjos(dt) {
-  const t = U.uTime.value, cu = J.modo === 'cuenta', m = cu ? 1 : pulso(t - J.tMira, .24, 1.15, 1.6), r = cu ? 0 : pulso(t - J.tResp, .22, .95, 1.35) * (1 - m), s = OJ.lado, alto = innerHeight > innerWidth; OJ.mira = m; OJ.resp = r;
+  const t = U.uTime.value, cu = J.modo === 'cuenta', m = cu ? 1 : enMov() ? MOV.m : pulso(t - J.tMira, .24, 1.15, 1.6), mv = enMov(), r = cu ? 0 : (mv ? MOV.r : pulso(t - J.tResp, .22, .95, 1.35)) * (1 - m), s = OJ.lado, alto = innerHeight > innerWidth; OJ.mira = m; OJ.resp = r;
   const dx = Math.sin(yo.h), dz = -Math.cos(yo.h), ad = lerp(.6, .12, yo.vert), la = s * .1 * r, x = yo.x + dx * ad - dz * la, z = yo.z + dz * ad + dx * la, ola = alturaOla(x, z), bam = Math.sin(yo.fase * 12.566) * .012;
   let y = ola - .24 + bam; y = lerp(y, ola + .13 + bam, r); y = lerp(y, ola + .34 + bam * 2, m); cam.position.set(x, Math.max(y, W.alt(x, z) + .3), z);
   const o = objetivo(), haO = clamp(difA(Math.atan2(o.x - x, -(o.z - z)), yo.h), -1.1, 1.1), sac = J.freno > 1 ? (J.freno - 1) * .05 : 0;
-  const yaw = yo.h + s * OJ.giro * r + haO * m * .8, pit = lerp(lerp(alto ? -.40 : -.30, .05, r), .015, m) + Math.sin(yo.fase * 12.566 + 1) * .012 + rrm(sac), rol = -s * .34 * r + Math.sin(yo.fase * 6.283) * .05 * (1 - r) * (1 - m) + Math.sin(t * .8) * .012 * (1 + W.n.ola) + rrm(sac);
+  const yaw = yo.h + (mv ? MOV.cab : s * OJ.giro * r + haO * m * .8), pit = lerp(lerp(alto ? -.40 : -.30, .05, r), .015, m) + Math.sin(yo.fase * 12.566 + 1) * .012 + rrm(sac), rol = -s * .34 * r - (mv ? MOV.dr * .5 * (1 - r) : 0) + Math.sin(yo.fase * 6.283) * .05 * (1 - r) * (1 - m) + Math.sin(t * .8) * .012 * (1 + W.n.ola) + rrm(sac);
   cam.rotation.set(pit, -yaw, rol, 'YXZ'); cam.near = .05; const fov = (alto ? 80 : 66) - m * (alto ? 22 : 18) - r * 8; cam.fov += (fov - cam.fov) * Math.min(1, dt * 9); cam.updateProjectionMatrix();
   // cruzar la superficie
   const bajo = cam.position.y < ola; if (bajo !== OJ.dentro) { OJ.salp = 1; if (!bajo) { OJ.gotas = 1; OJ.sem = Math.floor(Math.random() * 40); } else burbuja(x + dx * .5, ola - .25, z + dz * .5, 22, .3); son.bajo(bajo); }
@@ -1253,14 +1260,66 @@ function pasoOjos(dt) {
   const h = e ? (OJ.mira > .3 || J.modo === 'cuenta' ? 2 : 1) : 0; if (h !== OJ.hudOn) { OJ.hudOn = h; $('hud').classList.toggle('ciego', h === 1); }
 }
 function vista(v, avisa) {
-  if (v === OJ.on) return; OJ.on = v; guarda('lsr3d_vista', v ? 'ojos' : 'atras'); pintaVista(); camPos.set(NaN, 0, 0);
+  if (v === OJ.on) { pintaVista(); return; } OJ.on = v; guarda('lsr3d_vista', !v ? 'atras' : MOV.on ? 'mover' : 'ojos'); pintaVista(); camPos.set(NaN, 0, 0);
   if (!v) { saleOjos(); $('coach').classList.remove('on'); } else { OJ.salp = 1; medidor.length = 0; }
-  if (avisa && J.modo === 'nado') { aviso(v ? 'En tus ojos' : 'Desde atrás', 900); if (v) tipsOjos(); }
+  if (avisa && J.modo === 'nado') { aviso(v ? MOV.on ? 'Mueve tu celular' : 'En tus ojos' : 'Desde atrás', 900); if (v) MOV.cal = 0; if (v) tipsOjos(); }
 }
-function tipsOjos() { if (!OJ.on) return; clearTimeout(tipsOjos.a); clearTimeout(tipsOjos.b); const di = (x) => { if (enOjos() && !J.pausa) coach(x, true); }; tipsOjos.a = setTimeout(() => di('Toca Ver para levantar la cabeza y marcar la boya.'), 1500); tipsOjos.b = setTimeout(() => di('Al respirar, busca el faro de la playa: te ayuda a ir derecho.'), 6500); }
-function pintaVista() { $('vAtras').setAttribute('aria-pressed', !OJ.on); $('vOjos').setAttribute('aria-pressed', OJ.on); $('bCam').setAttribute('aria-label', OJ.on ? 'Cambiar a la vista desde atrás' : 'Cambiar a la vista en tus ojos'); $('bCam').classList.toggle('on', OJ.on); }
-$('bCam').addEventListener('click', () => vista(!OJ.on, true)); $('vAtras').onclick = () => vista(false); $('vOjos').onclick = () => vista(true);
-OJ.on = lee('lsr3d_vista') === 'ojos'; pintaVista();
+function tipsOjos() { if (!OJ.on) return; if (enMov()) return tipsMov(); clearTimeout(tipsOjos.a); clearTimeout(tipsOjos.b); const di = (x) => { if (enOjos() && !J.pausa) coach(x, true); }; tipsOjos.a = setTimeout(() => di('Toca Ver para levantar la cabeza y marcar la boya.'), 1500); tipsOjos.b = setTimeout(() => di('Al respirar, busca el faro de la playa: te ayuda a ir derecho.'), 6500); }
+function pintaVista() { $('vAtras').setAttribute('aria-pressed', !OJ.on); $('vOjos').setAttribute('aria-pressed', OJ.on && !MOV.on); $('vMov').setAttribute('aria-pressed', OJ.on && MOV.on); document.body.classList.toggle('mov', OJ.on && MOV.on); $('pausaMov').hidden = !(OJ.on && MOV.on); $('bCam').setAttribute('aria-label', OJ.on ? 'Cambiar a la vista desde atrás' : 'Cambiar a la vista en tus ojos'); $('bCam').classList.toggle('on', OJ.on); }
+$('bCam').addEventListener('click', () => vista(!OJ.on, true)); $('vAtras').onclick = () => { MOV.on = false; $('movM').textContent = ''; vista(false); }; $('vOjos').onclick = () => { soloOjos(''); };
+
+// ─── Mueve tu celular: el teléfono es la cabeza del nadador ───
+// Girarlo a un lado = respirar · subirlo = ver al frente · inclinarlo como volante = dar vuelta
+function leeMov(e) {
+  if (e.beta === null || e.gamma === null) return; const g = Math.PI / 180, a = (e.alpha || 0) * g, b = e.beta * g, c = e.gamma * g, o = ((screen.orientation?.angle ?? window.orientation ?? 0) + MOV.vuelta) * g;
+  const sa = Math.sin(a), ca = Math.cos(a), sb = Math.sin(b), cb = Math.cos(b), sc = Math.sin(c), cc = Math.cos(c), so = Math.sin(o), co = Math.cos(o);
+  const fx = -(ca * sc + sa * sb * cc), fy = -(sa * sc - ca * sb * cc), fz = -cb * cc; // hacia dónde apunta la espalda del celular
+  const ux = so * (ca * cc - sa * sb * sc) - co * sa * cb, uy = so * (sa * cc + ca * sb * sc) + co * ca * cb, uz = -so * cb * sc + co * sb, rz = -co * cb * sc - so * sb; // arriba y derecha de la pantalla
+  const w = smooth(.8, .97, Math.abs(fz)) * Math.sign(-fz); // casi acostado: el rumbo lo da el borde de arriba
+  MOV.y = Math.atan2(fx + ux * w, fy + uy * w); MOV.p = Math.asin(clamp(fz, -1, 1)); MOV.i = Math.asin(clamp(-rz / Math.max(.45, Math.sqrt(1 - fz * fz)), -1, 1)); MOV.uz = uz; MOV.dato = true;
+}
+function centraMov() { if (MOV.uz < -.3) { MOV.vuelta = MOV.vuelta ? 0 : 180; MOV.dato = false; return; } MOV.y0 = MOV.y; MOV.p0 = MOV.p; MOV.i0 = MOV.i; MOV.dy = MOV.dp = MOV.dr = 0; MOV.cal = 1; }
+function pasoMov(dt) {
+  if (!MOV.dato) return; if (!MOV.cal) centraMov(); if (!MOV.cal) return;
+  if (J.modo === 'cuenta') { const k = Math.min(1, dt * 4); MOV.y0 += difA(MOV.y, MOV.y0) * k; MOV.p0 += (MOV.p - MOV.p0) * k; MOV.i0 += (MOV.i - MOV.i0) * k; }
+  const k = 1 - Math.exp(-dt * 14); MOV.dy += difA(difA(MOV.y, MOV.y0), MOV.dy) * k; MOV.dp += (MOV.p - MOV.p0 - MOV.dp) * k; MOV.dr += (MOV.i - MOV.i0 - MOV.dr) * k;
+  const ay = Math.abs(MOV.dy); if (ay < .16 && J.modo === 'nado') { MOV.y0 += MOV.dy * dt * .25; if (Math.abs(MOV.dp) < .1) MOV.p0 += MOV.dp * dt * .15; } // corrige poco a poco el sensor y el cansancio de brazos
+  if (ay > .1) OJ.lado = MOV.dy < 0 ? -1 : 1;
+  MOV.r = smooth(.2, .42, ay); MOV.m = smooth(.13, .27, MOV.dp); MOV.cab = clamp(MOV.dy * 2.1, -1.75, 1.75);
+  const ar = Math.abs(MOV.dr); MOV.vol = Math.sign(MOV.dr) * clamp((ar - .07) / .4, 0, 1) * (1 - MOV.r);
+  // una respirada por giro; para la siguiente hay que volver a meter la cara
+  if (MOV.r > .7 && MOV.m < .5) { if (!MOV.gir) { const a = J.tResp; respirar(); if (J.tResp !== a) { MOV.gir = true; MOV.hizo |= 1; } } } else if (MOV.r < .25) MOV.gir = false;
+  if (MOV.m > .7) { if (!MOV.sub) { const a = J.tMira; mirar(); if (J.tMira !== a) { MOV.sub = true; MOV.hizo |= 2; } } } else if (MOV.m < .25) MOV.sub = false;
+  MOV.fuera = Math.max(MOV.r, MOV.m) > .5 ? MOV.fuera + dt : 0;
+  if (MOV.fuera > 4) { MOV.y0 = MOV.y; MOV.p0 = MOV.p; MOV.fuera = 0; aviso('Vista centrada', 900); } // se acomodó en otra posición
+  $('puntoM').style.transform = `translate(${(clamp(MOV.dy / .62, -1, 1) * ($('riel').clientWidth / 2 - 15)).toFixed(1)}px,${(-MOV.m * 6).toFixed(1)}px)`; const c = MOV.r > .7 ? MOV.dy < 0 ? 'i' : 'd' : MOV.m > .7 ? 'v' : ''; if ($('riel').className !== c) $('riel').className = c;
+}
+// Permiso (iPhone lo pide) y prueba de que el aparato sí manda datos
+async function pideMov() {
+  if (MOV.oye) return ''; if (MOV.pide) return MOV.pide;
+  return MOV.pide = (async () => {
+    try {
+      const D = window.DeviceOrientationEvent; if (!D) return 'Este aparato no tiene sensor de movimiento.';
+      if (D.requestPermission && await D.requestPermission() !== 'granted') return 'Falta tu permiso para usar el movimiento. Cierra la página, ábrela otra vez y toca Permitir.';
+      MOV.dato = false; addEventListener('deviceorientation', leeMov); for (let i = 0; i < 30 && !MOV.dato; i++) await new Promise(r => setTimeout(r, 50));
+      if (!MOV.dato) { removeEventListener('deviceorientation', leeMov); return 'El sensor de movimiento no responde en este aparato o navegador.'; } MOV.oye = true; return '';
+    } catch (e) { return 'Este navegador no deja usar el movimiento.'; }
+  })().finally(() => { MOV.pide = null; });
+}
+async function listoMov() { const m = await pideMov(); if (m) soloOjos(m); return !m; }
+function soloOjos(m) { MOV.on = false; $('movM').textContent = m; guarda('lsr3d_vista', 'ojos'); vista(true); if (m) setTimeout(() => J.modo !== 'menu' && coach(m, true), 1200); }
+$('vMov').onclick = async () => { if (MOV.on && OJ.on) return; MOV.on = true; $('movM').textContent = ''; vista(true); guarda('lsr3d_vista', 'mover'); await listoMov(); };
+for (const o of [screen.orientation, window]) o?.addEventListener(o === window ? 'orientationchange' : 'change', () => { MOV.cal = 0; MOV.vuelta = 0; MOV.dato = false; });
+function tipsMov() {
+  clearTimeout(tipsOjos.a); clearTimeout(tipsOjos.b); MOV.hizo = 0; const di = (x) => { if (enMov() && !J.pausa) coach(x, true); };
+  tipsOjos.a = setTimeout(() => di('Gira tu celular a un lado para respirar.'), 1500);
+  tipsOjos.b = setTimeout(() => { di(MOV.hizo & 2 ? 'Inclínalo como volante para dar vuelta.' : 'Súbelo para ver la boya.'); tipsOjos.b = setTimeout(() => di('Inclínalo como volante para dar vuelta.'), 5000); }, 6500);
+}
+// Como no se toca la pantalla, hay que pedir que no se apague
+let despierto = null; async function despierta() { try { if (!despierto || despierto.released) despierto = await navigator.wakeLock?.request('screen'); } catch (e) {} }
+addEventListener('visibilitychange', () => { if (!document.hidden && enMov()) despierta(); });
+$('vMov').hidden = !('DeviceOrientationEvent' in window && matchMedia('(pointer:coarse)').matches);
+{ const v = lee('lsr3d_vista'); MOV.on = v === 'mover' && !$('vMov').hidden; OJ.on = v === 'ojos' || v === 'mover'; } pintaVista();
 arranca();
 
 </script>
